@@ -1,8 +1,8 @@
 ---
 title: "Qué es el Dakar y cuándo empieza el Dakar 2027"
 summary: "El rally más duro del mundo, explicado para quien nunca lo ha seguido: qué es, cómo se gana, qué categorías hay y cuándo empieza la edición de 2027 en Portugal y Marruecos."
-seoTitle: "Qué es el Dakar y cuándo empieza el Dakar 2027"
-seoDescription: "Qué es el Rally Dakar, cómo funciona, sus categorías y su historia. El Dakar 2027 empieza el 9 de enero en el Algarve y acaba el 23 en Marrakech."
+seoTitle: "Cuándo empieza el Dakar 2027 (9 de enero) y qué es el Dakar"
+seoDescription: "El Dakar 2027 empieza el 9 de enero en el Algarve y acaba el 23 en Marrakech. Qué es el Rally Dakar, cómo funciona, categorías, fechas y dónde verlo."
 date: 2026-11-24
 image: "/media/pajero-polvo-garrotxa.jpg"
 imageAlt: "El Mitsubishi Pajero MK1 de ACM Motorsport levantando polvo en un tramo de tierra"

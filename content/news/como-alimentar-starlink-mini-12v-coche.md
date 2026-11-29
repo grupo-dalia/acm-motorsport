@@ -1,9 +1,10 @@
 ---
 title: "Starlink Mini a 12V: qué cargador sirve y cuántas horas aguanta con batería"
-summary: "Consumo real de 20 a 40 W, qué cargadores USB-C funcionan y cuáles no, la línea a 12V con su fusible y las horas de batería. Con números."
+summary: "Consumo real (16-21 W medidos en nuestro coche), qué cargadores USB-C funcionan y cuáles no, la línea a 12V con su fusible y las horas de batería. Con números."
 seoTitle: "Starlink Mini a 12V: cargador, consumo y horas de batería"
-seoDescription: "Cómo conectar Starlink Mini a 12V en el coche: consumo real de 20 a 40 W, qué cargador USB-C sirve, el fusible y cuántas horas aguanta con batería."
+seoDescription: "Cómo conectar Starlink Mini a 12V en el coche: consumo real (16-21 W), adaptador de mechero, fusible y cuántas horas aguanta con batería."
 date: 2026-11-13
+updated: 2026-11-29
 image: "/media/taller-lampara-itv.jpg"
 imageAlt: "Andrés trabajando en el vano motor del Pajero en el taller"
 category: overland
@@ -13,7 +14,7 @@ order: 3
 tags: [starlink, starlink mini, 12v, consumo, baterías, overland, guia]
 faq:
   - q: "¿Cuánto consume Starlink Mini?"
-    a: "Starlink indica un consumo medio de 20 a 40 W, unos 15 W en reposo. Para calcular baterías, 30 W de media es una buena referencia."
+    a: "Starlink indica un consumo medio de 25 a 40 W. Nosotros hemos medido 16 W con la antena quieta en el coche y 21 W en el campo. Para calcular baterías, 30 W de media es una buena referencia."
   - q: "¿Funciona con cualquier cargador USB-C del coche?"
     a: "No. Necesita USB-C Power Delivery de 100 W (20 V / 5 A) para ir bien, y por debajo de 65 W no funciona. La mayoría de cargadores de mechero baratos se quedan cortos."
   - q: "¿Se puede conectar directamente a 12V?"
@@ -38,10 +39,14 @@ La antena es lo vistoso, pero lo que más problemas da en un Starlink Mini dentr
 | Entrada de corriente continua | 12 a 48 V, 60 W |
 | USB-C Power Delivery | 100 W (20 V / 5 A) recomendado |
 | Mínimo USB-C que funciona | 65 W (por debajo, no arranca) |
-| Consumo medio | 20 a 40 W |
+| Consumo medio | 25 a 40 W |
 | Consumo en reposo | unos 15 W |
 
 Son datos de las especificaciones y del soporte oficial de Starlink. Para hacer cuentas usamos **30 W de media**.
+
+**Lo que medimos nosotros** en la app de Starlink: **16 W** con la antena en el techo del Pajero y el coche parado, y **21 W** en el campo justo después de conectarla. Menos de lo que dice la ficha, pero para calcular baterías seguimos usando 30 W: mejor que sobre.
+
+Para el mechero usamos el **adaptador oficial de Starlink de mechero a USB-C**. Es más caro que uno genérico, pero da la potencia que pide la antena y la protege de picos.
 
 ## Opción 1: línea directa a 12V (la buena para un montaje fijo)
 

@@ -20,8 +20,8 @@ export const guideCollections: GuideCollection[] = [
   {
     id: "starlink",
     title: "Internet en ruta con Starlink",
-    lead: "Conexión por satélite en el coche, contada desde el techo del Pajero.",
-    upcoming: ["Starlink Mini en movimiento: qué funciona y qué no"],
+    lead: "Starlink Mini en el coche y Starlink Estándar en casa: instalación, consumo, planes y pruebas reales.",
+    upcoming: ["El soporte definitivo de Starlink Mini en el techo (y si entra agua)"],
   },
   {
     id: "pista",
