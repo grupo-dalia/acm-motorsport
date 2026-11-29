@@ -4,8 +4,8 @@ summary: "Qué es, cuánto consume, qué velocidad da de verdad, qué plan neces
 seoTitle: "Starlink Mini: guía completa (velocidad, consumo y coche)"
 seoDescription: "Todo sobre Starlink Mini: velocidad real, consumo, qué plan contratar, cómo instalarlo en el coche, auto o furgo y si compensa. Probado en un 4x4."
 date: 2026-11-29
-image: "/media/starlink-mini-prueba-campo.jpg"
-imageAlt: "Andrés con la antena Starlink Mini en la mano junto al Pajero, en mitad del campo"
+image: "/media/starlink-mini-pajero-instalacion.jpg"
+imageAlt: "Andrés con la antena Starlink Mini encendida y el taladro junto al Mitsubishi Pajero"
 category: overland
 kind: guide
 collection: starlink
@@ -103,10 +103,6 @@ Desde noviembre de 2026 Starlink usa **precios dinámicos en España**: el preci
 **Sí compensa** si teletrabajas viajando, tienes camper o caravana, haces rutas 4x4, compites o vives en un sitio donde el 4G no llega. Para nosotros es casi una herramienta de trabajo: subimos vídeo desde el paddock y emitimos en directo desde el coche.
 
 **No compensa** si vives en una ciudad con fibra y solo la quieres para un par de escapadas al año. Ahí el móvil y un buen plan de datos te salen más baratos.
-
-![Andrés con la antena Starlink Mini y el taladro junto al Pajero](/media/starlink-mini-pajero-instalacion.jpg)
-
-*Antes de agujerear el techo del Pajero. No hay control Z.*
 
 ## Cómo conseguir 45 € al darte de alta
 
