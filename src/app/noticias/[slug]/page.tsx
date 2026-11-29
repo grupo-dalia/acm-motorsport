@@ -67,7 +67,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
         <Breadcrumbs items={[crumbRoot, { label: a.title, href: `/noticias/${a.slug}` }]} />
         <header className="mt-10 max-w-4xl">
           <p className="text-slate">
-            <Link href={`/noticias?categoria=${a.category}`} className="hover:underline">{newsCategories[a.category]}</Link> · <time dateTime={a.date.toISOString()}>{formatDate(a.date.toISOString())}</time> · {a.readingMinutes} min
+            <Link href={`/noticias?categoria=${a.category}`} className="hover:underline">{newsCategories[a.category]}</Link> · <time dateTime={a.date.toISOString()}>{formatDate(a.date.toISOString())}</time>
+            {a.updated && a.updated.getTime() > a.date.getTime() && <> · Actualizado el <time dateTime={a.updated.toISOString()}>{formatDate(a.updated.toISOString())}</time></>} · {a.readingMinutes} min
           </p>
           <h1 className="t-display mt-5">{a.title}</h1>
           <p className="t-lead mt-6 text-slate">{a.summary}</p>
@@ -81,6 +82,31 @@ export default async function ArticlePage({ params }: { params: Params }) {
             <Image src={a.image} alt={a.imageAlt ?? ""} fill priority sizes="(min-width: 1400px) 1320px, 100vw" className="object-cover" />
           </figure>
         ) : null}
+
+        {(a.toc.length >= 3 || (series && siblings.length > 0)) && (
+          <nav aria-label="Índice" className="mt-12 grid max-w-[68ch] gap-8 rounded-[8px] border border-line-dark p-6 sm:p-8">
+            {a.toc.length >= 3 && (
+              <div>
+                <p className="t-small uppercase tracking-[0.14em] text-slate">En esta guía</p>
+                <ol className="mt-3 space-y-1.5 text-base">
+                  {a.toc.map((t) => <li key={t.id}><a href={`#${t.id}`} className="link-u">{t.text}</a></li>)}
+                </ol>
+              </div>
+            )}
+            {series && siblings.length > 0 && (
+              <div>
+                <p className="t-small uppercase tracking-[0.14em] text-slate">Serie · {series.title}</p>
+                <ol className="mt-3 space-y-1.5 text-base">
+                  {[a, ...siblings].sort((x, y) => x.order - y.order).map((g) => (
+                    <li key={g.slug}>
+                      {g.slug === a.slug ? <strong aria-current="page">{g.title}</strong> : <Link href={`/noticias/${g.slug}`} className="link-u">{g.title}</Link>}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+          </nav>
+        )}
 
         <div className="article mt-12 max-w-[68ch] text-lg leading-[1.75] text-ink/85">
           {a.blocks.map((b, i) => {

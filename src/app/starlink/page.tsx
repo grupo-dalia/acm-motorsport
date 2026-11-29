@@ -3,7 +3,9 @@ import { PageHero } from "@/components/layout/page-hero";
 import { Container } from "@/components/ui/container";
 import { YouTubePlayer } from "@/components/media/youtube-player";
 import { JsonLd, breadcrumbLd, pageMetadata } from "@/lib/seo";
+import Link from "next/link";
 import { affiliateById } from "@/content/affiliates";
+import { getArticles } from "@/lib/news";
 
 /**
  * Página de aterrizaje del referido de Starlink, pensada para búsquedas tipo
@@ -43,7 +45,8 @@ const faqs = [
   },
 ];
 
-export default function StarlinkPage() {
+export default async function StarlinkPage() {
+  const guides = (await getArticles()).filter((g) => g.collection === "starlink").sort((x, y) => x.order - y.order);
   const a = affiliateById("starlink");
   const href = a?.url ? "/go/starlink" : null;
   const crumbs = [{ label: "Starlink", href: "/starlink" }];
@@ -95,6 +98,23 @@ export default function StarlinkPage() {
           </div>
         </Container>
       </section>
+
+      {guides.length > 0 && (
+        <section className="on-paper border-t border-line-dark">
+          <Container className="py-20 lg:py-28">
+            <h2 className="t-display max-w-[20ch]">Guías de Starlink probadas por nosotros</h2>
+            <p className="mt-4 max-w-[60ch] text-lg text-slate">Starlink Mini en el techo de un 4x4 de rally y Starlink Estándar en el tejado de casa. Instalación, consumo, planes y velocidad real.</p>
+            <ul className="mt-10 grid gap-x-12 gap-y-6 md:grid-cols-2">
+              {guides.map((g) => (
+                <li key={g.slug} className="border-t border-line-dark pt-4">
+                  <Link href={`/noticias/${g.slug}`} className="t-sub hover:underline hover:decoration-1 hover:underline-offset-4">{g.title}</Link>
+                  <p className="mt-2 text-base text-slate">{g.summary}</p>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
 
       <section className="bg-midnight">
         <Container className="py-24 lg:py-32">

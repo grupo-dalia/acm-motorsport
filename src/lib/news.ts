@@ -42,7 +42,10 @@ const schema = z.object({
 });
 
 export type Block = { type: "html"; html: string } | { type: "video" | "affiliate" | "product"; id: string };
-export type Article = z.infer<typeof schema> & { slug: string; readingMinutes: number; blocks: Block[] };
+import { addHeadingIds, type TocItem } from "./headings";
+export type { TocItem };
+export type Article = z.infer<typeof schema> & { slug: string; readingMinutes: number; blocks: Block[]; toc: TocItem[] };
+
 
 const SHORTCODE = /\{\{\s*(video|affiliate|product):([\w-]+)\s*\}\}/g;
 
@@ -98,8 +101,9 @@ async function load(): Promise<Article[]> {
         return null;
       }
       const words = content.split(/\s+/).length;
-      const blocks = await Promise.all(toBlocks(content).map(async (b) => (b.type === "html" ? { ...b, html: await enhanceImages(b.html) } : b)));
-      return { ...parsed.data, slug: f.replace(/\.md$/, ""), readingMinutes: Math.max(1, Math.round(words / 220)), blocks };
+      const enhanced = await Promise.all(toBlocks(content).map(async (b) => (b.type === "html" ? { ...b, html: await enhanceImages(b.html) } : b)));
+      const { blocks, toc } = addHeadingIds(enhanced);
+      return { ...parsed.data, slug: f.replace(/\.md$/, ""), readingMinutes: Math.max(1, Math.round(words / 220)), blocks, toc };
     }),
   );
   const showDrafts = process.env.NODE_ENV !== "production";
