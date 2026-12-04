@@ -7,6 +7,7 @@ import { collectionById } from "@/content/guides";
 import { YouTubePlayer } from "@/components/media/youtube-player";
 import { AffiliateBox } from "@/components/news/affiliate-box";
 import { ProductInline } from "@/components/news/product-inline";
+import { ShopPick } from "@/components/news/shop-pick";
 import { ArticleCard } from "@/components/news/article-card";
 import { coverOf, getArticle, getArticles, newsCategories } from "@/lib/news";
 import Image from "next/image";
@@ -14,7 +15,6 @@ import { JsonLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/format";
-import { ButtonLink } from "@/components/ui/button";
 
 type Params = Promise<{ slug: string }>;
 
@@ -145,14 +145,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
           </section>
         )}
 
-        <section className="mt-20 max-w-[68ch] rounded-[8px] bg-ink p-8 text-paper">
-          <p className="t-title">Sigue el camino al Dakar</p>
-          <p className="mt-3 text-paper/70">Cada pedido de la tienda empuja el coche un poco más cerca de la salida.</p>
-          <div className="mt-6 flex flex-wrap items-center gap-6">
-            <ButtonLink href="/tienda">Ver la tienda</ButtonLink>
-            <ButtonLink href="/objetivo-dakar" variant="text">Ver la serie</ButtonLink>
-          </div>
-        </section>
+        <ShopPick article={a} className="mt-20 max-w-[920px]" />
 
         {more.length > 0 && (
           <section className="mt-24" aria-labelledby="more">

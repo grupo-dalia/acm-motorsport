@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useCart } from "./cart-provider";
 import { formatPrice } from "@/lib/format";
-import { SHIPPING_RULES } from "@/domain/cart";
+import { shippingRules } from "@/domain/cart";
 
 export function OrderSummary({ editableCoupon = true }: { editableCoupon?: boolean }) {
   const { totals, cart, dispatch } = useCart();
@@ -26,7 +26,7 @@ export function OrderSummary({ editableCoupon = true }: { editableCoupon?: boole
         <div className="flex justify-between"><dt className="text-slate">Envío</dt><dd className="tnum">{totals.shippingCents === 0 ? "Gratis" : formatPrice(totals.shippingCents)}</dd></div>
         <div className="flex justify-between border-t border-line-dark pt-4 t-sub"><dt>Total</dt><dd className="tnum">{formatPrice(totals.totalCents)}</dd></div>
       </dl>
-      <p className="mt-2 t-small text-slate">IVA incluido. Envío gratis desde {formatPrice(SHIPPING_RULES.freeFromCents)}.</p>
+      <p className="mt-2 t-small text-slate">IVA incluido. {shippingRules().promo ? "Envío gratis hasta Reyes." : `Envío gratis desde ${formatPrice(shippingRules().freeFromCents)}.`}</p>
       {editableCoupon && (
         <form onSubmit={apply} className="mt-6 flex gap-2">
           <label htmlFor="coupon" className="sr-only">Código de descuento</label>

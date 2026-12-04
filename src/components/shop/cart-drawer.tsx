@@ -7,7 +7,7 @@ import { Minus, Plus } from "lucide-react";
 import { useCart } from "./cart-provider";
 import { ProductVisual } from "./product-visual";
 import { formatPrice } from "@/lib/format";
-import { SHIPPING_RULES } from "@/domain/cart";
+import { shippingRules } from "@/domain/cart";
 import { buttonVariants } from "@/components/ui/button";
 
 export function CartDrawer() {
@@ -28,7 +28,8 @@ export function CartDrawer() {
     };
   }, [open, setOpen]);
 
-  const remaining = SHIPPING_RULES.freeFromCents - (totals.subtotalCents - totals.discountCents);
+  const rules = shippingRules();
+  const remaining = rules.freeFromCents - (totals.subtotalCents - totals.discountCents);
 
   return (
     <AnimatePresence>
@@ -84,7 +85,7 @@ export function CartDrawer() {
                   })}
                 </ul>
                 <div className="space-y-4 border-t border-line-dark px-6 py-6">
-                  <p className="t-small text-slate">{remaining > 0 ? `Te faltan ${formatPrice(remaining)} para el envío gratis.` : "Tienes el envío gratis."}</p>
+                  <p className="t-small text-slate">{rules.promo ? "Envío gratis hasta Reyes." : remaining > 0 ? `Te faltan ${formatPrice(remaining)} para el envío gratis.` : "Tienes el envío gratis."}</p>
                   <div className="flex justify-between">
                     <span>Subtotal</span>
                     <span className="tnum font-medium">{formatPrice(totals.subtotalCents)}</span>

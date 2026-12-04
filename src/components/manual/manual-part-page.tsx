@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProductInline } from "@/components/news/product-inline";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/page-hero";
 import { Container } from "@/components/ui/container";
@@ -127,6 +128,11 @@ export function ManualPartPage({ manual, id }: { manual: ManualDef; id: string }
               </section>
             );
           })()}
+          {manual.lang === "es" && (
+            <div className="on-paper mt-16 max-w-[720px] rounded-[8px]">
+              <ProductInline slug="camiseta-save-the-manuals" />
+            </div>
+          )}
           {manual.lang === "es" && <PromoBanner className="mt-20" />}
           {manual.lang === "es" && <ClubSignup className="mt-6" />}
           <nav aria-label={`${t.more} ${manual.label.toLowerCase()}`} className="mt-20 border-t border-line pt-10">

@@ -1,4 +1,5 @@
 import { shippingZones, countryNames, type ShippingZone } from "@/content/shipping";
+import { activeShippingPromo } from "@/content/pricing";
 
 /** Zona a la que pertenece una dirección (activa o no). Las zonas por código postal ganan a las de país. */
 export function zoneFor(country: string, postalCode = "", zones: ShippingZone[] = shippingZones): ShippingZone | null {
@@ -39,9 +40,10 @@ export function homeZone(zones: ShippingZone[] = shippingZones) {
 }
 
 /** Envío con tarifa fija. Para zonas con tarifa de Printful, el importe se calcula en el servidor al crear el pedido. */
-export function flatShippingCents(zone: ShippingZone, merchandiseCents: number, hasLines: boolean): number | null {
+export function flatShippingCents(zone: ShippingZone, merchandiseCents: number, hasLines: boolean, now = new Date()): number | null {
   if (zone.rate.type !== "flat") return null;
   if (!hasLines) return 0;
+  if (zone.id === "ES" && activeShippingPromo(now)) return 0;
   const { flatCents, freeFromCents } = zone.rate;
   return freeFromCents !== null && merchandiseCents >= freeFromCents ? 0 : flatCents;
 }
