@@ -18,10 +18,11 @@ const barlow = localFont({
 });
 
 /** Primera tarjeta: cambia sola según la fecha (Black Friday → Navidad → colección). */
-function lead(now = new Date()) {
+function lead(now = new Date()): { pill: string; title: string; text: string; btn: string; href?: string } {
   const c = activeCampaign(now);
   if (c) return { pill: "Black Friday", title: `−${c.percent} % en todo`, text: "Hasta el lunes 30 de noviembre.", btn: "Comprar ahora" };
-  if (now >= new Date(christmas.from) && now <= new Date(christmas.orderBy)) return { pill: "Navidad", title: "Regala rally", text: "Pide antes del 10 de diciembre y llega a tiempo.", btn: "Ver regalos" };
+  if (now >= new Date(christmas.from) && now <= new Date(christmas.orderBy)) return { pill: "Navidad", title: "Regala rally", text: "Pide antes del 6 de diciembre y llega para Navidad. Envío gratis.", btn: "Ver regalos", href: "/navidad" };
+  if (now > new Date(christmas.orderBy) && now <= new Date(christmas.reyesBy)) return { pill: "Reyes", title: "Regala rally", text: "Pide antes del 16 de diciembre y llega para Reyes. Envío gratis.", btn: "Ver regalos", href: "/navidad" };
   return { pill: "Tienda ACM", title: "Hecha para correr", text: "Diseñada por el equipo, impresa bajo pedido.", btn: "Ver la tienda" };
 }
 
@@ -41,7 +42,7 @@ export async function PromoBanner({ className, heading = true }: { className?: s
         </div>
       )}
       <div className={s.row}>
-        <Link href="/tienda" className={s.card}>
+        <Link href={l.href ?? "/tienda"} className={s.card}>
           {/* eslint-disable-next-line @next/next/no-img-element -- foto propia ya optimizada */}
           <img src="/promo/card-rally.webp" alt="" className={s.photo} loading="lazy" />
           <span className={cn(s.pill, s.red)}>{l.pill}</span>

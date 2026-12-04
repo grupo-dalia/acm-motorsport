@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { Product } from "./catalog";
 import type { ShippingZone } from "@/content/shipping";
 import { flatShippingCents, homeZone } from "./shipping";
+import { activeShippingPromo } from "@/content/pricing";
 
 /**
  * Carrito: estado mínimo en cliente (solo IDs y cantidades).
@@ -58,11 +59,27 @@ export function cartReducer(state: Cart, action: CartAction): Cart {
 /** Envío a España peninsular y Baleares (zona "ES" de src/content/shipping.ts). */
 export const SHIPPING_RULES = { flatCents: homeZone().rate.flatCents, freeFromCents: homeZone().rate.freeFromCents ?? Number.POSITIVE_INFINITY } as const;
 
+/** Reglas de envío en una fecha: con una promo de envío gratis activa, gratis desde 0 €. */
+export function shippingRules(now = new Date()): { flatCents: number; freeFromCents: number; promo: string | null } {
+  const promo = activeShippingPromo(now);
+  return promo ? { flatCents: SHIPPING_RULES.flatCents, freeFromCents: 0, promo: promo.label } : { ...SHIPPING_RULES, promo: null };
+}
+
 /** Códigos de descuento. CLUB10 es el regalo de bienvenida del Club ACM (newsletter). */
 export const CLUB_COUPON = "CLUB10";
-export const DEMO_COUPONS: Record<string, { percent: number; label: string }> = {
+/** Código del correo de Navidad a clientes. */
+export const XMAS_COUPON = "REYES10";
+export const DEMO_COUPONS: Record<string, { percent: number; label: string; until?: string }> = {
   [CLUB_COUPON]: { percent: 0.1, label: "Club ACM −10 %" },
+  [XMAS_COUPON]: { percent: 0.1, label: "Navidad −10 %", until: "2027-01-06T23:59:59+01:00" },
 };
+
+/** Código válido en una fecha (los de campaña caducan). */
+export function couponFor(code: string | null | undefined, now = new Date()) {
+  if (!code) return undefined;
+  const c = DEMO_COUPONS[code.trim().toUpperCase()];
+  return c && (!c.until || now <= new Date(c.until)) ? c : undefined;
+}
 
 export type PricedLine = CartLine & {
   name: string;
@@ -84,7 +101,7 @@ export type CartTotals = {
 };
 
 /** Precio autoritativo del carrito a partir del catálogo. Las líneas no válidas se separan. */
-export function priceCart(cart: Cart, catalog: Product[], zone: ShippingZone = homeZone()): CartTotals {
+export function priceCart(cart: Cart, catalog: Product[], zone: ShippingZone = homeZone(), now = new Date()): CartTotals {
   const lines: PricedLine[] = [];
   const invalid: CartLine[] = [];
   for (const line of cart.lines) {
@@ -106,11 +123,11 @@ export function priceCart(cart: Cart, catalog: Product[], zone: ShippingZone = h
     });
   }
   const subtotalCents = lines.reduce((s, l) => s + l.totalCents, 0);
-  const couponDef = cart.coupon ? DEMO_COUPONS[cart.coupon.toUpperCase()] : undefined;
+  const couponDef = couponFor(cart.coupon, now);
   const discountCents = couponDef ? Math.round(subtotalCents * couponDef.percent) : 0;
   const afterDiscount = subtotalCents - discountCents;
   // Zonas con tarifa de Printful: aquí 0; el importe real se pide a Printful al crear el pedido.
-  const shippingCents = flatShippingCents(zone, afterDiscount, lines.length > 0) ?? 0;
+  const shippingCents = flatShippingCents(zone, afterDiscount, lines.length > 0, now) ?? 0;
   return {
     lines,
     invalid,

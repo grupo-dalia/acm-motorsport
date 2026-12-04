@@ -25,10 +25,20 @@ describe("priceCart (precio autoritativo)", () => {
     expect(t.subtotalCents).toBe(tee.priceCents * 2);
   });
   it("aplica envío por debajo del umbral y gratis por encima", () => {
-    const small = priceCart({ coupon: null, lines: [{ productId: stickers.id, variantId: stickers.variants[0]!.id, qty: 1 }] }, demoCatalog);
+    const feb = new Date("2027-02-01T12:00:00+01:00");
+    const small = priceCart({ coupon: null, lines: [{ productId: stickers.id, variantId: stickers.variants[0]!.id, qty: 1 }] }, demoCatalog, undefined, feb);
     expect(small.shippingCents).toBe(SHIPPING_RULES.flatCents);
-    const big = priceCart({ coupon: null, lines: [{ productId: tee.id, variantId: teeM.id, qty: 3 }] }, demoCatalog);
+    const big = priceCart({ coupon: null, lines: [{ productId: tee.id, variantId: teeM.id, qty: 3 }] }, demoCatalog, undefined, feb);
     expect(big.shippingCents).toBe(0);
+  });
+  it("envío gratis sin mínimo durante la promo de Navidad y código REYES10 hasta Reyes", () => {
+    const dec = new Date("2026-12-10T12:00:00+01:00");
+    const cart = { coupon: "reyes10", lines: [{ productId: stickers.id, variantId: stickers.variants[0]!.id, qty: 1 }] };
+    const t = priceCart(cart, demoCatalog, undefined, dec);
+    expect(t.shippingCents).toBe(0);
+    expect(t.coupon?.code).toBe("REYES10");
+    expect(t.discountCents).toBeGreaterThan(0);
+    expect(priceCart(cart, demoCatalog, undefined, new Date("2027-01-10T12:00:00+01:00")).coupon).toBeNull();
   });
   it("separa variantes inexistentes, agotadas o de afiliación", () => {
     const aff = demoCatalog.find((p) => p.fulfillment === "affiliate")!;

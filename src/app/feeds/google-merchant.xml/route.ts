@@ -1,7 +1,7 @@
 import { catalog } from "@/integrations/commerce";
 import { absoluteUrl } from "@/lib/site";
 import { site } from "@/content/site";
-import { SHIPPING_RULES } from "@/domain/cart";
+import { shippingRules } from "@/domain/cart";
 import { activeCampaign } from "@/content/pricing";
 import type { Product, Variant } from "@/domain/catalog";
 
@@ -58,7 +58,7 @@ function item(p: Product, v: Variant, sale: { from: string; to: string } | null)
     ...(color ? [`<g:color>${esc(color)}</g:color>`] : []),
     ...(v.size ? [`<g:size>${esc(v.size)}</g:size>`] : []),
     ...(isApparel(p) ? ["<g:gender>unisex</g:gender>", "<g:age_group>adult</g:age_group>"] : []),
-    `<g:shipping><g:country>ES</g:country><g:price>${eur(v.priceCents >= SHIPPING_RULES.freeFromCents ? 0 : SHIPPING_RULES.flatCents)}</g:price></g:shipping>`,
+    `<g:shipping><g:country>ES</g:country><g:price>${eur(v.priceCents >= shippingRules().freeFromCents ? 0 : shippingRules().flatCents)}</g:price></g:shipping>`,
   ];
   return `<item>${lines.join("")}</item>`;
 }

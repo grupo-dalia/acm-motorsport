@@ -44,26 +44,43 @@ export const campaigns: Campaign[] = [
   },
 ];
 
-/** Último día para pedir con envío estándar y recibir antes de Navidad (España). Ajustar con el calendario de Printful. */
+/**
+ * Plazos de Navidad y Reyes (España peninsular y Baleares).
+ * Navidad: fecha límite de Printful para ropa producida en Europa con envío a España (printful.com/es/fechas-limite).
+ * Reyes: estimación nuestra (Printful no publica fecha para el 6 de enero): 11 días laborables de margen.
+ */
 export const christmas = {
-  orderBy: "2026-12-10T23:59:59+01:00",
   from: "2026-12-01T00:00:00+01:00",
-  banner: "Pide antes del 10 de diciembre y lo tienes en casa para Navidad",
-  late: "Los pedidos desde el 11 de diciembre pueden llegar después de Navidad",
-  lateUntil: "2026-12-24T23:59:59+01:00",
+  orderBy: "2026-12-06T23:59:59+01:00",
+  reyesBy: "2026-12-16T23:59:59+01:00",
+  until: "2027-01-06T23:59:59+01:00",
+  banner: "Pide antes del domingo 6 de diciembre y lo tienes para Navidad · envío gratis",
+  reyesBanner: "Pide antes del 16 de diciembre y llega para Reyes · envío gratis",
+  late: "Los pedidos de hoy pueden llegar después de Reyes",
 };
+
+/** Envío gratis en España por tiempo limitado (sin mínimo). Fechas en hora de Madrid, inclusive. */
+export type ShippingPromo = { id: string; label: string; from: string; to: string };
+export const shippingPromos: ShippingPromo[] = [
+  { id: "navidad-2026", label: "Envío gratis hasta Reyes", from: "2026-12-04T00:00:00+01:00", to: "2027-01-06T23:59:59+01:00" },
+];
+
+export function activeShippingPromo(now = new Date()): ShippingPromo | null {
+  return shippingPromos.find((p) => now >= new Date(p.from) && now <= new Date(p.to)) ?? null;
+}
 
 export function activeCampaign(now = new Date()): Campaign | null {
   return campaigns.find((c) => now >= new Date(c.from) && now <= new Date(c.to)) ?? null;
 }
 
-/** Mensaje de la barra superior según la fecha: campaña > aviso de Navidad > nada. */
+/** Mensaje de la barra superior según la fecha: campaña > plazo de Navidad > plazo de Reyes > aviso tardío. */
 export function announcement(now = new Date()): string | null {
   const c = activeCampaign(now);
   if (c) return c.banner;
-  if (now >= new Date(christmas.from) && now <= new Date(christmas.orderBy)) return christmas.banner;
-  if (now > new Date(christmas.orderBy) && now <= new Date(christmas.lateUntil)) return christmas.late;
-  return null;
+  if (now < new Date(christmas.from) || now > new Date(christmas.until)) return null;
+  if (now <= new Date(christmas.orderBy)) return christmas.banner;
+  if (now <= new Date(christmas.reyesBy)) return christmas.reyesBanner;
+  return activeShippingPromo(now) ? `${christmas.late} · envío gratis hasta el 6 de enero` : christmas.late;
 }
 
 /** Redondea al precio psicológico .95 más cercano por debajo (19,96 → 19,95). */

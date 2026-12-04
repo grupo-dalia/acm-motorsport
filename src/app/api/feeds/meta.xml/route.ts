@@ -2,7 +2,7 @@ import { catalog } from "@/integrations/commerce";
 import { absoluteUrl } from "@/lib/site";
 import { site } from "@/content/site";
 import { activeCampaign } from "@/content/pricing";
-import { SHIPPING_RULES } from "@/domain/cart";
+import { shippingRules } from "@/domain/cart";
 import type { Product, Variant } from "@/domain/catalog";
 
 /**
@@ -49,7 +49,7 @@ function metaItem(p: Product, v: Variant, sale: { from: string; to: string } | n
     ...(fbCategory[p.category] ? [`<g:fb_product_category>${esc(fbCategory[p.category]!)}</g:fb_product_category>`] : []),
     ...(color ? [`<g:color>${esc(color)}</g:color>`] : []),
     ...(v.size ? [`<g:size>${esc(v.size)}</g:size>`] : []),
-    `<g:shipping><g:country>ES</g:country><g:price>${eur(v.priceCents >= SHIPPING_RULES.freeFromCents ? 0 : SHIPPING_RULES.flatCents)}</g:price></g:shipping>`,
+    `<g:shipping><g:country>ES</g:country><g:price>${eur(v.priceCents >= shippingRules().freeFromCents ? 0 : shippingRules().flatCents)}</g:price></g:shipping>`,
   ];
   return `<item>${lines.join("")}</item>`;
 }

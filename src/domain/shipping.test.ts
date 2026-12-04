@@ -30,9 +30,11 @@ describe("zonas de envío", () => {
   });
   it("tarifa fija de España: 4,95 € y gratis desde 60 €", () => {
     const es = shippingZones.find((z) => z.id === "ES")!;
-    expect(flatShippingCents(es, 5999, true)).toBe(495);
-    expect(flatShippingCents(es, 6000, true)).toBe(0);
-    expect(flatShippingCents(es, 0, false)).toBe(0);
+    const feb = new Date("2027-02-01T12:00:00+01:00");
+    expect(flatShippingCents(es, 5999, true, feb)).toBe(495);
+    expect(flatShippingCents(es, 6000, true, feb)).toBe(0);
+    expect(flatShippingCents(es, 0, false, feb)).toBe(0);
+    expect(flatShippingCents(es, 1000, true, new Date("2026-12-20T12:00:00+01:00"))).toBe(0);
   });
   it("el checkout rechaza Canarias, Ceuta, Melilla y otros países", () => {
     expect(customerSchema.safeParse(customer).success).toBe(true);

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BadgeCheck, Lock, Minus, Plus, Truck } from "lucide-react";
 import type { Product } from "@/domain/catalog";
 import { findVariant, fulfillmentLabels } from "@/domain/catalog";
-import { MAX_QTY, SHIPPING_RULES } from "@/domain/cart";
+import { MAX_QTY, shippingRules } from "@/domain/cart";
 import { deliveryWindow, formatDeliveryWindow } from "@/domain/shipping";
 import { ProductArt } from "./product-art";
 import { ProductVisual } from "./product-visual";
@@ -23,6 +23,7 @@ export function ProductPurchase({ product }: { product: Product }) {
   const [view, setView] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [eta, setEta] = useState<string | null>(null);
+  const rules = shippingRules();
   const [showBar, setShowBar] = useState(false);
   const buyRef = useRef<HTMLDivElement>(null);
   const sizesRef = useRef<HTMLFieldSetElement>(null);
@@ -150,7 +151,7 @@ export function ProductPurchase({ product }: { product: Product }) {
                 <li className="flex gap-2.5"><Truck className="mt-0.5 size-4 shrink-0 text-racing" aria-hidden />
                   <span><b className="font-semibold">Pídela hoy y recíbela {eta ?? "en 5 a 11 días laborables"}.</b> Se imprime para ti al hacer el pedido.</span></li>
                 <li className="flex gap-2.5"><Truck className="mt-0.5 size-4 shrink-0 text-transparent" aria-hidden />
-                  <span>Envío {formatPrice(SHIPPING_RULES.flatCents)} · <b className="font-semibold">gratis desde {formatPrice(SHIPPING_RULES.freeFromCents)}</b>{(variant?.priceCents ?? product.priceCents) * 3 >= SHIPPING_RULES.freeFromCents ? " (con 3 prendas ya lo tienes)" : ""}.</span></li>
+                  {rules.promo ? <span><b className="font-semibold">Envío gratis</b> en toda España peninsular y Baleares hasta Reyes, sin mínimo.</span> : <span>Envío {formatPrice(rules.flatCents)} · <b className="font-semibold">gratis desde {formatPrice(rules.freeFromCents)}</b>{(variant?.priceCents ?? product.priceCents) * 3 >= rules.freeFromCents ? " (con 3 prendas ya lo tienes)" : ""}.</span>}</li>
                 <li className="flex gap-2.5"><BadgeCheck className="mt-0.5 size-4 shrink-0 text-racing" aria-hidden />
                   <span>Si llega con algún fallo, te mandamos otra o te devolvemos el dinero. 14 días para devolverla.</span></li>
                 <li className="flex gap-2.5"><Lock className="mt-0.5 size-4 shrink-0 text-racing" aria-hidden />

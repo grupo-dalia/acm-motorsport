@@ -13,7 +13,7 @@ import { activeZonesSummary, anyActiveDutiesZone } from "@/domain/shipping";
 import { DUTIES_NOTICE } from "@/content/shipping";
 import { pinnedRecommendations } from "@/content/promo";
 import { activeCampaign } from "@/content/pricing";
-import { SHIPPING_RULES } from "@/domain/cart";
+import { shippingRules } from "@/domain/cart";
 import { formatPrice } from "@/lib/format";
 import { SurveyPrompt } from "@/components/shop/survey-prompt";
 
@@ -49,7 +49,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         {related.length > 0 && (
           <section className="mt-16 lg:mt-24" aria-labelledby="rel-title">
             <h2 id="rel-title" className="t-title">Te puede gustar</h2>
-            <p className="mt-2 text-slate">{activeCampaign() ? `También con el ${activeCampaign()!.label.replace(/^.*?(−\d+ ?%)$/, "$1")}` : "Combínala"} y envío gratis desde {formatPrice(SHIPPING_RULES.freeFromCents)}.</p>
+            <p className="mt-2 text-slate">{activeCampaign() ? `También con el ${activeCampaign()!.label.replace(/^.*?(−\d+ ?%)$/, "$1")}` : "Combínala"}{shippingRules().promo ? " y el envío es gratis hasta Reyes." : ` y envío gratis desde ${formatPrice(shippingRules().freeFromCents)}.`}</p>
             <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
               {related.map((p) => <ProductCard key={p.id} product={p} />)}
             </div>

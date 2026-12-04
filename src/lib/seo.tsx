@@ -4,7 +4,7 @@ import { absoluteUrl } from "./site";
 import type { Product } from "@/domain/catalog";
 import { SHIPPING_RULES } from "@/domain/cart";
 import { activeCountries } from "@/domain/shipping";
-import { activeCampaign } from "@/content/pricing";
+import { activeCampaign, activeShippingPromo, announcement } from "@/content/pricing";
 
 /** Países con zona de envío activa (src/content/shipping.ts). */
 const activeShippingCountries = () => activeCountries().map((c) => c.code);
@@ -33,12 +33,15 @@ export function pageMetadata({ title, description, path, image, languages, local
  */
 export function campaignShareMetadata(base: { title: string; description: string; url: string }): Pick<Metadata, "openGraph" | "twitter"> | null {
   const c = activeCampaign();
-  if (!c?.ogImage) return null;
-  const title = `${c.label} · ${site.name}`;
-  const description = `${c.banner}. ${base.description}`;
+  const xmas = !c && activeShippingPromo() ? announcement() : null;
+  const og = c?.ogImage ?? (xmas ? "/og/navidad" : null);
+  if (!og) return null;
+  const title = c ? `${c.label} · ${site.name}` : `Regalos de Navidad y Reyes · ${site.name}`;
+  const description = `${c ? c.banner : xmas}. ${base.description}`;
+  const alt = c ? c.banner : xmas ?? "";
   return {
-    openGraph: { title, description, url: base.url, siteName: site.name, locale: site.locale, type: "website", images: [{ url: c.ogImage, width: 1200, height: 630, alt: c.banner }] },
-    twitter: { card: "summary_large_image", title, description, images: [c.ogImage] },
+    openGraph: { title, description, url: base.url, siteName: site.name, locale: site.locale, type: "website", images: [{ url: og, width: 1200, height: 630, alt }] },
+    twitter: { card: "summary_large_image", title, description, images: [og] },
   };
 }
 
@@ -82,6 +85,15 @@ export function personLd() {
     url: absoluteUrl("/motorsport"),
     sameAs: site.social.map((s) => s.href),
     memberOf: { "@type": "SportsTeam", name: site.name },
+  };
+}
+
+/** Preguntas frecuentes como FAQPage. */
+export function faqLd(items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
 }
 
