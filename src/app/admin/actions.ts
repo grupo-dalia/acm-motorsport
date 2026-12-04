@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { authClient, currentAdmin } from "@/lib/supabase/auth";
 import { db } from "@/lib/supabase/service";
+import { navidad2026 } from "@/emails/navidad-2026";
+import { TEAM_INBOX, newsletterLink, sendBatch } from "@/lib/email";
 
 export async function login(_: { error?: string } | undefined, form: FormData) {
   const supa = await authClient();
@@ -31,4 +33,34 @@ export async function toggleLeadHandled(form: FormData) {
   const handled = form.get("handled") === "1";
   await db()?.from("leads").update({ handled_at: handled ? null : new Date().toISOString() }).eq("id", id);
   revalidatePath("/admin");
+}
+
+// ───────── Correo de campaña (Navidad 2026) ─────────
+
+
+/** Personas del club que confirmaron el correo y no se han dado de baja. */
+export async function clubRecipients(): Promise<string[]> {
+  const { data } = (await db()?.from("newsletter_subscribers").select("email").not("confirmed_at", "is", null).is("unsubscribed_at", null)) ?? { data: [] };
+  return (data ?? []).map((r) => r.email as string);
+}
+
+function build(emails: string[]) {
+  return emails.map((to) => {
+    const unsubscribe = newsletterLink(to, "unsubscribe");
+    return { to, subject: navidad2026.subject, html: navidad2026.html("club", unsubscribe), text: navidad2026.text("club", unsubscribe), unsubscribe };
+  });
+}
+
+export async function sendCampaignTest() {
+  if (!(await currentAdmin())) throw new Error("No autorizado");
+  const r = await sendBatch(build([TEAM_INBOX]).map((m) => ({ ...m, subject: `[PRUEBA] ${m.subject}` })), `${navidad2026.id}-test-${Date.now()}`);
+  redirect(`/admin?correo=${r.ok ? "prueba-ok" : "error"}#correo`);
+}
+
+export async function sendCampaignClub(form: FormData) {
+  if (!(await currentAdmin())) throw new Error("No autorizado");
+  if (String(form.get("confirm") ?? "").trim().toUpperCase() !== "ENVIAR") redirect("/admin?correo=sin-confirmar#correo");
+  const emails = await clubRecipients();
+  const r = await sendBatch(build(emails), `${navidad2026.id}-club`);
+  redirect(`/admin?correo=${r.ok ? `enviado-${r.sent}` : "error"}#correo`);
 }

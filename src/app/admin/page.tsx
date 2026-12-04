@@ -5,7 +5,7 @@ import { currentAdmin } from "@/lib/supabase/auth";
 import { db } from "@/lib/supabase/service";
 import { formatPrice } from "@/lib/format";
 import { affiliates } from "@/content/affiliates";
-import { logout, toggleLeadHandled } from "./actions";
+import { clubRecipients, logout, sendCampaignClub, sendCampaignTest, toggleLeadHandled } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +23,8 @@ const statusLabel: Record<string, string> = {
 
 const dt = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
 
-export default async function AdminPage() {
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ correo?: string }> }) {
+  const { correo } = await searchParams;
   const admin = await currentAdmin();
   if (!admin) redirect("/admin/login");
   const supa = db()!;
@@ -36,6 +37,7 @@ export default async function AdminPage() {
     supa.from("newsletter_subscribers").select("email", { count: "exact", head: true }).is("unsubscribed_at", null),
     supa.from("affiliate_clicks").select("affiliate, path").gte("created_at", since30).limit(5000),
   ]);
+  const club = await clubRecipients();
 
   const clicksBy = new Map<string, number>();
   const pagesBy = new Map<string, number>();
@@ -63,6 +65,25 @@ export default async function AdminPage() {
         <Stat label="Suscriptores" value={subsCount.count ?? 0} />
         <Stat label="Clics a afiliados (30 días)" value={clicks.data?.length ?? 0} />
       </dl>
+
+      <section id="correo" className="mt-12 rounded-[8px] border border-line-dark p-6">
+        <h2 className="t-title">Correo de Navidad al Club ACM</h2>
+        <p className="mt-2 text-slate">
+          {club.length} {club.length === 1 ? "persona confirmada" : "personas confirmadas"} en el club (doble confirmación y sin baja). Asunto: «Para Reyes, pide antes del 16 de diciembre (y un 10 % para ti)».
+        </p>
+        {correo && (
+          <p role="status" className="mt-3 font-medium">
+            {correo === "prueba-ok" ? `Prueba enviada a hola@. Revísala antes de enviar al club.` : correo.startsWith("enviado-") ? `Enviado a ${correo.slice(8)} personas.` : correo === "sin-confirmar" ? "Escribe ENVIAR para confirmar." : "No se ha podido enviar. Mira los logs de Vercel."}
+          </p>
+        )}
+        <div className="mt-5 flex flex-wrap items-end gap-4">
+          <form action={sendCampaignTest}><Button variant="outline" size="sm">Enviarme una prueba</Button></form>
+          <form action={sendCampaignClub} className="flex flex-wrap items-end gap-3">
+            <label className="t-small">Escribe ENVIAR<input name="confirm" className="ml-2 h-9 w-28 rounded-[4px] border border-line-dark px-2" autoComplete="off" /></label>
+            <Button size="sm" disabled={club.length === 0}>Enviar al club ({club.length})</Button>
+          </form>
+        </div>
+      </section>
 
       <Section title="Pedidos" empty={!orders.data?.length} emptyText="Todavía no hay pedidos.">
         <div className="overflow-x-auto">

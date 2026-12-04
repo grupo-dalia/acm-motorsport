@@ -35,6 +35,41 @@ export async function sendEmail(msg: { to: string; subject: string; html: string
   }
 }
 
+/**
+ * Envío de campaña en lotes de hasta 100 (API batch de Resend).
+ * `idempotencyKey` evita duplicados si se pulsa dos veces: Resend ignora un lote repetido durante 24 h.
+ */
+export async function sendBatch(msgs: { to: string; subject: string; html: string; text: string; unsubscribe: string }[], idempotencyKey: string) {
+  const key = process.env.EMAIL_PROVIDER_API_KEY;
+  if (!key) return { ok: false as const, sent: 0, error: "Falta EMAIL_PROVIDER_API_KEY" };
+  let sent = 0;
+  for (let i = 0; i < msgs.length; i += 100) {
+    const chunk = msgs.slice(i, i + 100);
+    const res = await fetch("https://api.resend.com/emails/batch", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "Idempotency-Key": `${idempotencyKey}-${i / 100}` },
+      body: JSON.stringify(
+        chunk.map((m) => ({
+          from: FROM,
+          to: [m.to],
+          reply_to: TEAM_INBOX,
+          subject: m.subject,
+          html: m.html,
+          text: m.text,
+          headers: { "List-Unsubscribe": `<${m.unsubscribe}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+        })),
+      ),
+    });
+    if (!res.ok) {
+      const error = (await res.text()).slice(0, 300);
+      console.error("[email batch]", res.status, error);
+      return { ok: false as const, sent, error };
+    }
+    sent += chunk.length;
+  }
+  return { ok: true as const, sent };
+}
+
 // ───────── Plantilla ─────────
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
