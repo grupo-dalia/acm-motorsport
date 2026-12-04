@@ -206,3 +206,8 @@ html.lenis, html.lenis body { height: auto; }
 /* Fuera de capas para que gane a las utilidades. */
 html[data-consent="1"] [data-cookie-banner=""] { display: none; }
 :is(.bg-midnight, .bg-midnight-deep, .bg-ink, .bg-land) .text-racing:not(.on-paper *) { color: var(--color-racing-bright); }
+
+@keyframes advent-pop {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}

@@ -6,7 +6,8 @@ import { ButtonLink } from "@/components/ui/button";
 import { ProductCard } from "@/components/shop/product-card";
 import { catalog } from "@/integrations/commerce";
 import { christmas, activeShippingPromo } from "@/content/pricing";
-import { CLUB_COUPON } from "@/domain/cart";
+import { Snow } from "@/components/navidad/snow";
+import { AdventCalendar, type Door } from "@/components/navidad/advent";
 import { JsonLd, breadcrumbLd, faqLd, pageMetadata } from "@/lib/seo";
 import type { Product } from "@/domain/catalog";
 
@@ -55,8 +56,48 @@ const faqs = [
   { q: "¿Y si no le vale la talla?", a: "Mira la guía de tallas de cada camiseta antes de pedir. Si aun así no le queda bien, escríbenos en los 14 días siguientes a recibirla y te decimos cómo cambiarla. El envío de la talla nueva corre de tu cuenta." },
   { q: "¿Se la puedo mandar directamente a su casa?", a: "Sí. Pon su dirección en el pedido y le llega directamente a él; la confirmación del pedido te llega a ti." },
   { q: "¿Cuánto cuesta el envío?", a: "Nada hasta el 6 de enero: envío gratis a España peninsular y Baleares, sin pedido mínimo." },
-  { q: "¿Hay descuento?", a: `Si te apuntas al Club ACM te llega un 10 % de bienvenida (${CLUB_COUPON}) para tu primer pedido, y se suma al envío gratis.` },
+  { q: "¿Hay descuento?", a: "El envío es gratis hasta Reyes. Y si te apuntas al Club ACM, te mandamos al correo un regalo de bienvenida para tu primer pedido." },
 ];
+
+/** Las 24 casillas: ideas de regalo, curiosidades del motor y pequeños regalos de la web. */
+function buildDoors(bySlug: Map<string, Product>): Door[] {
+  const shirt = (slug: string, text: string) => {
+    const p = bySlug.get(slug);
+    if (!p) return null;
+    const image = p.images ? Object.values(p.images)[0]?.[0] : undefined;
+    return { kind: "producto" as const, title: p.name, text, href: `/tienda/${p.slug}`, cta: "Ver camiseta", image };
+  };
+  const fact = (title: string, text: string, href?: string, cta?: string) => ({ kind: "curiosidad" as const, title, text, href, cta });
+  const gift = (title: string, text: string, href: string, cta: string) => ({ kind: "regalo" as const, title, text, href, cta });
+  const list = [
+    gift("Envío gratis hasta Reyes", "Sin pedido mínimo, a España peninsular y Baleares. Hasta el 6 de enero.", "#regalos", "Ver regalos"),
+    shirt("camiseta-mas-barro-menos-asfalto", "Para el que prefiere una pista embarrada a cualquier autovía."),
+    fact("Montero, no Pajero", "En España el Pajero se vendió como Montero porque el nombre original… digamos que no sonaba muy bien aquí.", "/guias/manual-pajero-iii", "Manual del Pajero"),
+    shirt("camiseta-mas-gas-menos-drama", "La que más se vende en la web. Por algo será."),
+    fact("Todo empezó perdiéndose", "Thierry Sabine se perdió en el desierto de Libia en 1977. Volvió con la idea del París-Dakar, que salió a finales de 1978.", "/noticias/que-es-el-dakar-cuando-empieza-2027", "Qué es el Dakar"),
+    shirt("f-alonso-world-champions", "Blue Era. Para el que se sabe de memoria cierta época azul."),
+    gift("Un manual de taller gratis", "Pares de apriete, distribución y bomba inyectora del Pajero III, paso a paso y sin pagar nada.", "/guias/manual-pajero-iii", "Abrir el manual"),
+    shirt("camiseta-dune-king-4x4", "Para el rey de las dunas, aunque sus dunas sean las de la playa de Matalascañas."),
+    fact("El Dakar vuelve a África", "El Dakar 2027 sale del Algarve el 9 de enero y acaba en Marrakech el 23. Vuelve a África por primera vez desde 2007.", "/noticias/dakar-2027-portugal-marruecos", "Ver el recorrido"),
+    shirt("camiseta-save-the-manuals", "Para el que sigue cambiando de marcha con la mano izquierda y no piensa parar."),
+    shirt("sudadera-overland-division-4x4", "Sudadera gorda para las mañanas de enero en el monte."),
+    fact("Internet en mitad de la nada", "Llevamos un Starlink Mini en el techo del Pajero: más de 200 Mbps circulando por una secundaria.", "/noticias/starlink-mini-en-movimiento-prueba-real", "Ver la prueba"),
+    shirt("camiseta-sin-plomo-98", "Sin Plomo 98, en ocho colores. Para el que distingue el olor de la gasolina buena."),
+    shirt("camiseta-overland-division-4x4", "Para el que tiene la ruta del próximo puente ya en el GPS."),
+    gift("Dónde ver el Dakar 2027", "Canales, horarios y cómo seguirlo desde España, para que no se pierda ni una etapa.", "/noticias/ver-el-dakar-2027-en-directo-desde-espana", "Leer la guía"),
+    shirt("camiseta-club-del-cambio-manual", "Club del Cambio Manual: se entra pisando el embrague."),
+    shirt("camiseta-gasolina-en-las-venas", "Análisis de sangre: 98 octanos."),
+    fact("Un coche de 1989 camino del Dakar", "Nuestro Pajero es de 1989 y compite en rally todoterreno. El objetivo es llegar al Dakar, y cada camiseta empuja un poco.", "/objetivo-dakar", "El camino al Dakar"),
+    shirt("camiseta-beyond-the-road-4x4", "Para el que cree que donde acaba el asfalto empieza lo bueno."),
+    shirt("sudadera-rey-del-barro-4x4", "Rey del Barro. Con capucha, por si llueve en el tramo."),
+    gift("Apúntate al Club ACM", "Te mandamos al correo un regalo de bienvenida para tu primer pedido, y avisos de camisetas nuevas.", "/newsletter", "Apuntarme"),
+    shirt("camiseta-sin-miedo-a-la-arena-4x4", "Para el que baja presión a las ruedas sin que se lo diga nadie."),
+    shirt("camiseta-eat-sleep-race-repeat", "Comer, dormir, correr. Repetir hasta que se acabe la temporada."),
+    gift("Feliz Nochebuena", "Gracias por pasarte por aquí este diciembre. Nos vemos en el Dakar (viéndolo por la tele, de momento).", "/tienda", "Ver la tienda"),
+  ];
+  const fallback = { kind: "regalo" as const, title: "Una camiseta para regalar", text: "Tenemos camisetas para cada tipo de flipado del motor.", href: "#regalos", cta: "Ver regalos" };
+  return list.map((d, i) => ({ day: i + 1, ...(d ?? fallback) }));
+}
 
 export default async function NavidadPage() {
   const crumbs = [{ label: "Regalos de Navidad", href: "/navidad" }];
@@ -66,11 +107,14 @@ export default async function NavidadPage() {
   const xmasOpen = now <= new Date(christmas.orderBy);
   const reyesOpen = now <= new Date(christmas.reyesBy);
   const freeShipping = activeShippingPromo(now);
+  const doors = buildDoors(bySlug);
 
   return (
     <>
       <JsonLd data={breadcrumbLd(crumbs)} />
       <JsonLd data={faqLd(faqs)} />
+      <div className="relative overflow-hidden bg-midnight">
+      <Snow className="z-10" />
       <PageHero
         title="Regala gasolina."
         lead="Camisetas y sudaderas del equipo para quien tiene un 4x4, sigue el Dakar o no se pierde una carrera. Diseñadas por nosotros e impresas para cada pedido."
@@ -102,6 +146,22 @@ export default async function NavidadPage() {
         </Container>
       </section>
 
+      <section className="relative bg-midnight pb-20" aria-labelledby="adviento">
+        <Container>
+          <div className="flex gap-2" aria-hidden>
+            <span className="h-2 w-12 -skew-x-[30deg] bg-racing" />
+            <span className="h-2 w-24 -skew-x-[30deg] bg-[#f7c600]" />
+            <span className="h-2 w-12 -skew-x-[30deg] bg-racing" />
+          </div>
+          <h2 id="adviento" className="t-display mt-6">Calendario de Adviento ACM</h2>
+          <p className="mt-3 max-w-[60ch] text-lg opacity-75">Una casilla por día hasta Nochebuena. Abre la de hoy: unas veces es una idea de regalo, otras una curiosidad del motor y otras un regalo de verdad.</p>
+          <div className="mt-10 max-w-[760px]">
+            <AdventCalendar doors={doors} />
+          </div>
+        </Container>
+      </section>
+      </div>
+
       <div id="regalos" className="on-paper">
         {groups.map((g) => {
           const items = g.slugs.map((s) => bySlug.get(s)).filter(Boolean) as Product[];
@@ -132,7 +192,7 @@ export default async function NavidadPage() {
             </dl>
             <div className="mt-12 flex flex-wrap items-center gap-6">
               <ButtonLink href="/tienda">Ver toda la tienda</ButtonLink>
-              <Link href="/newsletter" className="link-u">Apuntarme al Club ACM (10 % de bienvenida)</Link>
+              <Link href="/newsletter" className="link-u">Apuntarme al Club ACM</Link>
             </div>
           </Container>
         </section>
