@@ -112,7 +112,7 @@ export function AdventCalendar({ doors }: { doors: Door[] }) {
             <p className="t-title mt-4">{active.title}</p>
             <p className="mt-2 text-slate">{active.text}</p>
             {active.href && (
-              <Link href={active.href} className="mt-5 inline-flex h-11 items-center rounded-[var(--radius-btn)] bg-racing px-5 font-medium text-paper no-underline hover:bg-racing-dark">
+              <Link href={active.href} onClick={() => setActive(null)} className="mt-5 inline-flex h-11 items-center rounded-[var(--radius-btn)] bg-racing px-5 font-medium text-paper no-underline hover:bg-racing-dark">
                 {active.cta ?? "Ver"}
               </Link>
             )}
