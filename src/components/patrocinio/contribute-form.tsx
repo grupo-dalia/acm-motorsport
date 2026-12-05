@@ -93,7 +93,7 @@ export function ContributeForm({ lang, packages, open }: { lang: Lang; packages:
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-10 lg:grid-cols-[1.1fr_1fr]" noValidate>
+    <form onSubmit={submit} className="grid gap-10 text-ink lg:grid-cols-[1.1fr_1fr]" noValidate>
       <fieldset>
         <legend className="t-small uppercase tracking-[0.14em] text-slate">{tx.choose}</legend>
         <div className="mt-4 grid gap-3">
@@ -130,7 +130,7 @@ export function ContributeForm({ lang, packages, open }: { lang: Lang; packages:
           <legend className={label}>{tx.party}</legend>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {(["person", "company"] as const).map((v) => (
-              <button type="button" key={v} onClick={() => { setParty(v); if (v === "company") setDisplay("company"); else if (display === "company") setDisplay("name"); }} className={`h-11 rounded-[6px] border text-sm font-medium ${party === v ? "border-ink bg-ink text-paper" : "border-line-dark"}`} aria-pressed={party === v}>
+              <button type="button" key={v} onClick={() => { setParty(v); if (v === "company") setDisplay("company"); else if (display === "company") setDisplay("name"); }} className={`h-11 rounded-[6px] border text-sm font-medium ${party === v ? "border-ink bg-ink text-paper" : "border-line-dark text-ink"}`} aria-pressed={party === v}>
                 {v === "person" ? tx.person : tx.company}
               </button>
             ))}
@@ -144,25 +144,25 @@ export function ContributeForm({ lang, packages, open }: { lang: Lang; packages:
           <label className={label}>{tx.country}<input name="country" defaultValue="ES" maxLength={2} autoComplete="country" className={`${field} uppercase`} /></label>
         </div>
         {party === "person" && (
-          <label className="flex items-center gap-3 text-sm"><input type="checkbox" checked={invoice} onChange={(e) => setInvoice(e.target.checked)} />{tx.invoice}</label>
+          <label className="flex items-center gap-3 text-sm"><input type="checkbox" style={{ accentColor: "#e3141e" }} className="h-5 w-5 shrink-0"  checked={invoice} onChange={(e) => setInvoice(e.target.checked)} />{tx.invoice}</label>
         )}
 
         <fieldset>
           <legend className={label}>{tx.display}</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {([["name", tx.displayName], ...(party === "company" ? [["company", tx.displayCompany]] : []), ["anonymous", tx.displayAnon]] as [typeof display, string][]).map(([v, l]) => (
-              <button type="button" key={v} onClick={() => setDisplay(v)} className={`h-10 rounded-full border px-4 text-sm ${display === v ? "border-ink bg-ink text-paper" : "border-line-dark"}`} aria-pressed={display === v}>{l}</button>
+              <button type="button" key={v} onClick={() => setDisplay(v)} className={`h-10 rounded-full border px-4 text-sm ${display === v ? "border-ink bg-ink text-paper" : "border-line-dark text-ink"}`} aria-pressed={display === v}>{l}</button>
             ))}
           </div>
         </fieldset>
         {display !== "anonymous" && (
           <>
             <label className={label}>{tx.publicName}<input name="publicName" maxLength={60} className={field} /><span className="mt-1 block text-xs font-normal text-slate">{tx.publicNameHint}</span></label>
-            <label className="flex items-start gap-3 text-sm"><input type="checkbox" name="publish" required className="mt-1" />{tx.publish}</label>
+            <label className="flex items-start gap-3 text-sm"><input type="checkbox" style={{ accentColor: "#e3141e" }}  name="publish" required className="mt-0.5 h-5 w-5 shrink-0" />{tx.publish}</label>
           </>
         )}
-        <label className="flex items-start gap-3 text-sm"><input type="checkbox" name="terms" required className="mt-1" /><span>{tx.terms} <Link href={spPaths[lang].terms} target="_blank" className="link-u">{tx.termsLink}</Link>.</span></label>
-        <label className="flex items-start gap-3 text-sm"><input type="checkbox" name="marketing" className="mt-1" />{tx.marketing}</label>
+        <label className="flex items-start gap-3 text-sm"><input type="checkbox" style={{ accentColor: "#e3141e" }}  name="terms" required className="mt-0.5 h-5 w-5 shrink-0" /><span>{tx.terms} <Link href={spPaths[lang].terms} target="_blank" className="link-u">{tx.termsLink}</Link>.</span></label>
+        <label className="flex items-start gap-3 text-sm"><input type="checkbox" style={{ accentColor: "#e3141e" }}  name="marketing" className="mt-0.5 h-5 w-5 shrink-0" />{tx.marketing}</label>
 
         {error && <p role="alert" className="rounded-[6px] bg-racing/10 p-3 text-sm text-racing-dark">{error}</p>}
         {!open && <p role="status" className="rounded-[6px] bg-ink p-3 text-sm text-paper">{lang === "en" ? "Payments open very soon. Meanwhile, businesses can send a request below." : "Abrimos los pagos muy pronto. Mientras, si eres empresa, puedes mandarnos tu solicitud más abajo."}</p>}
