@@ -153,14 +153,17 @@ export async function SponsorshipPage({ lang }: { lang: Lang }) {
       )}
 
       {/* Aportar */}
-      <section id="aportar" className="scroll-mt-20 border-t border-line-dark bg-mist py-20 lg:py-28" aria-labelledby="aportar-t">
+      <section id="aportar" className="scroll-mt-20 border-t border-line-dark bg-mist py-20 text-ink lg:py-28" aria-labelledby="aportar-t">
         <Container>
           <h2 id="aportar-t" className="t-display">{tx.packagesTitle}</h2>
           <p className="mt-3 max-w-[70ch] text-lg text-slate">{tx.packagesLead}</p>
           <div className="mt-10">{direct.length > 0 ? <ContributeForm lang={lang} packages={direct} open={sponsorshipPaymentsOpen()} /> : null}</div>
 
           {onRequest.length > 0 && (
-            <ul className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <>
+            <h3 className="t-sub mt-16">{tx.bizPkTitle}</h3>
+            <p className="mt-2 max-w-[70ch] text-slate">{tx.bizPkLead}</p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {onRequest.map((p) => (
                 <li key={p.id} className="flex flex-col rounded-[8px] border border-line-dark bg-paper p-5">
                   <div className="flex items-baseline justify-between gap-3">
@@ -168,10 +171,11 @@ export async function SponsorshipPage({ lang }: { lang: Lang }) {
                     <p className="font-semibold">{p.priceCents ? formatPrice(p.priceCents) : p.minCents ? `${tx.from} ${formatPrice(p.minCents)}` : tx.bespoke}</p>
                   </div>
                   <p className="mt-2 flex-1 text-slate">{p.i18n[lang]?.perk}</p>
-                  <a href={`?interes=${p.id}#empresas`} className="mt-4 inline-flex h-11 w-fit items-center rounded-[var(--radius-btn)] border border-ink px-5 font-medium hover:bg-ink hover:text-paper">{tx.ask} · {tx.onRequest.toLowerCase()}</a>
+                  <a href={`?interes=${p.id}#empresas`} className="mt-4 inline-flex h-11 w-fit items-center rounded-[var(--radius-btn)] border border-ink px-5 font-medium hover:bg-ink hover:text-paper">{tx.proposal}</a>
                 </li>
               ))}
             </ul>
+            </>
           )}
 
           <h3 className="t-title mt-16">{tx.otherWaysTitle}</h3>
