@@ -199,7 +199,10 @@ export async function SponsorshipPage({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
-          <a href="#empresas" className="mt-8 inline-flex h-12 items-center rounded-[var(--radius-btn)] bg-paper px-6 font-semibold text-ink hover:bg-paper/90">{tx.ctaSecondary}</a>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#empresas" className="inline-flex h-12 items-center rounded-[var(--radius-btn)] bg-paper px-6 font-semibold text-ink hover:bg-paper/90">{tx.ctaSecondary}</a>
+            <a href={tx.dossierHref} download className="inline-flex h-12 items-center rounded-[var(--radius-btn)] border border-paper/40 px-6 font-semibold text-paper hover:bg-paper/10">{tx.dossier}</a>
+          </div>
         </Container>
       </section>
 

@@ -27,6 +27,8 @@ export const t = {
     lead: "Corremos el Campeonato de España de Rallyes Todoterreno con un Mitsubishi Pajero de 1989, y el Dakar es la meta. Puedes entrar en el equipo desde 10 €, como persona, como comercio o como empresa.",
     ctaPrimary: "Quiero formar parte",
     ctaSecondary: "Soy una empresa",
+    dossier: "Descargar dossier (PDF)",
+    dossierHref: "/patrocinio/dossier-acm-2027-es.pdf",
     storyTitle: "Por qué lo hacemos así",
     story: [
       "Soy Andrés Cubero Moreno, piloto cordobés de rally todoterreno, mecánico y creador de contenido. Debuté en el CERTT en 2024 con un Pajero de 1989 y acabé 5.º en el Rallye TT Jaén Mar de Olivos.",
@@ -147,6 +149,8 @@ export const t = {
     lead: "We race the Spanish Rally Raid Championship (CERTT) in a 1989 Mitsubishi Pajero, and the Dakar is the goal. You can join the team from €10, as an individual, a local business or a brand.",
     ctaPrimary: "I want in",
     ctaSecondary: "I'm a business",
+    dossier: "Download the deck (PDF)",
+    dossierHref: "/patrocinio/dossier-acm-2027-en.pdf",
     storyTitle: "Why we do it this way",
     story: [
       "I'm Andrés Cubero Moreno, a rally raid driver from Córdoba (Spain), mechanic and content creator. I debuted in the CERTT in 2024 with a 1989 Pajero and finished 5th at Rallye TT Jaén Mar de Olivos.",

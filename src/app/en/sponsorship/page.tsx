@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   title: t.en.meta.title,
   description: t.en.meta.description,
   path: spPaths.en.page,
-  image: "/media/garrotxa-pajero-tramo.jpg",
+  image: "/og/patrocinio-en.jpg",
   locale: "en_GB",
   languages: { es: spPaths.es.page, en: spPaths.en.page, "x-default": spPaths.es.page },
 });
