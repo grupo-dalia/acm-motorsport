@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
@@ -65,6 +66,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <Stat label="Suscriptores" value={subsCount.count ?? 0} />
         <Stat label="Clics a afiliados (30 días)" value={clicks.data?.length ?? 0} />
       </dl>
+
+      <Link href="/admin/patrocinio" className="mt-12 flex items-center justify-between rounded-[8px] bg-ink p-6 text-paper hover:bg-ink/90">
+        <span className="t-title">Patrocinio 2027</span><span>Paquetes, aportaciones, solicitudes →</span>
+      </Link>
 
       <section id="correo" className="mt-12 rounded-[8px] border border-line-dark p-6">
         <h2 className="t-title">Correo de Navidad al Club ACM</h2>

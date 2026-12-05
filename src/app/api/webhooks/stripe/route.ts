@@ -6,12 +6,14 @@ import { sendPurchaseToMeta } from "@/lib/meta-capi";
 import { TEAM_INBOX, html, layout, sendEmail } from "@/lib/email";
 import { formatPrice } from "@/lib/format";
 import { absoluteUrl } from "@/lib/site";
+import { handleSponsorshipEvent } from "./sponsorship";
 
 /**
  * Webhook de Stripe. Única vía por la que un pedido pasa a "pagado".
  * Eventos a activar en el Dashboard (Desarrolladores → Webhooks → endpoint …/api/webhooks/stripe):
  *   checkout.session.completed, checkout.session.async_payment_succeeded,
  *   checkout.session.async_payment_failed, checkout.session.expired
+ *   (patrocinio, además) charge.refunded, charge.dispute.created
  */
 export async function POST(req: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -28,6 +30,8 @@ export async function POST(req: Request) {
   }
 
   try {
+    // Patrocinio: flujo aparte, no toca pedidos ni Printful.
+    if (await handleSponsorshipEvent(event)) return NextResponse.json({ received: true });
     switch (event.type) {
       case "checkout.session.completed":
       case "checkout.session.async_payment_succeeded": {

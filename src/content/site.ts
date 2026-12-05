@@ -41,6 +41,7 @@ export const legalNav: NavItem[] = [
   { label: "Envíos", href: "/legal/envios" },
   { label: "Devoluciones", href: "/legal/devoluciones" },
   { label: "IVA y precios", href: "/legal/iva-y-precios" },
+  { label: "Condiciones del patrocinio", href: "/legal/condiciones-patrocinio" },
 ];
 
 /** Submarcas del ecosistema ACM */

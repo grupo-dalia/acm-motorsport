@@ -22,7 +22,7 @@ export function stripe(): Stripe {
 
 /** Tipo de IVA 21 % incluido en precio. Se busca una vez y, si no existe, se crea. */
 let vatRateId: string | null = null;
-async function vatRate(s: Stripe): Promise<string> {
+export async function vatRate(s: Stripe): Promise<string> {
   if (vatRateId) return vatRateId;
   const list = await s.taxRates.list({ active: true, inclusive: true, limit: 100 });
   const found = list.data.find((r) => r.percentage === 21 && r.country === "ES" && r.metadata?.acm === "iva21");

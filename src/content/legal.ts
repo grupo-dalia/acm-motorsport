@@ -97,6 +97,22 @@ export const legalDocs: LegalDoc[] = [
     ],
   },
   {
+    slug: "condiciones-patrocinio",
+    title: "Condiciones del patrocinio (borrador)",
+    description: "Condiciones para participar en el patrocinio de Objetivo Dakar 2027. Borrador pendiente de revisión legal y fiscal antes de activar pagos reales.",
+    sections: [
+      { h: "Quién", p: [`El patrocinio lo gestiona ${TITULAR}, como autónomo, para la temporada deportiva 2027 del proyecto Objetivo Dakar (piloto: Andrés Cubero Moreno; vehículo: Mitsubishi Pajero de 1989).`] },
+      { h: "Qué es y qué no es", p: ["Participar es contratar un patrocinio: a cambio de tu aportación recibes la contraprestación del paquete que elijas (tu nombre en el muro digital, en la zona colectiva del coche, tu logotipo, etc.).", "No es una donación benéfica. No presentamos las aportaciones como deducibles fiscalmente.", "No prometemos resultados deportivos ni un número concreto de seguidores, visualizaciones o impactos."] },
+      { h: "Precio e IVA", p: ["Los importes incluyen el IVA español vigente (21 %). Si lo pides, o si participas como empresa, te enviamos factura por correo con los datos fiscales que nos facilites. El cobro se hace en euros a través de Stripe."] },
+      { h: "Paquetes con espacio en el coche", p: ["Los paquetes que incluyen logotipo o un espacio físico se confirman antes del pago: comprobamos disponibilidad, medidas y compatibilidad con otros patrocinadores. No concedemos exclusividad salvo pacto expreso por escrito.", "Nos reservamos rechazar logotipos o nombres ofensivos, ilegales, engañosos o que choquen con patrocinadores existentes; en ese caso te devolvemos el importe."] },
+      { h: "Publicación de tu nombre", p: ["Solo publicamos tu nombre o el de tu empresa si nos das permiso expreso. Puedes elegir participar de forma anónima y puedes pedirnos que lo retiremos cuando quieras escribiendo a hola@acmmotorsport.com."] },
+      { h: "Si una carrera se cancela, el coche se avería o no completamos la temporada", p: ["Las contraprestaciones digitales (muro, web y redes) se mantienen.", "Las contraprestaciones en el coche se trasladan a la siguiente prueba que podamos disputar. Si no pudiéramos disputar ninguna prueba en la temporada, te ofreceremos trasladarlas a la siguiente temporada o la devolución de la parte proporcional de la contraprestación física pendiente."] },
+      { h: "Desistimiento", p: ["Si participas como consumidor, tienes 14 días naturales desde el pago para desistir sin dar explicaciones, escribiendo a hola@acmmotorsport.com. Si en ese plazo ya hemos prestado la contraprestación (por ejemplo, tu nombre ya publicado en el muro) con tu consentimiento, la devolución será proporcional a lo no prestado."] },
+      { h: "Reembolsos y disputas", p: ["Los reembolsos se hacen por el mismo medio de pago. Un reembolso o una disputa bancaria retira la aportación del contador público y, en su caso, el nombre del muro."] },
+      { h: "Datos personales", p: ["Usamos tus datos para gestionar el patrocinio, la facturación y, si lo aceptas, para enviarte novedades del proyecto. Más información en la política de privacidad."] },
+    ],
+  },
+  {
     slug: "iva-y-precios",
     title: "Información de IVA y precios",
     description: "Cómo se muestran precios e impuestos.",
