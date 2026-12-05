@@ -57,7 +57,7 @@ export async function SponsorshipPage({ lang }: { lang: Lang }) {
 
       {/* Cabecera */}
       <section className="relative isolate flex min-h-[92svh] items-end overflow-hidden bg-ink text-paper">
-        <Image src="/media/garrotxa-pajero-tramo.jpg" alt={lang === "en" ? "The 1989 Mitsubishi Pajero racing on a gravel stage" : "El Mitsubishi Pajero de 1989 en un tramo de tierra"} fill priority sizes="100vw" className="-z-10 object-cover" />
+        <Image src="/media/patrocinio-hero.jpg" alt={lang === "en" ? "The 1989 Mitsubishi Pajero racing on a gravel stage" : "El Mitsubishi Pajero de 1989 en un tramo de tierra"} fill priority unoptimized sizes="100vw" className="-z-10 object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/10" />
         <Container className="pb-16 pt-40 lg:pb-24">
           <p className="inline-block -skew-x-12 bg-racing px-4 py-1.5 text-sm font-bold uppercase tracking-[0.16em]"><span className="inline-block skew-x-12">{tx.kicker}</span></p>
@@ -264,7 +264,7 @@ export async function SponsorshipPage({ lang }: { lang: Lang }) {
             <h2 id="empresas-t" className="t-display">{tx.contactTitle}</h2>
             <p className="mt-4 text-lg text-paper/75">{tx.contactLead}</p>
             <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-[8px] lg:block">
-              <Image src="/media/selva-salida-euro4x4parts.jpg" alt={lang === "en" ? "The Pajero at the start ramp with sponsor stickers" : "El Pajero en la salida con los adhesivos de los patrocinadores"} fill sizes="40vw" className="object-cover" />
+              <Image src="/media/patrocinio-coche.jpg" alt={lang === "en" ? "The Pajero at the start ramp with sponsor stickers" : "El Pajero en la salida con los adhesivos de los patrocinadores"} fill unoptimized sizes="40vw" className="object-cover" />
             </div>
           </div>
           <RequestForm lang={lang} options={requestOptions} />
