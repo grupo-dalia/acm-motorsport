@@ -91,6 +91,10 @@ export default async function CentralPage({ searchParams }: { searchParams: Prom
           <span><span className="block font-bold">Oficina de contenido</span><span className="block text-sm text-slate">Novedades de Martín: ideas, avances y decisiones</span></span>
           <ArrowRight className="size-5 shrink-0 text-racing" aria-hidden="true" />
         </Link>
+        <Link href="/admin/central/agenda" className="group flex items-center justify-between gap-4 rounded-xl border border-line-dark bg-white p-4 hover:border-racing sm:p-5">
+          <span><span className="font-bold">Agenda de contenido</span><span className="block text-sm text-slate">Pon fecha a tus ideas, rodajes y directos</span></span>
+          <ArrowRight className="size-5 shrink-0 text-racing" aria-hidden="true" />
+        </Link>
         <Link href="/admin/central/facturacion/analisis" className="group flex items-center justify-between gap-4 rounded-xl border border-racing/45 bg-white p-4 hover:border-racing sm:p-5">
           <span><span className="font-bold">Gastos e ingresos</span><span className="block text-sm text-slate">Compras, cobros y pagos pendientes de verificar</span></span>
           <ArrowRight className="size-5 shrink-0 text-racing" aria-hidden="true" />
