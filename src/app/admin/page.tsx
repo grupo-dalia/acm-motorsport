@@ -67,6 +67,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <Stat label="Clics a afiliados (30 días)" value={clicks.data?.length ?? 0} />
       </dl>
 
+      <Link href="/admin/central" className="mt-12 flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-line-dark p-6 hover:bg-ink/5">
+        <span className="t-title">Central ACM</span><span>Seguimientos, cobros y facturas pendientes →</span>
+      </Link>
+
       <Link href="/admin/patrocinio" className="mt-12 flex items-center justify-between rounded-[8px] bg-ink p-6 text-paper hover:bg-ink/90">
         <span className="t-title">Patrocinio 2027</span><span>Paquetes, aportaciones, solicitudes →</span>
       </Link>
