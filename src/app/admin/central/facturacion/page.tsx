@@ -38,7 +38,10 @@ export default async function BillingPage({searchParams}: {searchParams: Promise
       <Link href="/admin/central?vista=facturas" className="link-u text-sm">Volver a la Central</Link>
       <h1 className="t-display mt-3">Facturación de servicios</h1>
       <p className="mt-2">Emite con número correlativo, descarga el PDF y conserva el registro.</p>
-      <Link href="/admin/central/facturacion/recibidas" className="link-u mt-3 inline-block">Abrir facturas recibidas →</Link>
+      <div className="mt-3 flex flex-wrap gap-4">
+        <Link href="/admin/central/facturacion/recibidas" className="link-u">Facturas recibidas →</Link>
+        <Link href="/admin/central/facturacion/analisis" className="link-u">Análisis de gastos e ingresos →</Link>
+      </div>
     </header>
     {error && <p role="alert" className="rounded-lg bg-mist p-4">{errors[error] ?? errors.db}</p>}
     {ok && <p role="status" className="rounded-lg bg-mist p-4">{okText[ok] ?? "Cambios guardados."}</p>}
@@ -83,7 +86,7 @@ export default async function BillingPage({searchParams}: {searchParams: Promise
       <p className="mt-2 text-sm text-slate">Aquí se guardan las facturas de servicios emitidas desde la Central. No modifica ni duplica las de Stripe.</p>
       {issued?.data?.length ? <ul className="mt-4 divide-y divide-line-dark">{issued.data.map((r)=><li className="flex flex-wrap items-center justify-between gap-2 py-3" key={r.id}>
         <div><p className="font-bold">{r.display_number} · {r.snapshot.client_name}</p><p className="text-sm">{date.format(new Date(r.issued_on+"T12:00:00Z"))} · {formatPrice(r.total_cents)}</p></div>
-        <a className="link-u" href={`/admin/central/facturacion/${r.id}/pdf`}>Descargar PDF</a>
+        <a className="link-u" href={`/admin/central/facturacion/${r.id}/pdf?v=acm-2`}>Descargar PDF ACM</a>
       </li>)}</ul> : <p className="mt-3">Aún no se ha emitido ninguna factura aquí.</p>}
     </section>
     <details className="rounded-xl border border-line-dark bg-white p-5">

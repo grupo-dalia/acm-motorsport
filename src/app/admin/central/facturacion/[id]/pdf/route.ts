@@ -16,5 +16,5 @@ export async function GET(req: Request, {params}: {params: Promise<{id:string}>}
   if (!result.data) return new Response(null,{status:404,headers:noCache});
   const r=result.data;
   const bytes=await renderServiceInvoice(r);
-  return new Response(Buffer.from(bytes),{headers:{...noCache,"Content-Type":"application/pdf","Content-Disposition":`attachment; filename="Factura-${r.display_number}.pdf"`}});
+  return new Response(Buffer.from(bytes),{headers:{...noCache,"Content-Type":"application/pdf","X-ACM-PDF-Template":"acm-2","Content-Disposition":`attachment; filename="Factura-${r.display_number}-ACM-Motorsport.pdf"`}});
 }

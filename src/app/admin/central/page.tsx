@@ -87,6 +87,10 @@ export default async function CentralPage({ searchParams }: { searchParams: Prom
       {errors.length > 0 && <p role="status" className="rounded-lg border border-line-dark bg-mist p-4 text-sm">No se pudo consultar: {errors.join(", ")}.</p>}
 
       {!view && <>
+        <Link href="/admin/central/facturacion/analisis" className="group flex items-center justify-between gap-4 rounded-xl border border-racing/45 bg-white p-4 hover:border-racing sm:p-5">
+          <span><span className="font-bold">Gastos e ingresos</span><span className="block text-sm text-slate">Compras, cobros y pagos pendientes de verificar</span></span>
+          <ArrowRight className="size-5 shrink-0 text-racing" aria-hidden="true" />
+        </Link>
         <nav className="grid grid-cols-2 gap-3 lg:grid-cols-3" aria-label="Áreas de la Central">
           {tiles.map((tile) => {
             const Icon = tile.icon;
