@@ -62,6 +62,8 @@ export function isValidPostalCode(country: string, postalCode: string): boolean 
     case "PT":
       return /^\d{4}-?\d{3}$/.test(cp);
     default:
+      // Países donde no se usa código postal (Bolivia, Panamá, Emiratos): se acepta vacío.
+      if (["BO", "PA", "AE"].includes(country.toUpperCase()) && cp === "") return true;
       return cp.length >= 2 && cp.length <= 12;
   }
 }

@@ -40,10 +40,10 @@ export const ES_ISLANDS_POSTAL_PREFIXES = ["35", "38", "51", "52"];
 
 export const shippingZones: ShippingZone[] = [
   { id: "ES", active: true, label: "España peninsular y Baleares", countries: ["ES"], currency: "EUR", vat: "included", dutiesNotice: false, rate: { type: "flat", flatCents: 495, freeFromCents: 6000 } },
-  { id: "ES-islas", active: false, label: "Canarias, Ceuta y Melilla", countries: ["ES"], postalPrefixes: ES_ISLANDS_POSTAL_PREFIXES, currency: "EUR", vat: "exempt", dutiesNotice: true, rate: { type: "printful", marginCents: 100 } },
-  { id: "UE", active: false, label: "Unión Europea", countries: EU_COUNTRIES, currency: "EUR", vat: "included", dutiesNotice: false, rate: { type: "printful", marginCents: 100 } },
-  { id: "LATAM", active: false, label: "Latinoamérica", countries: LATAM_COUNTRIES, currency: "USD", vat: "exempt", dutiesNotice: true, rate: { type: "printful", marginCents: 100 } },
-  { id: "resto", active: false, label: "Resto del mundo", countries: "*", currency: "EUR", vat: "exempt", dutiesNotice: true, rate: { type: "printful", marginCents: 100 } },
+  { id: "ES-islas", active: true, label: "Canarias, Ceuta y Melilla", countries: ["ES"], postalPrefixes: ES_ISLANDS_POSTAL_PREFIXES, currency: "EUR", vat: "exempt", dutiesNotice: true, rate: { type: "printful", marginCents: 100 } },
+  { id: "UE", active: true, label: "Unión Europea", countries: EU_COUNTRIES, currency: "EUR", vat: "included", dutiesNotice: false, rate: { type: "printful", marginCents: 100 } },
+  { id: "LATAM", active: true, label: "Latinoamérica", countries: LATAM_COUNTRIES, currency: "EUR", vat: "exempt", dutiesNotice: true, rate: { type: "printful", marginCents: 100 } },
+  { id: "resto", active: true, label: "Resto del mundo", countries: "*", currency: "EUR", vat: "exempt", dutiesNotice: true, rate: { type: "printful", marginCents: 100 } },
 ];
 
 /** Nombres de países para el selector del checkout (solo hace falta tener los de zonas activas). */
@@ -51,6 +51,10 @@ export const countryNames: Record<string, string> = {
   ES: "España", PT: "Portugal", FR: "Francia", DE: "Alemania", IT: "Italia", NL: "Países Bajos", BE: "Bélgica", AT: "Austria", IE: "Irlanda",
   MX: "México", AR: "Argentina", CL: "Chile", CO: "Colombia", PE: "Perú", UY: "Uruguay", PY: "Paraguay", BO: "Bolivia", EC: "Ecuador", VE: "Venezuela",
   CR: "Costa Rica", PA: "Panamá", GT: "Guatemala", HN: "Honduras", SV: "El Salvador", NI: "Nicaragua", DO: "República Dominicana", PR: "Puerto Rico",
+  BG: "Bulgaria", HR: "Croacia", CY: "Chipre", CZ: "Chequia", DK: "Dinamarca", EE: "Estonia", FI: "Finlandia", GR: "Grecia", HU: "Hungría", LV: "Letonia",
+  LT: "Lituania", LU: "Luxemburgo", MT: "Malta", PL: "Polonia", RO: "Rumanía", SK: "Eslovaquia", SI: "Eslovenia", SE: "Suecia",
+  US: "Estados Unidos", CA: "Canadá", GB: "Reino Unido", CH: "Suiza", NO: "Noruega", AD: "Andorra", BR: "Brasil", AU: "Australia", NZ: "Nueva Zelanda",
+  JP: "Japón", MA: "Marruecos", IL: "Israel", AE: "Emiratos Árabes Unidos", ZA: "Sudáfrica",
 };
 
 export const DUTIES_NOTICE = "Los aranceles e impuestos de importación los paga el cliente al recibir el pedido.";

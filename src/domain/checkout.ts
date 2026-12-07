@@ -8,7 +8,7 @@ export const customerBaseSchema = z.object({
   address1: z.string().trim().min(5, "Dirección completa").max(160),
   address2: z.string().trim().max(160).optional().or(z.literal("")),
   city: z.string().trim().min(2, "Localidad").max(80),
-  postalCode: z.string().trim().min(2, "Código postal").max(12),
+  postalCode: z.string().trim().max(12),
   province: z.string().trim().min(2, "Provincia").max(80),
   country: z.string().trim().length(2).toUpperCase(),
   phone: z.string().trim().max(30).optional().or(z.literal("")),
@@ -20,7 +20,7 @@ export function refineCustomer(c: { country: string; postalCode: string }, ctx: 
     ctx.addIssue({ code: "custom", path: ["postalCode"], message: c.country === "ES" ? "Código postal español de 5 cifras" : "Código postal no válido" });
     return;
   }
-  // Solo se vende a las zonas activas (src/content/shipping.ts). Hoy: España peninsular y Baleares.
+  // Solo se vende a las zonas activas (src/content/shipping.ts).
   if (!activeZoneFor(c.country, c.postalCode)) {
     ctx.addIssue({ code: "custom", path: ["postalCode"], message: c.country === "ES" ? "De momento no enviamos a Canarias, Ceuta ni Melilla." : "De momento no enviamos a este país." });
   }

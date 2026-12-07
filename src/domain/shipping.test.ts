@@ -6,16 +6,15 @@ import { customerSchema } from "./checkout";
 const customer = { email: "a@b.es", name: "Ana Pérez", address1: "Calle Mayor 1", city: "Madrid", postalCode: "28001", province: "Madrid", country: "ES" };
 
 describe("zonas de envío", () => {
-  it("hoy solo vende a España peninsular y Baleares", () => {
-    expect(activeCountries().map((c) => c.code)).toEqual(["ES"]);
+  it("vende a todo el mundo, con España primero", () => {
+    const codes = activeCountries().map((c) => c.code);
+    expect(codes[0]).toBe("ES");
+    expect(codes).toEqual(expect.arrayContaining(["PT", "MX", "AR", "US", "GB"]));
     expect(activeZoneFor("ES", "28001")?.id).toBe("ES");
-    expect(activeZoneFor("ES", "07001")?.id).toBe("ES"); // Baleares
-    expect(activeZoneFor("ES", "35001")).toBeNull(); // Las Palmas
-    expect(activeZoneFor("ES", "38001")).toBeNull(); // Tenerife
-    expect(activeZoneFor("ES", "51001")).toBeNull(); // Ceuta
-    expect(activeZoneFor("ES", "52001")).toBeNull(); // Melilla
-    expect(activeZoneFor("PT", "1000-001")).toBeNull();
-    expect(activeZoneFor("MX", "01000")).toBeNull();
+    expect(activeZoneFor("ES", "35001")?.id).toBe("ES-islas");
+    expect(activeZoneFor("PT", "1000-001")?.id).toBe("UE");
+    expect(activeZoneFor("MX", "01000")?.id).toBe("LATAM");
+    expect(activeZoneFor("US", "10001")?.id).toBe("resto");
   });
   it("clasifica cada dirección en su zona", () => {
     expect(zoneFor("ES", "35001")?.id).toBe("ES-islas");
@@ -36,11 +35,12 @@ describe("zonas de envío", () => {
     expect(flatShippingCents(es, 0, false, feb)).toBe(0);
     expect(flatShippingCents(es, 1000, true, new Date("2026-12-20T12:00:00+01:00"))).toBe(0);
   });
-  it("el checkout rechaza Canarias, Ceuta, Melilla y otros países", () => {
+  it("el checkout acepta direcciones de fuera de la península", () => {
     expect(customerSchema.safeParse(customer).success).toBe(true);
-    expect(customerSchema.safeParse({ ...customer, postalCode: "35001" }).success).toBe(false);
-    expect(customerSchema.safeParse({ ...customer, postalCode: "52001" }).success).toBe(false);
-    expect(customerSchema.safeParse({ ...customer, country: "FR", postalCode: "75001" }).success).toBe(false);
+    expect(customerSchema.safeParse({ ...customer, postalCode: "35001" }).success).toBe(true);
+    expect(customerSchema.safeParse({ ...customer, country: "FR", postalCode: "75001" }).success).toBe(true);
+    expect(customerSchema.safeParse({ ...customer, country: "BO", postalCode: "" }).success).toBe(true);
+    expect(customerSchema.safeParse({ ...customer, postalCode: "99999" }).success).toBe(false);
   });
 });
 

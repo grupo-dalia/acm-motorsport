@@ -104,7 +104,7 @@ export function CheckoutForm({ live = false }: { live?: boolean }) {
             <input autoComplete="address-line2" className={inputCls} {...register("address2")} />
           </Field>
           <Field label="Código postal" error={errors.postalCode?.message}>
-            <input inputMode="numeric" autoComplete="postal-code" className={inputCls} aria-invalid={!!errors.postalCode} {...register("postalCode")} />
+            <input autoComplete="postal-code" className={inputCls} aria-invalid={!!errors.postalCode} {...register("postalCode")} />
           </Field>
           <Field label="Localidad" error={errors.city?.message}>
             <input autoComplete="address-level2" className={inputCls} aria-invalid={!!errors.city} {...register("city")} />
