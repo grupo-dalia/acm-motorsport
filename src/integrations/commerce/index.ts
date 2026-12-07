@@ -1,7 +1,7 @@
 import "server-only";
 import { serverEnv, effectiveCommerceMode } from "@/lib/env";
 import { priceCart, type Cart } from "@/domain/cart";
-import { activeZoneFor, withoutVat } from "@/domain/shipping";
+import { activeZoneFor, stateCodeFor, withoutVat } from "@/domain/shipping";
 import { demoCatalog } from "./demo-catalog";
 import { PrintfulFulfillment } from "./printful";
 import { fetchPrintfulCatalog } from "./printful-catalog";
@@ -152,7 +152,7 @@ export async function createDraftOrder(cart: Cart, customer: Customer, idempoten
   let rest = zone.vat === "exempt" ? exVat(priced) : priced;
   if (zone.rate.type === "printful") {
     const pod = rest.lines.filter((l) => l.fulfillment === "pod");
-    const quoted = pod.length ? await fulfillment.quoteShipping({ countryCode: customer.country, zip: customer.postalCode }, pod.map((l) => ({ syncVariantId: Number(l.variantId.replace(/^pf-/, "")), qty: l.qty }))) : 0;
+    const quoted = pod.length ? await fulfillment.quoteShipping({ countryCode: customer.country, zip: customer.postalCode, stateCode: stateCodeFor(customer.country, customer.province) }, pod.map((l) => ({ syncVariantId: Number(l.variantId.replace(/^pf-/, "")), qty: l.qty }))) : 0;
     const shippingCents = quoted + zone.rate.marginCents;
     rest = { ...rest, shippingCents, totalCents: rest.subtotalCents - rest.discountCents + shippingCents };
   }

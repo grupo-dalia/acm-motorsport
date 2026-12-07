@@ -53,6 +53,14 @@ export function withoutVat(cents: number, vatRate = 0.21): number {
   return Math.round(cents / (1 + vatRate));
 }
 
+/** Países donde Printful exige el código del estado/provincia (2-3 letras). */
+export const STATE_CODE_COUNTRIES = ["US", "CA", "AU"];
+
+/** Código de estado normalizado para Printful (o undefined si el país no lo usa). */
+export function stateCodeFor(country: string, province: string): string | undefined {
+  return STATE_CODE_COUNTRIES.includes(country.toUpperCase()) ? province.trim().toUpperCase() : undefined;
+}
+
 /** Validación de código postal por país. España: 5 cifras de una provincia real (01-52). */
 export function isValidPostalCode(country: string, postalCode: string): boolean {
   const cp = postalCode.trim();

@@ -1,4 +1,5 @@
 import "server-only";
+import { stateCodeFor } from "@/domain/shipping";
 import type { DraftOrder, FulfillmentProvider } from "./types";
 
 /**
@@ -44,6 +45,7 @@ export class PrintfulFulfillment implements FulfillmentProvider {
         city: order.customer.city,
         zip: order.customer.postalCode,
         state_name: order.customer.province,
+        ...(stateCodeFor(order.customer.country, order.customer.province) ? { state_code: stateCodeFor(order.customer.country, order.customer.province) } : {}),
         country_code: order.customer.country,
         email: order.customer.email,
         phone: order.customer.phone,
