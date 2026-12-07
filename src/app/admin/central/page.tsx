@@ -106,7 +106,7 @@ export default async function CentralPage({ searchParams }: { searchParams: Prom
 
       {view === "tareas" && <section className="overflow-hidden rounded-xl border border-line-dark bg-white">{list(todo)}{todo.length > 30 && <p className="p-4 text-sm text-slate">Mostrando 30 de {todo.length} acciones detectadas.</p>}</section>}
       {view === "patrocinios" && <section className="overflow-hidden rounded-xl border border-line-dark bg-white">{list(sponsorTasks)}<div className="px-4 py-4"><Link href="/admin/patrocinio" className="link-u">Abrir gestión de patrocinios</Link></div></section>}
-      {view === "facturas" && <section className="overflow-hidden rounded-xl border border-line-dark bg-white">{list(invoices)}<p className="px-4 py-4 text-sm text-slate">La tienda conserva sus facturas en Stripe. Esta pantalla no emite facturas.</p></section>}
+      {view === "facturas" && <section className="overflow-hidden rounded-xl border border-line-dark bg-white"><div className="p-4"><Link className="link-u font-semibold" href="/admin/central/facturacion">Abrir facturación de servicios →</Link></div>{list(invoices)}<p className="px-4 py-4 text-sm text-slate">La tienda conserva sus facturas en Stripe. Las solicitudes de patrocinio aparecen debajo.</p></section>}
       {view === "cobros" && <section>
         <dl className="grid grid-cols-2 gap-3">
           <div className="rounded-xl border border-line-dark bg-white p-4"><dt><ArrowDownLeft className="mr-1 inline size-4" aria-hidden="true" />Tienda</dt><dd className="mt-1 text-xl font-bold">{orders.error ? "—" : formatPrice(known.shop)}</dd></div>
