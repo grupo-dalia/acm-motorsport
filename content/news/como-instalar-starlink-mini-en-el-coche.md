@@ -1,7 +1,7 @@
 ---
 title: "Cómo instalar Starlink Mini en el coche (o el auto), paso a paso y sin goteras"
 summary: "Lo montamos en el techo de un Pajero de rally: dónde ponerlo, cómo fijarlo, cómo pasar el cable, cómo conectarlo al coche y qué soporte no usar. Con vídeo y velocidad real."
-seoTitle: "Cómo instalar Starlink Mini en el coche o auto: paso a paso"
+seoTitle: "Cómo instalar Starlink Mini en el auto o coche, paso a paso"
 seoDescription: "Cómo instalar Starlink Mini en el coche, auto, carro o 4x4: dónde ponerla, cómo fijarla, pasar el cable y conectarla a 12V. Probado en un Pajero: 290 Mbps."
 date: 2026-11-13
 updated: 2026-11-29

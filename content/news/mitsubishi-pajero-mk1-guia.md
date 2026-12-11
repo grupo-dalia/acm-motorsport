@@ -1,7 +1,7 @@
 ---
 title: "Pajero MK1 (1982-1991): motores, versiones y qué mirar antes de comprar uno"
 summary: "Ganó el Dakar en 1985 y hoy es un 4x4 clásico barato y duro. Los motores, las versiones y los puntos débiles que hemos sufrido con el nuestro en carreras."
-seoTitle: "Mitsubishi Pajero MK1 (1982-1991): motores y guía de compra"
+seoTitle: "Pajero MK1 / Montero (1982-1991): motores y guía de compra"
 seoDescription: "El Pajero de primera generación (Montero, L040): motores, versiones, puntos débiles y qué revisar antes de comprar uno. Contado por quien corre con él."
 date: 2026-10-30
 updated: 2026-11-24
