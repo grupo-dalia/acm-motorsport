@@ -1,0 +1,83 @@
+---
+title: "Come vedere la Dakar 2027: TV, tappe giorno per giorno e dal vivo in Portogallo o Marocco"
+summary: "La Dakar 2027 si corre dal 9 al 23 gennaio tra Portogallo e Marocco. Dove vederla in TV e online, il programma delle tappe e come vedere le auto dal vivo."
+seoTitle: "Dakar 2027: dove vederla, programma e tappe"
+seoDescription: "Dakar 2027, dal 9 al 23 gennaio tra Portogallo e Marocco: dove vederla in TV e online, le 12 tappe giorno per giorno, Alonso e come vederla dal vivo."
+date: 2026-11-16
+updated: 2026-12-12
+image: "/media/pajero-atardecer.jpg"
+imageAlt: "Il Mitsubishi Pajero MK1 di ACM Motorsport su una pista di montagna al tramonto"
+category: rally-raid
+translationOf: ver-el-dakar-2027-en-directo-desde-espana
+tags: [dakar, dakar 2027, vedere la dakar, marocco, portogallo, tv]
+faq:
+  - q: "Quando inizia e finisce la Dakar 2027?"
+    a: "Il prologo è sabato 9 gennaio 2027 a Loulé (Algarve, Portogallo) e l'ultima tappa si corre sabato 23 gennaio a Marrakech. Il giorno di riposo è domenica 17 ad Agadir."
+  - q: "Dove vedere la Dakar 2027?"
+    a: "Red Bull TV trasmette la copertura della Dakar sulla sua app e sul sito, e i canali ufficiali della Dakar pubblicano sintesi quotidiane. Gli orari TV del 2027 non sono ancora stati pubblicati."
+  - q: "Dove si corre la Dakar 2027?"
+    a: "Parte dall'Algarve, in Portogallo, con prologo e tappa 1, passa in traghetto in Marocco e finisce a Marrakech. È un'eccezione: la 50ª edizione, nel 2028, dovrebbe tornare in Arabia Saudita."
+  - q: "Fernando Alonso corre la Dakar 2027?"
+    a: "Sì. Aston Martin lo ha confermato il 17 novembre 2026: guida la Dreadnought preparata da Prodrive con Marc Coma come copilota, insieme a Sébastien Loeb e Lucas Moraes."
+sources:
+  - title: "AutoGuide · Dakar Relocates to Portugal and Morocco for 2027"
+    url: "https://www.autoguide.com/auto/dakar-relocates-to-portugal-and-morocco-for-2027-44641459"
+  - title: "Red Bull · Rallye Dakar 2027"
+    url: "https://www.redbull.com/fr-fr/rallye-dakar-parcours"
+  - title: "Autosport · Alonso, Loeb join Aston Martin for 2027 Dakar Rally"
+    url: "https://www.autosport.com/dakar/news/alonso-loeb-join-aston-martin-for-2027-dakar-rally/10875003/"
+---
+
+Per anni vedere la Dakar dal vivo significava volare in Sud America o in Arabia Saudita. Nel 2027 cambia tutto: la partenza è in **Algarve**, nel sud del Portogallo, e il resto della gara si corre in **Marocco**. È la prima volta in vent'anni che la Dakar va dall'Europa all'Africa.
+
+Corriamo con un Mitsubishi Pajero del 1989 con la Dakar come obiettivo, quindi seguiamo ogni dettaglio. Ecco cosa è confermato e cosa no.
+
+## Il programma, tappa per tappa
+
+| Data | Tappa | Percorso | Km totali | Km cronometrati |
+|---|---|---|---|---|
+| 5 gen | — | Apre il parco assistenza a Loulé-Faro | — | — |
+| 6-8 gen | — | Verifiche all'Estádio Algarve | — | — |
+| 9 gen | Prologo | Loulé > Loulé | 129 | 29 |
+| 10 gen | 1 | Loulé > Loulé | 300 | 100 |
+| 11 gen | Trasferimento | Loulé > Bouârfa (traghetto per Nador) | — | — |
+| 12 gen | 2 | Bouârfa > Bouârfa | 490 | 390 |
+| 13 gen | 3 | Bouârfa > Bouârfa | 490 | 410 |
+| 14 gen | 4 | Bouârfa > Zagora | 750 | 490 |
+| 15 gen | 5 | Zagora > Zagora | 540 | 365 |
+| 16 gen | 6 | Zagora > Agadir | 760 | 365 |
+| 17 gen | Riposo | Agadir | — | — |
+| 18 gen | 7 | Agadir > Smara | 790 | 500 |
+| 19 gen | 8 | Smara > rifugio maratona | 525 | 355 |
+| 20 gen | 9 | Rifugio > Smara | 625 | 390 |
+| 21 gen | 10 | Smara > Smara | 560 | 470 |
+| 22 gen | 11 | Smara > Marrakech | 1.035 | 455 |
+| 23 gen | 12 | Marrakech > Marrakech (arrivo) | 240 | 22 |
+
+Il percorso totale è di 7.824 km, 4.341 cronometrati. Le tappe 8 e 9 sono la maratona: gli equipaggi dormono in un rifugio senza assistenza. La tappa 11 è il mostro, oltre mille chilometri da Smara a Marrakech.
+
+## Dove vederla in TV e online
+
+- **In tutto il mondo:** Red Bull TV trasmette la copertura sulla sua app e sul sito, e i canali ufficiali della Dakar pubblicano sintesi quotidiane.
+- **Spagna:** RTVE la trasmette gratis su Teledeporte e RTVE Play.
+- **Francia:** canali sportivi come L'Équipe, Eurosport e France TV.
+
+Gli orari del 2027 non sono ancora pubblicati. Li aggiungeremo qui appena usciranno.
+
+## I nomi da seguire
+
+Il nome di punta del 2027 è **Fernando Alonso**. Il due volte campione di F1 torna alla Dakar sette anni dopo il debutto, con l'Aston Martin Dreadnought preparata da Prodrive e **Marc Coma**, cinque volte vincitore della Dakar in moto, come copilota. I compagni di squadra sono **Sébastien Loeb** e **Lucas Moraes**.
+
+## Dal vivo: l'Algarve
+
+Dal 5 al 10 gennaio tutta la carovana è in Portogallo, tra **Loulé e Faro**, con l'**Estádio Algarve** per la cerimonia di partenza. Prologo e tappa 1 si corrono tra Algarve e Baixo Alentejo. I giorni delle verifiche sono di solito i migliori per vedere le auto da vicino. L'accesso del pubblico non è ancora stato annunciato: controlla il sito ufficiale della Dakar prima di partire.
+
+![ACM Motorsport Pajero](/media/selva-control.jpg)
+
+## Dal vivo: il Marocco
+
+È l'esperienza vera, e quella che richiede più preparazione. Le prime tappe girano intorno a **Bouârfa** e **Zagora**, poi la gara scende verso Agadir e Smara prima di arrivare a Marrakech. Se vai per conto tuo, ragiona come una squadra di assistenza: mezzo affidabile, autonomia di carburante e acqua, ruote di scorta e navigazione senza campo. E rispetta le zone di sicurezza.
+
+## Perché ci interessa
+
+La nostra strada passa dal Rallye du Maroc prima di tentare la Dakar Classic nel 2028 con il Pajero. Una Dakar in Marocco quest'anno è l'occasione per studiare sul campo come si muove una carovana così.

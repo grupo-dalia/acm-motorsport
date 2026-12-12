@@ -9,8 +9,10 @@ import { AffiliateBox } from "@/components/news/affiliate-box";
 import { ProductInline } from "@/components/news/product-inline";
 import { ShopPick } from "@/components/news/shop-pick";
 import { ArticleCard } from "@/components/news/article-card";
-import { articleLanguages, coverOf, getArticle, getArticles, newsCategories, type NewsLocale } from "@/lib/news";
-import { newsCategoriesEn } from "@/lib/news-categories";
+import { articleLanguages, coverOf, getArticle, getArticles, type NewsLocale } from "@/lib/news";
+import { categoryLabel } from "@/lib/news-categories";
+import { siteT } from "@/i18n/site";
+import { href, ogLocale } from "@/i18n/config";
 import Image from "next/image";
 import { JsonLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
@@ -19,10 +21,12 @@ import { formatDate } from "@/lib/format";
 
 export type Params = Promise<{ slug: string }>;
 
-const ui = {
-  es: { guides: "Guías", news: "Noticias", updated: "Actualizado el", by: "Por", toc: "Índice", inGuide: "En esta guía", series: "Serie", faq: "Preguntas frecuentes", sources: "Fuentes", keepWith: (t: string) => `Sigue con «${t}»`, moreGuides: "Más guías", moreNews: "Más artículos", base: "/noticias", guidesHref: "/guias", newsHref: "/noticias", home: undefined as undefined | { label: string; href: string } },
-  en: { guides: "Guides", news: "News", updated: "Updated", by: "By", toc: "Contents", inGuide: "In this guide", series: "Series", faq: "FAQ", sources: "Sources", keepWith: (t: string) => `More from “${t}”`, moreGuides: "More guides", moreNews: "More articles", base: "/en/news", guidesHref: "/en/news", newsHref: "/en/news", home: { label: "Home", href: "/en" } },
-};
+function uiFor(locale: NewsLocale) {
+  const d = siteT(locale);
+  const es = locale === "es";
+  const base = href(locale, "news");
+  return { ...d, guides: es ? "Guías" : d.guides, news: es ? "Noticias" : d.news, base, guidesHref: es ? "/guias" : base, newsHref: base, home: es ? undefined : { label: d.home, href: href(locale, "home") } };
+}
 
 export async function articleStaticParams(locale: NewsLocale = "es") {
   return (await getArticles(locale)).map((a) => ({ slug: a.slug }));
@@ -32,15 +36,15 @@ export async function articleMetadata(params: Params, locale: NewsLocale = "es")
   const a = await getArticle((await params).slug, locale);
   if (!a) return {};
   const languages = await articleLanguages(a);
-  const meta = pageMetadata({ title: a.seoTitle ?? a.title, description: a.seoDescription ?? a.summary, path: `${ui[locale].base}/${a.slug}`, image: coverOf(a) ?? undefined, ...(Object.keys(languages).length ? { languages } : {}), locale: locale === "es" ? "es_ES" : "en_US" });
+  const meta = pageMetadata({ title: a.seoTitle ?? a.title, description: a.seoDescription ?? a.summary, path: `${uiFor(locale).base}/${a.slug}`, image: coverOf(a) ?? undefined, ...(Object.keys(languages).length ? { languages } : {}), locale: ogLocale[locale] });
   return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: a.date.toISOString(), modifiedTime: (a.updated ?? a.date).toISOString(), authors: [site.founder] }, ...(a.draft ? { robots: { index: false } } : {}) };
 }
 
 export async function ArticlePage({ params, locale = "es" }: { params: Params; locale?: NewsLocale }) {
   const a = await getArticle((await params).slug, locale);
   if (!a) notFound();
-  const t = ui[locale];
-  const cats = locale === "es" ? newsCategories : newsCategoriesEn;
+  const t = uiFor(locale);
+  
   const all = await getArticles(locale);
   const series = a.collection ? collectionById(a.collection) : undefined;
   const siblings = series ? all.filter((x) => x.slug !== a.slug && x.collection === a.collection).sort((x, y) => x.order - y.order) : [];
@@ -77,7 +81,7 @@ export async function ArticlePage({ params, locale = "es" }: { params: Params; l
         <Breadcrumbs home={t.home} items={[crumbRoot, { label: a.title, href: `${t.base}/${a.slug}` }]} />
         <header className="mt-10 max-w-4xl">
           <p className="text-slate">
-            <Link href={`${t.newsHref}?categoria=${a.category}`} className="hover:underline">{cats[a.category]}</Link> · <time dateTime={a.date.toISOString()}>{formatDate(a.date.toISOString(), undefined, locale)}</time>
+            <Link href={`${t.newsHref}?categoria=${a.category}`} className="hover:underline">{categoryLabel(locale, a.category)}</Link> · <time dateTime={a.date.toISOString()}>{formatDate(a.date.toISOString(), undefined, locale)}</time>
             {a.updated && a.updated.getTime() > a.date.getTime() && <> · {t.updated} <time dateTime={a.updated.toISOString()}>{formatDate(a.updated.toISOString(), undefined, locale)}</time></>} · {a.readingMinutes} min
           </p>
           <h1 className="t-display mt-5">{a.title}</h1>

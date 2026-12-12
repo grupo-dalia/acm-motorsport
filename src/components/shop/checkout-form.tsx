@@ -1,7 +1,8 @@
 "use client";
+import { siteT } from "@/i18n/site";
 
 import { useLocale } from "@/i18n/use-locale";
-import { href } from "@/i18n/config";
+import { defaultCountry, href } from "@/i18n/config";
 import { shopT, tError } from "@/i18n/shop";
 
 import Link from "next/link";
@@ -52,7 +53,7 @@ export function CheckoutForm({ live = false }: { live?: boolean }) {
 
   const { register, handleSubmit, control, formState: { errors, isSubmitting } } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: { country: locale === "es" ? "ES" : "US", acceptTerms: false },
+    defaultValues: { country: defaultCountry[locale], acceptTerms: false },
   });
 
   const [country, postalCode] = useWatch({ control, name: ["country", "postalCode"] });
@@ -141,7 +142,7 @@ export function CheckoutForm({ live = false }: { live?: boolean }) {
         <div className="space-y-4 lg:sticky lg:top-28">
           <OrderSummary editableCoupon={false} />
           {!live && <p className="t-small text-slate">{t.testCheckout}</p>}
-          {zone?.active && zone.dutiesNotice && <p className="t-small text-slate">{locale === "es" ? DUTIES_NOTICE : "Outside the EU, any import duties or local taxes are paid by you on delivery."}</p>}
+          {zone?.active && zone.dutiesNotice && <p className="t-small text-slate">{locale === "es" ? DUTIES_NOTICE : siteT(locale).duties}</p>}
           {serverError && <p role="alert" className="text-racing">{serverError}</p>}
           <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
             {isSubmitting ? (live ? t.openingPayment : t.creatingOrder) : live ? t.goToPayment : t.confirmTest}

@@ -3,14 +3,16 @@
  * Para añadir un idioma: súmalo a `locales`, a `localeNames`, y crea sus textos en los diccionarios
  * (src/i18n/shop.ts) y en las traducciones de producto (src/content/product-copy.<idioma>.ts).
  */
-export const locales = ["es", "en"] as const;
+export const locales = ["es", "en", "pt", "fr", "it", "de"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "es";
 export const foreignLocales = locales.filter((l) => l !== defaultLocale) as Exclude<Locale, "es">[];
 
-export const localeNames: Record<Locale, string> = { es: "Español", en: "English" };
+export const localeNames: Record<Locale, string> = { es: "Español", en: "English", pt: "Português", fr: "Français", it: "Italiano", de: "Deutsch" };
 /** Para openGraph (og:locale). */
-export const ogLocale: Record<Locale, string> = { es: "es_ES", en: "en_US" };
+export const ogLocale: Record<Locale, string> = { es: "es_ES", en: "en_US", pt: "pt_PT", fr: "fr_FR", it: "it_IT", de: "de_DE" };
+/** Para Intl (precios y fechas). */
+export const intlLocale: Record<Locale, string> = { es: "es-ES", en: "en-IE", pt: "pt-PT", fr: "fr-FR", it: "it-IT", de: "de-DE" };
 
 export function isLocale(v: string | undefined): v is Locale {
   return !!v && (locales as readonly string[]).includes(v);
@@ -29,6 +31,7 @@ const routes = {
   checkout: { es: "/checkout", x: "/checkout" },
   success: { es: "/checkout/exito", x: "/checkout/success" },
   sponsorship: { es: "/patrocinio", x: "/sponsorship" },
+  news: { es: "/noticias", x: "/news" },
 } as const;
 export type RouteKey = keyof typeof routes;
 
@@ -46,6 +49,16 @@ export function languagesFor(key: RouteKey, rest = ""): Record<string, string> {
   out["x-default"] = href("en", key, rest);
   return out;
 }
+
+/** Patrocinio y manuales solo existen en español e inglés: el resto de idiomas enlaza a la versión inglesa. */
+export function sponsorshipHref(locale: Locale): string {
+  return locale === "es" ? "/patrocinio" : "/en/sponsorship";
+}
+export function manualsHref(locale: Locale): string {
+  return locale === "es" ? "/guias" : "/en/manuals";
+}
+/** País por defecto en el formulario de pago. */
+export const defaultCountry: Record<Locale, string> = { es: "ES", en: "US", pt: "PT", fr: "FR", it: "IT", de: "DE" };
 
 /** La misma página en otro idioma (para el selector). Si no hay equivalente, la portada de ese idioma. */
 export function switchPath(pathname: string, to: Locale): string {

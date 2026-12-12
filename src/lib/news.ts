@@ -4,6 +4,7 @@ import { join } from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
 import { z } from "zod";
+import { href, locales, type Locale } from "@/i18n/config";
 
 /**
  * Noticias y guías en Markdown (carpeta /content/news). Cada archivo = un artículo.
@@ -47,7 +48,7 @@ export type Block = { type: "html"; html: string } | { type: "video" | "affiliat
 import { addHeadingIds, type TocItem } from "./headings";
 export type { TocItem };
 export type Article = z.infer<typeof schema> & { slug: string; readingMinutes: number; blocks: Block[]; toc: TocItem[]; locale: NewsLocale };
-export type NewsLocale = "es" | "en";
+export type NewsLocale = Locale;
 
 
 const SHORTCODE = /\{\{\s*(video|affiliate|product):([\w-]+)\s*\}\}/g;
@@ -130,9 +131,15 @@ export async function getArticle(slug: string, locale: NewsLocale = "es") {
 export async function articleLanguages(a: Article): Promise<Record<string, string>> {
   const esSlug = a.locale === "es" ? a.slug : a.translationOf;
   if (!esSlug) return {};
-  const en = (await getArticles("en")).find((x) => x.translationOf === esSlug);
-  if (!en) return {};
-  return { es: `/noticias/${esSlug}`, en: `/en/news/${en.slug}`, "x-default": `/en/news/${en.slug}` };
+  const out: Record<string, string> = { es: href("es", "news", `/${esSlug}`) };
+  for (const l of locales) {
+    if (l === "es") continue;
+    const t = (await getArticles(l)).find((x) => x.translationOf === esSlug);
+    if (t) out[l] = href(l, "news", `/${t.slug}`);
+  }
+  if (Object.keys(out).length === 1) return {};
+  out["x-default"] = out.en ?? out.es!;
+  return out;
 }
 
 /** Portada del artículo: foto propia, o la miniatura del vídeo si lo hay. */

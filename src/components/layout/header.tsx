@@ -5,7 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Logo } from "./logo";
-import { mainNav, mainNavEn, site } from "@/content/site";
+import { mainNav, site } from "@/content/site";
+import { siteT } from "@/i18n/site";
+import { shopT } from "@/i18n/shop";
+import { href, manualsHref, sponsorshipHref, type Locale } from "@/i18n/config";
 import { localeFromPath, localeNames, locales, switchPath } from "@/i18n/config";
 import { useCart } from "@/components/shop/cart-provider";
 import { cn } from "@/lib/utils";
@@ -19,8 +22,13 @@ export function Header({ announcement }: { announcement?: string | null }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { count, hydrated, setOpen } = useCart();
   const locale = localeFromPath(pathname);
-  const nav = locale === "es" ? mainNav : mainNavEn;
-  const otherLocales = locales.filter((l) => l !== locale);
+  const st = siteT(locale);
+  const nav = locale === "es" ? mainNav : [
+    { label: st.nav.shop, href: href(locale, "shop"), description: st.navDesc.shop },
+    { label: st.nav.news, href: href(locale, "news"), description: st.navDesc.news },
+    { label: st.nav.sponsorship, href: sponsorshipHref(locale), description: st.navDesc.sponsorship },
+    { label: st.nav.manuals, href: manualsHref(locale), description: st.navDesc.manuals },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -42,7 +50,8 @@ export function Header({ announcement }: { announcement?: string | null }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  const lightTop = LIGHT_TOP.some((p) => pathname.startsWith(p));
+  const barePath = locale === "es" ? pathname : pathname.slice(locale.length + 1) || "/";
+  const lightTop = LIGHT_TOP.some((p) => pathname.startsWith(p)) || ["/shop", "/cart", "/checkout", "/news"].some((p) => barePath.startsWith(p));
   const solid = scrolled || menuOpen;
   const light = lightTop && !menuOpen;
 
@@ -55,7 +64,7 @@ export function Header({ announcement }: { announcement?: string | null }) {
         solid && (light ? "bg-paper/92 shadow-[0_1px_0_rgb(8_10_15/0.08)] backdrop-blur-md" : "bg-midnight/92 shadow-[0_1px_0_rgb(245_247_250/0.08)] backdrop-blur-md"),
       )}
     >
-      {announcement && !scrolled && !menuOpen && !pathname.startsWith("/en") ? (
+      {announcement && !scrolled && !menuOpen && locale === "es" ? (
         <Link href="/tienda" className="block bg-racing px-4 py-1.5 text-center text-xs font-semibold text-paper hover:bg-racing-dark sm:text-sm">
           {announcement} <span aria-hidden>→</span>
         </Link>
@@ -78,19 +87,25 @@ export function Header({ announcement }: { announcement?: string | null }) {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          {otherLocales.map((l) => (
-            <Link key={l} href={switchPath(pathname, l)} hrefLang={l} lang={l} onClick={(e) => {
-              // Si la página declara su versión en ese idioma (hreflang), vamos ahí aunque el slug cambie.
-              const alt = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${l}"]`)?.href;
-              if (alt && new URL(alt).pathname !== switchPath(pathname, l)) { e.preventDefault(); window.location.assign(new URL(alt).pathname); }
-            }} className="flex h-10 items-center px-2 text-[0.85rem] font-semibold uppercase opacity-70 hover:opacity-100" aria-label={localeNames[l]}>
-              {l}
-            </Link>
-          ))}
+          <label className="relative flex h-10 items-center">
+            <span className="sr-only">Idioma / Language</span>
+            <select
+              value={locale}
+              onChange={(e) => {
+                const l = e.target.value as Locale;
+                // Si la página declara su versión en ese idioma (hreflang), vamos ahí aunque cambie la dirección.
+                const alt = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${l}"]`)?.href;
+                window.location.assign(alt ? new URL(alt).pathname : switchPath(pathname, l));
+              }}
+              className="h-10 cursor-pointer appearance-none bg-transparent px-2 text-[0.85rem] font-semibold uppercase opacity-80 hover:opacity-100 focus:outline-none"
+            >
+              {locales.map((l) => <option key={l} value={l} className="text-ink" title={localeNames[l]}>{l.toUpperCase()}</option>)}
+            </select>
+          </label>
           <button type="button" onClick={() => setOpen(true)} className="flex h-10 items-center gap-2 px-2 text-[0.95rem] font-medium">
-            {locale === "es" ? "Cesta" : "Cart"}
+            {locale === "es" ? "Cesta" : shopT(locale).cart}
             <span className={cn("grid size-6 place-items-center rounded-full text-[0.75rem] tnum", hydrated && count > 0 ? "bg-racing text-paper" : "bg-current/12")}>{hydrated ? count : 0}</span>
-            <span className="sr-only">{locale === "es" ? "artículos" : "items"}</span>
+            <span className="sr-only">{st.items}</span>
           </button>
           <button
             type="button"
@@ -99,7 +114,7 @@ export function Header({ announcement }: { announcement?: string | null }) {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
           >
-            {menuOpen ? (locale === "es" ? "Cerrar" : "Close") : locale === "es" ? "Menú" : "Menu"}
+            {menuOpen ? shopT(locale).close : st.menu}
           </button>
         </div>
       </div>

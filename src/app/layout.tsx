@@ -41,7 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="es" className={`${hubot.variable} ${mona.variable}`} suppressHydrationWarning>
       <head>
         {/* Antes de pintar: si ya hay decisión de cookies, el banner (que viene en el HTML) no se muestra. */}
-        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("acm.consent.v1"))document.documentElement.dataset.consent="1"}catch(e){}try{var p=location.pathname;if(p==="/en"||p.indexOf("/en/")===0)document.documentElement.lang="en"}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("acm.consent.v1"))document.documentElement.dataset.consent="1"}catch(e){}try{var m=location.pathname.split("/")[1];if(["en","pt","fr","it","de"].indexOf(m)>=0)document.documentElement.lang=m}catch(e){}` }} />
       </head>
       <body className="min-h-dvh overflow-x-clip">
         <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-paper focus:px-4 focus:py-2 focus:text-ink">
