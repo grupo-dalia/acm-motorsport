@@ -1,5 +1,10 @@
 "use client";
 
+import { useLocale } from "@/i18n/use-locale";
+import { href } from "@/i18n/config";
+import { shopT } from "@/i18n/shop";
+import { localizedName } from "@/i18n/product";
+
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -12,6 +17,8 @@ import { buttonVariants } from "@/components/ui/button";
 
 export function CartDrawer() {
   const { open, setOpen, totals, dispatch, catalog } = useCart();
+  const locale = useLocale();
+  const t = shopT(locale);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -39,7 +46,7 @@ export function CartDrawer() {
           <motion.aside
             role="dialog"
             aria-modal="true"
-            aria-label="Cesta"
+            aria-label={t.cart}
             className="on-paper absolute inset-y-0 right-0 flex w-full max-w-md flex-col"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
@@ -47,14 +54,14 @@ export function CartDrawer() {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="flex items-center justify-between px-6 py-5">
-              <p className="t-sub">Cesta</p>
-              <button ref={closeRef} type="button" onClick={() => setOpen(false)} className="font-medium text-slate hover:text-ink">Cerrar</button>
+              <p className="t-sub">{t.cart}</p>
+              <button ref={closeRef} type="button" onClick={() => setOpen(false)} className="font-medium text-slate hover:text-ink">{t.close}</button>
             </div>
 
             {totals.lines.length === 0 ? (
               <div className="flex flex-1 flex-col items-start justify-center gap-5 px-6">
-                <p className="t-title">Tu cesta está vacía.</p>
-                <Link href="/tienda" onClick={() => setOpen(false)} className={buttonVariants({ variant: "dark" })}>Ir a la tienda</Link>
+                <p className="t-title">{t.emptyCart}</p>
+                <Link href={href(locale, "shop")} onClick={() => setOpen(false)} className={buttonVariants({ variant: "dark" })}>{t.goToShop}</Link>
               </div>
             ) : (
               <>
@@ -67,17 +74,17 @@ export function CartDrawer() {
                         {product && <ProductVisual product={product} colorId={color?.id} sizes="144px" className="size-24 shrink-0 rounded-[4px]" showDemoTag={false} />}
                         <div className="flex min-w-0 flex-1 flex-col">
                           <div className="flex justify-between gap-3">
-                            <Link href={`/tienda/${line.slug}`} onClick={() => setOpen(false)} className="font-medium hover:underline">{line.name}</Link>
+                            <Link href={href(locale, "shop", `/${line.slug}`)} onClick={() => setOpen(false)} className="font-medium hover:underline">{localizedName(locale, line.slug, line.name)}</Link>
                             <span className="tnum">{formatPrice(line.totalCents)}</span>
                           </div>
                           <span className="t-small text-slate">{line.variantLabel}</span>
                           <div className="mt-auto flex items-center justify-between pt-2">
                             <div className="flex items-center rounded-[var(--radius-btn)] bg-mist">
-                              <button type="button" className="grid size-8 place-items-center" onClick={() => dispatch({ type: "setQty", variantId: line.variantId, qty: line.qty - 1 })} aria-label={`Quitar una unidad de ${line.name}`}><Minus className="size-3.5" /></button>
+                              <button type="button" className="grid size-8 place-items-center" onClick={() => dispatch({ type: "setQty", variantId: line.variantId, qty: line.qty - 1 })} aria-label={`${t.removeOne}: ${line.name}`}><Minus className="size-3.5" /></button>
                               <span className="w-6 text-center t-small tnum">{line.qty}</span>
-                              <button type="button" className="grid size-8 place-items-center" onClick={() => dispatch({ type: "setQty", variantId: line.variantId, qty: line.qty + 1 })} aria-label={`Añadir una unidad de ${line.name}`}><Plus className="size-3.5" /></button>
+                              <button type="button" className="grid size-8 place-items-center" onClick={() => dispatch({ type: "setQty", variantId: line.variantId, qty: line.qty + 1 })} aria-label={`${t.addOne}: ${line.name}`}><Plus className="size-3.5" /></button>
                             </div>
-                            <button type="button" onClick={() => dispatch({ type: "remove", variantId: line.variantId })} className="t-small text-slate hover:text-racing">Quitar</button>
+                            <button type="button" onClick={() => dispatch({ type: "remove", variantId: line.variantId })} className="t-small text-slate hover:text-racing">{t.remove}</button>
                           </div>
                         </div>
                       </li>
@@ -85,13 +92,13 @@ export function CartDrawer() {
                   })}
                 </ul>
                 <div className="space-y-4 border-t border-line-dark px-6 py-6">
-                  <p className="t-small text-slate">{rules.promo ? "Envío gratis hasta Reyes." : remaining > 0 ? `Te faltan ${formatPrice(remaining)} para el envío gratis.` : "Tienes el envío gratis."}</p>
+                  <p className="t-small text-slate">{locale !== "es" ? "Shipping is calculated for your country at checkout." : rules.promo ? "Envío gratis hasta Reyes." : remaining > 0 ? `Te faltan ${formatPrice(remaining)} para el envío gratis.` : "Tienes el envío gratis."}</p>
                   <div className="flex justify-between">
-                    <span>Subtotal</span>
+                    <span>{t.subtotal}</span>
                     <span className="tnum font-medium">{formatPrice(totals.subtotalCents)}</span>
                   </div>
-                  <Link href="/checkout" onClick={() => setOpen(false)} className={buttonVariants({ size: "lg", className: "w-full" })}>Finalizar compra</Link>
-                  <Link href="/carrito" onClick={() => setOpen(false)} className="block text-center t-small text-slate hover:text-ink">Ver la cesta completa</Link>
+                  <Link href={href(locale, "checkout")} onClick={() => setOpen(false)} className={buttonVariants({ size: "lg", className: "w-full" })}>{t.checkout}</Link>
+                  <Link href={href(locale, "cart")} onClick={() => setOpen(false)} className="block text-center t-small text-slate hover:text-ink">{t.fullCart}</Link>
                 </div>
               </>
             )}

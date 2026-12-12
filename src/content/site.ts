@@ -22,6 +22,13 @@ export const site = {
 
 export type NavItem = { label: string; href: string; description?: string };
 
+/** Menú de las páginas en inglés (crece a medida que se traducen secciones). */
+export const mainNavEn: NavItem[] = [
+  { label: "Shop", href: "/en/shop", description: "Official merch, shipped worldwide" },
+  { label: "Sponsorship", href: "/en/sponsorship", description: "Back the road to Dakar" },
+  { label: "Manuals", href: "/en/manuals", description: "Mitsubishi Pajero 4D56 workshop data" },
+];
+
 export const mainNav: NavItem[] = [
   { label: "Motorsport", href: "/motorsport", description: "Equipo, piloto y Pajero MK1" },
   { label: "Objetivo Dakar", href: "/objetivo-dakar", description: "La serie documental" },

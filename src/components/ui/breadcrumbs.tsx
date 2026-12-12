@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { JsonLd, breadcrumbLd } from "@/lib/seo";
 
-export function Breadcrumbs({ items }: { items: { label: string; href: string }[] }) {
-  const all = [{ label: "Inicio", href: "/" }, ...items];
+export function Breadcrumbs({ items, home = { label: "Inicio", href: "/" } }: { items: { label: string; href: string }[]; home?: { label: string; href: string } }) {
+  const all = [home, ...items];
   return (
     <nav aria-label="Ruta de navegación" className="t-small opacity-70">
       <JsonLd data={breadcrumbLd(all)} />

@@ -5,18 +5,22 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Logo } from "./logo";
-import { mainNav, site } from "@/content/site";
+import { mainNav, mainNavEn, site } from "@/content/site";
+import { localeFromPath, localeNames, locales, switchPath } from "@/i18n/config";
 import { useCart } from "@/components/shop/cart-provider";
 import { cn } from "@/lib/utils";
 
 /** Páginas cuya cabecera arranca sobre fondo claro */
-const LIGHT_TOP = ["/tienda", "/carrito", "/checkout", "/legal", "/contacto", "/noticias", "/admin"];
+const LIGHT_TOP = ["/tienda", "/carrito", "/checkout", "/legal", "/contacto", "/noticias", "/admin", "/en/shop", "/en/cart", "/en/checkout"];
 
 export function Header({ announcement }: { announcement?: string | null }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { count, hydrated, setOpen } = useCart();
+  const locale = localeFromPath(pathname);
+  const nav = locale === "es" ? mainNav : mainNavEn;
+  const otherLocales = locales.filter((l) => l !== locale);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -60,7 +64,7 @@ export function Header({ announcement }: { announcement?: string | null }) {
         <Logo />
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-9">
-            {mainNav.map((item) => {
+            {nav.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <li key={item.href}>
@@ -74,10 +78,15 @@ export function Header({ announcement }: { announcement?: string | null }) {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+          {otherLocales.map((l) => (
+            <Link key={l} href={switchPath(pathname, l)} hrefLang={l} lang={l} className="flex h-10 items-center px-2 text-[0.85rem] font-semibold uppercase opacity-70 hover:opacity-100" aria-label={localeNames[l]}>
+              {l}
+            </Link>
+          ))}
           <button type="button" onClick={() => setOpen(true)} className="flex h-10 items-center gap-2 px-2 text-[0.95rem] font-medium">
-            Cesta
+            {locale === "es" ? "Cesta" : "Cart"}
             <span className={cn("grid size-6 place-items-center rounded-full text-[0.75rem] tnum", hydrated && count > 0 ? "bg-racing text-paper" : "bg-current/12")}>{hydrated ? count : 0}</span>
-            <span className="sr-only">artículos</span>
+            <span className="sr-only">{locale === "es" ? "artículos" : "items"}</span>
           </button>
           <button
             type="button"
@@ -86,7 +95,7 @@ export function Header({ announcement }: { announcement?: string | null }) {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
           >
-            {menuOpen ? "Cerrar" : "Menú"}
+            {menuOpen ? (locale === "es" ? "Cerrar" : "Close") : locale === "es" ? "Menú" : "Menu"}
           </button>
         </div>
       </div>
@@ -97,7 +106,7 @@ export function Header({ announcement }: { announcement?: string | null }) {
           <motion.div id="mobile-menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="fixed inset-x-0 bottom-0 top-16 z-[49] overflow-y-auto bg-midnight text-paper lg:hidden">
             <nav aria-label="Menú móvil" className="flex min-h-full flex-col justify-between px-5 pb-10 pt-6 sm:px-8">
               <ul>
-                {mainNav.map((item, i) => (
+                {nav.map((item, i) => (
                   <motion.li key={item.href} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}>
                     <Link href={item.href} className="block border-b border-line py-4">
                       <span className="t-title block">{item.label}</span>

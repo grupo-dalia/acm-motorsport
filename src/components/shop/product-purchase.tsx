@@ -14,8 +14,12 @@ import { MediaPlaceholder } from "@/components/media/media-placeholder";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { trackPixel } from "@/lib/meta-pixel";
+import type { Locale } from "@/i18n/config";
+import { shopT } from "@/i18n/shop";
 
-export function ProductPurchase({ product }: { product: Product }) {
+export function ProductPurchase({ product, locale = "es" }: { product: Product; locale?: Locale }) {
+  const t = shopT(locale);
+  const ful = t.fulfillment[product.fulfillment] ?? fulfillmentLabels[product.fulfillment];
   const { dispatch, setOpen } = useCart();
   const [colorId, setColorId] = useState(product.colors[0]?.id ?? "");
   const [size, setSize] = useState<string | null>(null);
@@ -31,8 +35,8 @@ export function ProductPurchase({ product }: { product: Product }) {
   // Fecha de entrega con el día de hoy del visitante (la ficha es estática).
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- depende de la fecha del navegador
-    setEta(formatDeliveryWindow(deliveryWindow()));
-  }, []);
+    if (locale === "es") setEta(formatDeliveryWindow(deliveryWindow()));
+  }, [locale]);
 
   // Barra fija de compra en el móvil cuando el botón principal ya no se ve.
   useEffect(() => {
@@ -50,11 +54,11 @@ export function ProductPurchase({ product }: { product: Product }) {
 
   function add() {
     if (needsSize && !size) {
-      setError("Elige una talla para continuar.");
+      setError(t.pickSize);
       sizesRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    if (!variant || !variant.available) return setError("Esta combinación no está disponible.");
+    if (!variant || !variant.available) return setError(t.unavailableCombo);
     setError(null);
     dispatch({ type: "add", line: { productId: product.id, variantId: variant.id, qty } });
     trackPixel("AddToCart", { contentIds: [variant.sku || variant.id], valueCents: variant.priceCents * qty, numItems: qty, contents: [{ id: variant.sku || variant.id, quantity: qty, itemPriceCents: variant.priceCents }] });
@@ -63,7 +67,7 @@ export function ProductPurchase({ product }: { product: Product }) {
 
   const photos = product.images?.[color?.id ?? ""] ?? Object.values(product.images ?? {})[0] ?? [];
   const views = photos.length
-    ? photos.map((_, i) => ({ label: i === 0 ? "Producto" : `Vista ${i + 1}`, node: <ProductVisual product={product} colorId={color?.id} index={i} priority={i === 0} sizes="(min-width: 1024px) 58vw, 100vw" className="h-full w-full" /> }))
+    ? photos.map((_, i) => ({ label: i === 0 ? t.viewProduct : t.viewN(i + 1), node: <ProductVisual product={product} colorId={color?.id} index={i} priority={i === 0} sizes="(min-width: 1024px) 58vw, 100vw" className="h-full w-full" /> }))
     : [
     { label: "Diseño", node: <ProductArt kind={product.art.kind} print={product.art.print} color={color?.hex ?? "#111"} className="h-full w-full" /> },
     { label: "Foto de producto", node: <MediaPlaceholder tone="light" label={`${product.name}, foto de producto`} className="h-full w-full" /> },
@@ -74,7 +78,7 @@ export function ProductPurchase({ product }: { product: Product }) {
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
       <div className="lg:col-span-7">
         <div className="aspect-[4/5] overflow-hidden rounded-[6px]">{views[Math.min(view, views.length - 1)]!.node}</div>
-        <div className="mt-4 flex gap-2" role="tablist" aria-label="Imágenes del producto">
+        <div className="mt-4 flex gap-2" role="tablist" aria-label={t.imagesLabel}>
           {views.map((v, i) => (
             <button key={v.label} type="button" role="tab" aria-selected={view === i} onClick={() => setView(i)} className={cn("rounded-full px-4 py-2 t-small font-medium transition-colors", view === i ? "bg-ink text-paper" : "bg-mist text-slate hover:text-ink")}>
               {v.label}
@@ -85,7 +89,7 @@ export function ProductPurchase({ product }: { product: Product }) {
 
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-28">
-          <p className="t-small text-slate">{fulfillmentLabels[product.fulfillment].short}{product.demo && " · producto de ejemplo"}</p>
+          <p className="t-small text-slate">{ful.short}{product.demo && ` · ${t.demoProduct}`}</p>
           <h1 className="t-display mt-3 text-[clamp(2rem,3.4vw,3.2rem)]">{product.name}</h1>
           <p className="t-lead mt-3 text-slate">{product.tagline}</p>
           {!isAffiliate && (() => {
@@ -96,7 +100,7 @@ export function ProductPurchase({ product }: { product: Product }) {
                 <p className="t-title mt-2 tnum">
                   {was ? <s className="mr-3 font-normal opacity-60">{formatPrice(was)}</s> : null}
                   <span className={was ? "text-racing" : undefined}>{formatPrice(variant?.priceCents ?? product.priceCents)}</span>{" "}
-                  <span className="t-small font-normal text-slate">IVA incluido</span>
+                  <span className="t-small font-normal text-slate">{t.vatIncluded}</span>
                 </p>
               </div>
             );
@@ -105,7 +109,7 @@ export function ProductPurchase({ product }: { product: Product }) {
           {!isAffiliate && (
             <div className="mt-10 space-y-8 border-t border-line-dark pt-8">
               <fieldset>
-                <legend className="font-medium">Color <span className="font-normal text-slate">· {color?.name}</span></legend>
+                <legend className="font-medium">{t.color} <span className="font-normal text-slate">· {color?.name}</span></legend>
                 <div className="mt-3 flex flex-wrap gap-3">
                   {product.colors.map((c) => (
                     <label key={c.id} className="cursor-pointer">
@@ -121,7 +125,7 @@ export function ProductPurchase({ product }: { product: Product }) {
 
               {needsSize && (
                 <fieldset ref={sizesRef}>
-                  <legend className="font-medium">Talla</legend>
+                  <legend className="font-medium">{t.size}</legend>
                   <div className="mt-3 grid grid-cols-6 gap-2">
                     {product.sizes!.map((s) => {
                       const disabled = !findVariant(product, colorId, s)?.available;
@@ -138,24 +142,24 @@ export function ProductPurchase({ product }: { product: Product }) {
 
               <div ref={buyRef} className="flex gap-3">
                 <div className="flex h-14 items-center rounded-[var(--radius-btn)] bg-mist">
-                  <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid h-full w-11 place-items-center" aria-label="Quitar una unidad"><Minus className="size-4" /></button>
+                  <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid h-full w-11 place-items-center" aria-label={t.removeOne}><Minus className="size-4" /></button>
                   <span className="w-6 text-center tnum" aria-live="polite">{qty}</span>
-                  <button type="button" onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))} className="grid h-full w-11 place-items-center" aria-label="Añadir una unidad"><Plus className="size-4" /></button>
+                  <button type="button" onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))} className="grid h-full w-11 place-items-center" aria-label={t.addOne}><Plus className="size-4" /></button>
                 </div>
                 <Button size="lg" className="flex-1" onClick={add} disabled={variant ? !variant.available : false}>
-                  {variant && !variant.available ? "No disponible" : "Añadir a la cesta"}
+                  {variant && !variant.available ? t.notAvailable : t.addToCart}
                 </Button>
               </div>
               {error && <p role="alert" className="-mt-4 text-racing">{error}</p>}
               <ul className="space-y-2.5 rounded-[6px] bg-mist p-4 t-small">
                 <li className="flex gap-2.5"><Truck className="mt-0.5 size-4 shrink-0 text-racing" aria-hidden />
-                  <span><b className="font-semibold">Pídela hoy y recíbela {eta ?? "en 5 a 11 días laborables"}.</b> Se imprime para ti al hacer el pedido.</span></li>
+                  <span><b className="font-semibold">{t.orderToday(eta ?? t.etaFallback)}</b> {t.printedForYou}</span></li>
                 <li className="flex gap-2.5"><Truck className="mt-0.5 size-4 shrink-0 text-transparent" aria-hidden />
-                  {rules.promo ? <span><b className="font-semibold">Envío gratis</b> en toda España peninsular y Baleares hasta Reyes, sin mínimo.</span> : <span>Envío {formatPrice(rules.flatCents)} · <b className="font-semibold">gratis desde {formatPrice(rules.freeFromCents)}</b>{(variant?.priceCents ?? product.priceCents) * 3 >= rules.freeFromCents ? " (con 3 prendas ya lo tienes)" : ""}.</span>}</li>
+                  {locale !== "es" ? <span><b className="font-semibold">Worldwide shipping</b>, calculated for your country at checkout. Free shipping in mainland Spain from {formatPrice(rules.freeFromCents)}.</span> : rules.promo ? <span><b className="font-semibold">Envío gratis</b> en toda España peninsular y Baleares hasta Reyes, sin mínimo.</span> : <span>Envío {formatPrice(rules.flatCents)} · <b className="font-semibold">gratis desde {formatPrice(rules.freeFromCents)}</b>{(variant?.priceCents ?? product.priceCents) * 3 >= rules.freeFromCents ? " (con 3 prendas ya lo tienes)" : ""}.</span>}</li>
                 <li className="flex gap-2.5"><BadgeCheck className="mt-0.5 size-4 shrink-0 text-racing" aria-hidden />
-                  <span>Si llega con algún fallo, te mandamos otra o te devolvemos el dinero. 14 días para devolverla.</span></li>
+                  <span>{t.guarantee}</span></li>
                 <li className="flex gap-2.5"><Lock className="mt-0.5 size-4 shrink-0 text-racing" aria-hidden />
-                  <span>Pago seguro con tarjeta, Apple Pay o Google Pay.</span></li>
+                  <span>{t.securePay}</span></li>
               </ul>
             </div>
           )}
@@ -170,16 +174,16 @@ export function ProductPurchase({ product }: { product: Product }) {
                 </p>
               </div>
               <Button size="md" tabIndex={showBar ? 0 : -1} onClick={add} disabled={variant ? !variant.available : false}>
-                {needsSize && !size ? "Elegir talla" : "Añadir a la cesta"}
+                {needsSize && !size ? t.chooseSize : t.addToCart}
               </Button>
             </div>
           )}
 
           {isAffiliate && product.affiliate && (
             <div className="mt-10 rounded-[6px] bg-mist p-6">
-              <p>{fulfillmentLabels.affiliate.long}</p>
+              <p>{(t.fulfillment.affiliate ?? fulfillmentLabels.affiliate).long}</p>
               {product.affiliate.url ? (
-                <a href={product.affiliate.url} target="_blank" rel="sponsored noopener noreferrer" className="mt-5 inline-flex h-12 items-center rounded-[var(--radius-btn)] bg-ink px-6 font-medium text-paper">Ver en {product.affiliate.partner}</a>
+                <a href={product.affiliate.url} target="_blank" rel="sponsored noopener noreferrer" className="mt-5 inline-flex h-12 items-center rounded-[var(--radius-btn)] bg-ink px-6 font-medium text-paper">{t.seeAt(product.affiliate.partner)}</a>
               ) : (
                 <p className="mt-3 t-small text-slate">{product.affiliate.disclosure}</p>
               )}
