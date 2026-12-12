@@ -8,6 +8,7 @@ import { YouTubePlayer } from "@/components/media/youtube-player";
 import { AffiliateBox } from "@/components/news/affiliate-box";
 import { ProductInline } from "@/components/news/product-inline";
 import { ShopPick } from "@/components/news/shop-pick";
+import { ReyesStrip } from "@/components/navidad/reyes-strip";
 import { ArticleCard } from "@/components/news/article-card";
 import { articleLanguages, coverOf, getArticle, getArticles, type NewsLocale } from "@/lib/news";
 import { categoryLabel } from "@/lib/news-categories";
@@ -88,6 +89,8 @@ export async function ArticlePage({ params, locale = "es" }: { params: Params; l
           <p className="t-lead mt-6 text-slate">{a.summary}</p>
           <p className="mt-6 t-small">{t.by} {site.founder}</p>
         </header>
+
+        {locale === "es" && <ReyesStrip className="mt-8 max-w-4xl" />}
 
         {a.youtubeId ? (
           <YouTubePlayer id={a.youtubeId} title={a.title} size="lg" className="mt-12 rounded-[6px]" />

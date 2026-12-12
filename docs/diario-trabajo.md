@@ -7,6 +7,35 @@ camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en 
 
 ---
 
+## 2026-12-12 (sábado, tarde) · segunda vuelta: llevar a la tienda desde las noticias
+
+### Contexto nuevo
+- Unos 20 visitantes al día, sobre todo a noticias; nadie ha llegado al checkout; 75 € gastados en anuncios de
+  Facebook sin ventas. Confirma lo de esta mañana: el tráfico está en las guías y no pasa a la tienda.
+- Métricas sin cambios desde la mañana (0 ventas reales, 0 abandonos reales, 21.394 seguidores).
+
+### Qué he hecho
+1. **[PR #83](https://github.com/grupo-dalia/acm-motorsport/pull/83) · Franja de Reyes arriba en todas las guías y
+   noticias en español y en /noticias.** Hasta ahora la tienda solo aparecía al final del artículo (donde casi
+   nadie llega). La franja va justo debajo del titular, con cuenta atrás ("Reyes · quedan N días" → /navidad) y del
+   17/12 al 6/1 pasa sola a "Regalo de última hora" → /tarjeta-regalo. Se calcula con la fecha del visitante, así
+   que no se queda vieja en páginas estáticas.
+2. **Carrusel de Instagram "Regalo resuelto en 3 pasos"** (5 diapositivas, fotos propias) para el **domingo 13 a
+   las 20:00**, que lleva a la tienda (acmmotorsport.com/tienda): elegir a quién, enviarlo directo a su casa y
+   pedir antes del 16.
+
+### Qué espero
+- Más clics de guías a /navidad y /tienda. Medida: visitas a /navidad y /tienda en Vercel Analytics (necesito
+  acceso) y, sobre todo, alguna sesión de checkout real antes del 16.
+
+### Mañana
+- Revisar el carrusel de hoy (20:00) y el de mañana; si no mueven clics, el siguiente va con una camiseta
+  concreta y su precio en la portada.
+- No propongo volver a gastar en anuncios hasta tener una página que convierta: primero, la tienda tiene que
+  recibir y convertir el tráfico orgánico que ya tenemos.
+
+---
+
 ## 2026-12-12 (sábado) · primer día con la tienda a mi cargo
 
 ### Cómo vamos

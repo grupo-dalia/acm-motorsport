@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/layout/page-hero";
+import { ReyesStrip } from "@/components/navidad/reyes-strip";
 import { Container } from "@/components/ui/container";
 import { ArticleCard } from "@/components/news/article-card";
 import { getArticles, newsCategories } from "@/lib/news";
@@ -24,6 +25,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
       <PageHero tone="paper" title="Noticias y guías" lead="Crónicas del proyecto, actualidad del rally raid y lo que aprendemos en el taller." crumbs={[{ label: "Noticias", href: "/noticias" }]} />
       <section className="on-paper pb-24 lg:pb-36">
         <Container>
+          <ReyesStrip className="mb-10" />
           <nav aria-label="Categorías" className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
             <ul className="flex w-max gap-1">
               <li><Link href="/noticias" className={chip(!cat)}>Todo</Link></li>
