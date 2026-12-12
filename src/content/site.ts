@@ -25,6 +25,7 @@ export type NavItem = { label: string; href: string; description?: string };
 /** Menú de las páginas en inglés (crece a medida que se traducen secciones). */
 export const mainNavEn: NavItem[] = [
   { label: "Shop", href: "/en/shop", description: "Official merch, shipped worldwide" },
+  { label: "Guides", href: "/en/news", description: "Starlink, Dakar and classic 4x4" },
   { label: "Sponsorship", href: "/en/sponsorship", description: "Back the road to Dakar" },
   { label: "Manuals", href: "/en/manuals", description: "Mitsubishi Pajero 4D56 workshop data" },
 ];
