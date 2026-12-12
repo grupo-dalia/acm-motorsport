@@ -8,8 +8,9 @@ import { Logo } from "./logo";
 import { mainNav, site } from "@/content/site";
 import { siteT } from "@/i18n/site";
 import { shopT } from "@/i18n/shop";
-import { href, manualsHref, sponsorshipHref, type Locale } from "@/i18n/config";
-import { localeFromPath, localeNames, locales, switchPath } from "@/i18n/config";
+import { href, manualsHref, sponsorshipHref } from "@/i18n/config";
+import { localeFromPath, localeNames, locales } from "@/i18n/config";
+import { Flag, LanguagePicker, goToLocale } from "./language-picker";
 import { useCart } from "@/components/shop/cart-provider";
 import { cn } from "@/lib/utils";
 
@@ -87,21 +88,7 @@ export function Header({ announcement }: { announcement?: string | null }) {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <label className="relative flex h-10 items-center">
-            <span className="sr-only">Idioma / Language</span>
-            <select
-              value={locale}
-              onChange={(e) => {
-                const l = e.target.value as Locale;
-                // Si la página declara su versión en ese idioma (hreflang), vamos ahí aunque cambie la dirección.
-                const alt = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${l}"]`)?.href;
-                window.location.assign(alt ? new URL(alt).pathname : switchPath(pathname, l));
-              }}
-              className="h-10 cursor-pointer appearance-none bg-transparent px-2 text-[0.85rem] font-semibold uppercase opacity-80 hover:opacity-100 focus:outline-none"
-            >
-              {locales.map((l) => <option key={l} value={l} className="text-ink" title={localeNames[l]}>{l.toUpperCase()}</option>)}
-            </select>
-          </label>
+          <LanguagePicker locale={locale} pathname={pathname} />
           <button type="button" onClick={() => setOpen(true)} className="flex h-10 items-center gap-2 px-2 text-[0.95rem] font-medium">
             {locale === "es" ? "Cesta" : shopT(locale).cart}
             <span className={cn("grid size-6 place-items-center rounded-full text-[0.75rem] tnum", hydrated && count > 0 ? "bg-racing text-paper" : "bg-current/12")}>{hydrated ? count : 0}</span>
@@ -134,7 +121,19 @@ export function Header({ announcement }: { announcement?: string | null }) {
                   </motion.li>
                 ))}
               </ul>
-              <p className="mt-10 t-small text-steel">{site.handle}</p>
+              <div className="mt-10">
+                <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {locales.map((l) => (
+                    <li key={l}>
+                      <button type="button" lang={l} onClick={() => l !== locale && goToLocale(l, pathname)} aria-current={l === locale ? "true" : undefined} className={cn("flex w-full items-center gap-3 rounded-md border px-3 py-2.5 text-left", l === locale ? "border-paper/60 bg-paper/10 font-semibold" : "border-line")}>
+                        <Flag locale={l} />
+                        <span>{localeNames[l]}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 t-small text-steel">{site.handle}</p>
+              </div>
             </nav>
           </motion.div>
         )}
