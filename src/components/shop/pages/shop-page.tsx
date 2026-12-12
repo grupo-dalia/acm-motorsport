@@ -1,3 +1,4 @@
+import { siteT } from "@/i18n/site";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/page-hero";
@@ -57,7 +58,7 @@ export async function ShopPage({ searchParams, locale = "es" }: { searchParams: 
 
   return (
     <>
-      <PageHero tone="paper" title={t.shop} lead={t.shopLead} crumbs={[{ label: t.shop, href: root }]} home={es ? undefined : { label: "Home", href: `/${locale}` }}>
+      <PageHero tone="paper" title={t.shop} lead={t.shopLead} crumbs={[{ label: t.shop, href: root }]} home={es ? undefined : { label: siteT(locale).home, href: lhref(locale, "home") }}>
         {effectiveCommerceMode() !== "live" && <p className="mt-8 inline-block rounded-[6px] bg-mist px-4 py-3 t-small">{t.testMode}</p>}
         {es && <>
         <Link href="/tienda/recambios" className="mt-6 flex max-w-xl items-center gap-4 rounded-[6px] bg-ink p-5 text-paper no-underline hover:bg-ink/90">

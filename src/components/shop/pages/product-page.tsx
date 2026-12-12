@@ -1,3 +1,4 @@
+import { siteT } from "@/i18n/site";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
@@ -50,7 +51,7 @@ export async function ProductPage({ params, locale = "es" }: { params: Params; l
         <TrackViewContent contentIds={product.variants.filter((v) => v.available).map((v) => v.sku || v.id)} valueCents={product.priceCents} />
       )}
       <Container className="pb-24 pt-24 lg:pb-36 lg:pt-32">
-        <Breadcrumbs home={es ? undefined : { label: "Home", href: `/${locale}` }} items={[{ label: t.shop, href: href(locale, "shop") }, ...(category ? [{ label: t.categories[category.slug] ?? category.name, href: `${href(locale, "shop")}?categoria=${category.slug}` }] : []), { label: product.name, href: href(locale, "shop", `/${product.slug}`) }]} />
+        <Breadcrumbs home={es ? undefined : { label: siteT(locale).home, href: href(locale, "home") }} items={[{ label: t.shop, href: href(locale, "shop") }, ...(category ? [{ label: t.categories[category.slug] ?? category.name, href: `${href(locale, "shop")}?categoria=${category.slug}` }] : []), { label: product.name, href: href(locale, "shop", `/${product.slug}`) }]} />
         <div className="mt-8"><ProductPurchase product={product} locale={locale} /></div>
 
         {related.length > 0 && (
@@ -70,7 +71,7 @@ export async function ProductPage({ params, locale = "es" }: { params: Params; l
               ["Devoluciones", "14 días, salvo productos personalizados.", "/legal/devoluciones"],
               ["Pago", "Pasarela segura externa. No guardamos datos de tarjeta.", "/legal/condiciones"],
             ] : [
-              [t.shipping, "Worldwide, made to order and shipped from the nearest print facility. Cost calculated for your country at checkout. Outside the EU, import duties are paid on delivery.", "/legal/envios"],
+              [t.shipping, siteT(locale).shippingBlock, "/legal/envios"],
               [t.returns, t.returnsText, "/legal/devoluciones"],
               [t.payment, t.paymentText, "/legal/condiciones"],
             ]).map(([title, d, h]) => (

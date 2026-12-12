@@ -43,7 +43,7 @@ We fitted a **Starlink Mini to the roof of our Pajero**, a 1989 Mitsubishi we ra
 
 1. **Fixed or removable.** A fixed install looks clean and never gets left at home. A removable one (bracket on roof bars or a rack) doesn't touch the bodywork and moves to another car.
 2. **Where it goes.** It needs to see the sky. Its field of view is wide, but bars, racks, light bars or a roll cage can block part of it.
-3. **Where the power comes from.** That deserves its own guide: [Starlink Mini on 12V](/noticias/como-alimentar-starlink-mini-12v-coche) (in Spanish for now).
+3. **Where the power comes from.** That deserves its own guide: [Starlink Mini on 12V](/en/news/starlink-mini-12v-power-guide).
 
 ## Step by step
 
@@ -72,7 +72,7 @@ Make a **drip loop**: let the cable dip a little before it goes in, so water dro
 
 ### 4. Give it its own power line
 
-Fuse close to the battery, cable of the right gauge and a switch to turn it off. The numbers and the options (direct line, USB-C, power bank) are in the [12V power guide](/noticias/como-alimentar-starlink-mini-12v-coche).
+Fuse close to the battery, cable of the right gauge and a switch to turn it off. The numbers and the options (direct line, USB-C, power bank) are in the [12V power guide](/en/news/starlink-mini-12v-power-guide).
 
 ### 5. Test before you close everything up
 

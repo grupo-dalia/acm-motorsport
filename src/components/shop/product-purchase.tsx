@@ -1,4 +1,5 @@
 "use client";
+import { siteT } from "@/i18n/site";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BadgeCheck, Lock, Minus, Plus, Truck } from "lucide-react";
@@ -155,7 +156,7 @@ export function ProductPurchase({ product, locale = "es" }: { product: Product; 
                 <li className="flex gap-2.5"><Truck className="mt-0.5 size-4 shrink-0 text-racing" aria-hidden />
                   <span><b className="font-semibold">{t.orderToday(eta ?? t.etaFallback)}</b> {t.printedForYou}</span></li>
                 <li className="flex gap-2.5"><Truck className="mt-0.5 size-4 shrink-0 text-transparent" aria-hidden />
-                  {locale !== "es" ? <span><b className="font-semibold">Worldwide shipping</b>, calculated for your country at checkout.</span> : rules.promo ? <span><b className="font-semibold">Envío gratis</b> en toda España peninsular y Baleares hasta Reyes, sin mínimo.</span> : <span>Envío {formatPrice(rules.flatCents, locale)} · <b className="font-semibold">gratis desde {formatPrice(rules.freeFromCents, locale)}</b>{(variant?.priceCents ?? product.priceCents) * 3 >= rules.freeFromCents ? " (con 3 prendas ya lo tienes)" : ""}.</span>}</li>
+                  {locale !== "es" ? <span><b className="font-semibold">{siteT(locale).worldwide}</b>, {siteT(locale).worldwideRest}</span> : rules.promo ? <span><b className="font-semibold">Envío gratis</b> en toda España peninsular y Baleares hasta Reyes, sin mínimo.</span> : <span>Envío {formatPrice(rules.flatCents, locale)} · <b className="font-semibold">gratis desde {formatPrice(rules.freeFromCents, locale)}</b>{(variant?.priceCents ?? product.priceCents) * 3 >= rules.freeFromCents ? " (con 3 prendas ya lo tienes)" : ""}.</span>}</li>
                 <li className="flex gap-2.5"><BadgeCheck className="mt-0.5 size-4 shrink-0 text-racing" aria-hidden />
                   <span>{t.guarantee}</span></li>
                 <li className="flex gap-2.5"><Lock className="mt-0.5 size-4 shrink-0 text-racing" aria-hidden />

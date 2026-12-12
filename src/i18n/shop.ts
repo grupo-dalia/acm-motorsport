@@ -1,5 +1,6 @@
 import type { Locale } from "./config";
 import type { CategorySlug, FulfillmentType } from "@/domain/catalog";
+import { de, fr, it, pt } from "./shop-intl";
 
 /** Textos de la tienda por idioma. El español es la referencia; los demás deben tener las mismas claves. */
 const es = {
@@ -222,7 +223,7 @@ const en: ShopDict = {
   },
 };
 
-const dicts: Record<Locale, ShopDict> = { es, en };
+const dicts: Record<Locale, ShopDict> = { es, en, pt, fr, it, de };
 
 export function shopT(locale: Locale): ShopDict {
   return dicts[locale] ?? es;

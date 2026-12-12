@@ -1,4 +1,5 @@
 "use client";
+import { siteT } from "@/i18n/site";
 
 import { useLocale } from "@/i18n/use-locale";
 import { href } from "@/i18n/config";
@@ -92,7 +93,7 @@ export function CartDrawer() {
                   })}
                 </ul>
                 <div className="space-y-4 border-t border-line-dark px-6 py-6">
-                  <p className="t-small text-slate">{locale !== "es" ? "Shipping is calculated for your country at checkout." : rules.promo ? "Envío gratis hasta Reyes." : remaining > 0 ? `Te faltan ${formatPrice(remaining, locale)} para el envío gratis.` : "Tienes el envío gratis."}</p>
+                  <p className="t-small text-slate">{locale !== "es" ? siteT(locale).cartShippingNote : rules.promo ? "Envío gratis hasta Reyes." : remaining > 0 ? `Te faltan ${formatPrice(remaining, locale)} para el envío gratis.` : "Tienes el envío gratis."}</p>
                   <div className="flex justify-between">
                     <span>{t.subtotal}</span>
                     <span className="tnum font-medium">{formatPrice(totals.subtotalCents, locale)}</span>
