@@ -98,8 +98,8 @@ export function ProductPurchase({ product, locale = "es" }: { product: Product; 
               <div className="mt-8">
                 {was && product.saleLabel ? <p className="t-small inline-block bg-racing px-2 py-0.5 font-semibold uppercase tracking-wide text-white">{product.saleLabel}</p> : null}
                 <p className="t-title mt-2 tnum">
-                  {was ? <s className="mr-3 font-normal opacity-60">{formatPrice(was)}</s> : null}
-                  <span className={was ? "text-racing" : undefined}>{formatPrice(variant?.priceCents ?? product.priceCents)}</span>{" "}
+                  {was ? <s className="mr-3 font-normal opacity-60">{formatPrice(was, locale)}</s> : null}
+                  <span className={was ? "text-racing" : undefined}>{formatPrice(variant?.priceCents ?? product.priceCents, locale)}</span>{" "}
                   <span className="t-small font-normal text-slate">{t.vatIncluded}</span>
                 </p>
               </div>
@@ -155,7 +155,7 @@ export function ProductPurchase({ product, locale = "es" }: { product: Product; 
                 <li className="flex gap-2.5"><Truck className="mt-0.5 size-4 shrink-0 text-racing" aria-hidden />
                   <span><b className="font-semibold">{t.orderToday(eta ?? t.etaFallback)}</b> {t.printedForYou}</span></li>
                 <li className="flex gap-2.5"><Truck className="mt-0.5 size-4 shrink-0 text-transparent" aria-hidden />
-                  {locale !== "es" ? <span><b className="font-semibold">Worldwide shipping</b>, calculated for your country at checkout. Free shipping in mainland Spain from {formatPrice(rules.freeFromCents)}.</span> : rules.promo ? <span><b className="font-semibold">Envío gratis</b> en toda España peninsular y Baleares hasta Reyes, sin mínimo.</span> : <span>Envío {formatPrice(rules.flatCents)} · <b className="font-semibold">gratis desde {formatPrice(rules.freeFromCents)}</b>{(variant?.priceCents ?? product.priceCents) * 3 >= rules.freeFromCents ? " (con 3 prendas ya lo tienes)" : ""}.</span>}</li>
+                  {locale !== "es" ? <span><b className="font-semibold">Worldwide shipping</b>, calculated for your country at checkout.</span> : rules.promo ? <span><b className="font-semibold">Envío gratis</b> en toda España peninsular y Baleares hasta Reyes, sin mínimo.</span> : <span>Envío {formatPrice(rules.flatCents, locale)} · <b className="font-semibold">gratis desde {formatPrice(rules.freeFromCents, locale)}</b>{(variant?.priceCents ?? product.priceCents) * 3 >= rules.freeFromCents ? " (con 3 prendas ya lo tienes)" : ""}.</span>}</li>
                 <li className="flex gap-2.5"><BadgeCheck className="mt-0.5 size-4 shrink-0 text-racing" aria-hidden />
                   <span>{t.guarantee}</span></li>
                 <li className="flex gap-2.5"><Lock className="mt-0.5 size-4 shrink-0 text-racing" aria-hidden />
@@ -169,8 +169,8 @@ export function ProductPurchase({ product, locale = "es" }: { product: Product; 
               <div className="min-w-0 flex-1">
                 <p className="truncate t-small font-medium">{product.name}</p>
                 <p className="tnum t-small">
-                  {(variant ? variant.compareAtCents : product.compareAtCents) ? <s className="mr-1.5 opacity-60">{formatPrice((variant ? variant.compareAtCents : product.compareAtCents)!)}</s> : null}
-                  <b className="text-racing">{formatPrice(variant?.priceCents ?? product.priceCents)}</b>
+                  {(variant ? variant.compareAtCents : product.compareAtCents) ? <s className="mr-1.5 opacity-60">{formatPrice((variant ? variant.compareAtCents : product.compareAtCents)!, locale)}</s> : null}
+                  <b className="text-racing">{formatPrice(variant?.priceCents ?? product.priceCents, locale)}</b>
                 </p>
               </div>
               <Button size="md" tabIndex={showBar ? 0 : -1} onClick={add} disabled={variant ? !variant.available : false}>

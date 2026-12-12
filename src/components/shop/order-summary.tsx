@@ -26,12 +26,12 @@ export function OrderSummary({ editableCoupon = true }: { editableCoupon?: boole
     <div className="rounded-[6px] bg-mist p-6">
       <p className="t-sub">{t.summary}</p>
       <dl className="mt-6 space-y-3">
-        <div className="flex justify-between"><dt className="text-slate">{t.subtotal}</dt><dd className="tnum">{formatPrice(totals.subtotalCents)}</dd></div>
-        {totals.discountCents > 0 && <div className="flex justify-between"><dt className="text-slate">{totals.coupon?.label}</dt><dd className="tnum">−{formatPrice(totals.discountCents)}</dd></div>}
-        <div className="flex justify-between"><dt className="text-slate">{t.shippingCost}</dt><dd className="tnum">{locale !== "es" ? "At checkout" : totals.shippingCents === 0 ? t.free : formatPrice(totals.shippingCents)}</dd></div>
-        <div className="flex justify-between border-t border-line-dark pt-4 t-sub"><dt>{locale !== "es" ? "Total before shipping" : t.total}</dt><dd className="tnum">{formatPrice(locale !== "es" ? totals.totalCents - totals.shippingCents : totals.totalCents)}</dd></div>
+        <div className="flex justify-between"><dt className="text-slate">{t.subtotal}</dt><dd className="tnum">{formatPrice(totals.subtotalCents, locale)}</dd></div>
+        {totals.discountCents > 0 && <div className="flex justify-between"><dt className="text-slate">{totals.coupon?.label}</dt><dd className="tnum">−{formatPrice(totals.discountCents, locale)}</dd></div>}
+        <div className="flex justify-between"><dt className="text-slate">{t.shippingCost}</dt><dd className="tnum">{locale !== "es" ? "At checkout" : totals.shippingCents === 0 ? t.free : formatPrice(totals.shippingCents, locale)}</dd></div>
+        <div className="flex justify-between border-t border-line-dark pt-4 t-sub"><dt>{locale !== "es" ? "Total before shipping" : t.total}</dt><dd className="tnum">{formatPrice(locale !== "es" ? totals.totalCents - totals.shippingCents : totals.totalCents, locale)}</dd></div>
       </dl>
-      <p className="mt-2 t-small text-slate">{locale !== "es" ? "Prices include Spanish VAT. Orders shipped outside the EU are charged without it, and shipping is calculated for your country on the payment page." : `IVA incluido. ${shippingRules().promo ? "Envío gratis hasta Reyes." : `Envío gratis desde ${formatPrice(shippingRules().freeFromCents)}.`}`}</p>
+      <p className="mt-2 t-small text-slate">{locale !== "es" ? "Prices include Spanish VAT. Orders shipped outside the EU are charged without it, and shipping is calculated for your country on the payment page." : `IVA incluido. ${shippingRules().promo ? "Envío gratis hasta Reyes." : `Envío gratis desde ${formatPrice(shippingRules().freeFromCents, locale)}.`}`}</p>
       {editableCoupon && (
         <form onSubmit={apply} className="mt-6 flex gap-2">
           <label htmlFor="coupon" className="sr-only">{t.discountCode}</label>

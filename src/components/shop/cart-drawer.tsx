@@ -75,7 +75,7 @@ export function CartDrawer() {
                         <div className="flex min-w-0 flex-1 flex-col">
                           <div className="flex justify-between gap-3">
                             <Link href={href(locale, "shop", `/${line.slug}`)} onClick={() => setOpen(false)} className="font-medium hover:underline">{localizedName(locale, line.slug, line.name)}</Link>
-                            <span className="tnum">{formatPrice(line.totalCents)}</span>
+                            <span className="tnum">{formatPrice(line.totalCents, locale)}</span>
                           </div>
                           <span className="t-small text-slate">{line.variantLabel}</span>
                           <div className="mt-auto flex items-center justify-between pt-2">
@@ -92,10 +92,10 @@ export function CartDrawer() {
                   })}
                 </ul>
                 <div className="space-y-4 border-t border-line-dark px-6 py-6">
-                  <p className="t-small text-slate">{locale !== "es" ? "Shipping is calculated for your country at checkout." : rules.promo ? "Envío gratis hasta Reyes." : remaining > 0 ? `Te faltan ${formatPrice(remaining)} para el envío gratis.` : "Tienes el envío gratis."}</p>
+                  <p className="t-small text-slate">{locale !== "es" ? "Shipping is calculated for your country at checkout." : rules.promo ? "Envío gratis hasta Reyes." : remaining > 0 ? `Te faltan ${formatPrice(remaining, locale)} para el envío gratis.` : "Tienes el envío gratis."}</p>
                   <div className="flex justify-between">
                     <span>{t.subtotal}</span>
-                    <span className="tnum font-medium">{formatPrice(totals.subtotalCents)}</span>
+                    <span className="tnum font-medium">{formatPrice(totals.subtotalCents, locale)}</span>
                   </div>
                   <Link href={href(locale, "checkout")} onClick={() => setOpen(false)} className={buttonVariants({ size: "lg", className: "w-full" })}>{t.checkout}</Link>
                   <Link href={href(locale, "cart")} onClick={() => setOpen(false)} className="block text-center t-small text-slate hover:text-ink">{t.fullCart}</Link>

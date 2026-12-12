@@ -22,8 +22,8 @@ export function ProductCard({ product, headingLevel = 3, locale = "es" }: { prod
         <p className="flex flex-wrap items-baseline gap-x-2 tnum sm:shrink-0 sm:justify-end">
           {product.fulfillment === "affiliate" ? t.externalShop : (
             <>
-              {product.compareAtCents ? <s className="opacity-60">{formatPrice(product.compareAtCents)}</s> : null}
-              <span className={product.compareAtCents ? "text-racing font-semibold" : undefined}>{formatPrice(product.priceCents)}</span>
+              {product.compareAtCents ? <s className="opacity-60">{formatPrice(product.compareAtCents, locale)}</s> : null}
+              <span className={product.compareAtCents ? "text-racing font-semibold" : undefined}>{formatPrice(product.priceCents, locale)}</span>
             </>
           )}
         </p>

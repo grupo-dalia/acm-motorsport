@@ -40,7 +40,7 @@ export function CartView() {
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex justify-between gap-4">
                   <Link href={href(locale, "shop", `/${line.slug}`)} className="font-medium hover:underline">{localizedName(locale, line.slug, line.name)}</Link>
-                  <span className="tnum">{formatPrice(line.totalCents)}</span>
+                  <span className="tnum">{formatPrice(line.totalCents, locale)}</span>
                 </div>
                 <span className="t-small text-slate">{line.variantLabel} · {(t.fulfillment[line.fulfillment] ?? fulfillmentLabels[line.fulfillment]).short}</span>
                 <div className="mt-auto flex items-center gap-5 pt-3">
