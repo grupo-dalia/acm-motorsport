@@ -57,4 +57,10 @@ export const countryNames: Record<string, string> = {
   JP: "Japón", MA: "Marruecos", IL: "Israel", AE: "Emiratos Árabes Unidos", ZA: "Sudáfrica",
 };
 
+/**
+ * Países donde Printful tiene fábrica propia y fabrica el pedido allí (Dallas/Charlotte, Toronto,
+ * Wolverhampton, Melbourne): el paquete no cruza aduana, así que no mostramos el aviso de aranceles.
+ */
+export const LOCAL_FULFILLMENT_COUNTRIES = ["US", "CA", "GB", "AU"];
+
 export const DUTIES_NOTICE = "Los aranceles e impuestos de importación los paga el cliente al recibir el pedido.";
