@@ -11,7 +11,7 @@ import { useCart } from "@/components/shop/cart-provider";
 import { cn } from "@/lib/utils";
 
 /** Páginas cuya cabecera arranca sobre fondo claro */
-const LIGHT_TOP = ["/tienda", "/carrito", "/checkout", "/legal", "/contacto", "/noticias", "/admin", "/en/shop", "/en/cart", "/en/checkout"];
+const LIGHT_TOP = ["/tienda", "/carrito", "/checkout", "/legal", "/contacto", "/noticias", "/admin", "/en/shop", "/en/cart", "/en/checkout", "/en/news"];
 
 export function Header({ announcement }: { announcement?: string | null }) {
   const pathname = usePathname();
@@ -79,7 +79,11 @@ export function Header({ announcement }: { announcement?: string | null }) {
         </nav>
         <div className="flex items-center gap-2">
           {otherLocales.map((l) => (
-            <Link key={l} href={switchPath(pathname, l)} hrefLang={l} lang={l} className="flex h-10 items-center px-2 text-[0.85rem] font-semibold uppercase opacity-70 hover:opacity-100" aria-label={localeNames[l]}>
+            <Link key={l} href={switchPath(pathname, l)} hrefLang={l} lang={l} onClick={(e) => {
+              // Si la página declara su versión en ese idioma (hreflang), vamos ahí aunque el slug cambie.
+              const alt = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${l}"]`)?.href;
+              if (alt && new URL(alt).pathname !== switchPath(pathname, l)) { e.preventDefault(); window.location.assign(new URL(alt).pathname); }
+            }} className="flex h-10 items-center px-2 text-[0.85rem] font-semibold uppercase opacity-70 hover:opacity-100" aria-label={localeNames[l]}>
               {l}
             </Link>
           ))}

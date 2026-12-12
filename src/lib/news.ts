@@ -39,12 +39,15 @@ const schema = z.object({
   /** Colección del catálogo de guías (ver src/content/guides.ts) y orden dentro de ella. */
   collection: z.string().optional(),
   order: z.number().int().default(99),
+  /** Solo en traducciones (content/news/<idioma>/): slug del artículo original en español. */
+  translationOf: z.string().optional(),
 });
 
 export type Block = { type: "html"; html: string } | { type: "video" | "affiliate" | "product"; id: string };
 import { addHeadingIds, type TocItem } from "./headings";
 export type { TocItem };
-export type Article = z.infer<typeof schema> & { slug: string; readingMinutes: number; blocks: Block[]; toc: TocItem[] };
+export type Article = z.infer<typeof schema> & { slug: string; readingMinutes: number; blocks: Block[]; toc: TocItem[]; locale: NewsLocale };
+export type NewsLocale = "es" | "en";
 
 
 const SHORTCODE = /\{\{\s*(video|affiliate|product):([\w-]+)\s*\}\}/g;
@@ -87,13 +90,14 @@ function toBlocks(md: string): Block[] {
   return blocks;
 }
 
-let cache: Promise<Article[]> | null = null;
+const cache: Partial<Record<NewsLocale, Promise<Article[]>>> = {};
 
-async function load(): Promise<Article[]> {
-  const files = (await readdir(DIR).catch(() => [])).filter((f) => f.endsWith(".md"));
+async function load(locale: NewsLocale): Promise<Article[]> {
+  const dir = locale === "es" ? DIR : join(DIR, locale);
+  const files = (await readdir(dir).catch(() => [])).filter((f) => f.endsWith(".md"));
   const all = await Promise.all(
     files.map(async (f) => {
-      const raw = await readFile(join(DIR, f), "utf8");
+      const raw = await readFile(join(dir, f), "utf8");
       const { data, content } = matter(raw);
       const parsed = schema.safeParse(data);
       if (!parsed.success) {
@@ -103,7 +107,7 @@ async function load(): Promise<Article[]> {
       const words = content.split(/\s+/).length;
       const enhanced = await Promise.all(toBlocks(content).map(async (b) => (b.type === "html" ? { ...b, html: await enhanceImages(b.html) } : b)));
       const { blocks, toc } = addHeadingIds(enhanced);
-      return { ...parsed.data, slug: f.replace(/\.md$/, ""), readingMinutes: Math.max(1, Math.round(words / 220)), blocks, toc };
+      return { ...parsed.data, slug: f.replace(/\.md$/, ""), readingMinutes: Math.max(1, Math.round(words / 220)), blocks, toc, locale };
     }),
   );
   const showDrafts = process.env.NODE_ENV !== "production";
@@ -112,14 +116,23 @@ async function load(): Promise<Article[]> {
     .sort((a, b) => b.date.getTime() - a.date.getTime());
 }
 
-export function getArticles() {
-  if (process.env.NODE_ENV !== "production") return load();
-  cache ??= load();
-  return cache;
+export function getArticles(locale: NewsLocale = "es") {
+  if (process.env.NODE_ENV !== "production") return load(locale);
+  cache[locale] ??= load(locale);
+  return cache[locale]!;
 }
 
-export async function getArticle(slug: string) {
-  return (await getArticles()).find((a) => a.slug === slug) ?? null;
+export async function getArticle(slug: string, locale: NewsLocale = "es") {
+  return (await getArticles(locale)).find((a) => a.slug === slug) ?? null;
+}
+
+/** Rutas del mismo artículo en cada idioma (para hreflang y el selector). */
+export async function articleLanguages(a: Article): Promise<Record<string, string>> {
+  const esSlug = a.locale === "es" ? a.slug : a.translationOf;
+  if (!esSlug) return {};
+  const en = (await getArticles("en")).find((x) => x.translationOf === esSlug);
+  if (!en) return {};
+  return { es: `/noticias/${esSlug}`, en: `/en/news/${en.slug}`, "x-default": `/en/news/${en.slug}` };
 }
 
 /** Portada del artículo: foto propia, o la miniatura del vídeo si lo hay. */

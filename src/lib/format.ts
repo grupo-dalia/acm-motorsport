@@ -7,8 +7,8 @@ export function formatPrice(cents: number, locale: string = "es") {
   return (locale === "es" ? eur : eurEn).format(cents / 100);
 }
 
-export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric" }) {
-  return new Intl.DateTimeFormat("es-ES", opts).format(new Date(iso));
+export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric" }, locale: string = "es") {
+  return new Intl.DateTimeFormat(locale === "es" ? "es-ES" : "en-GB", opts).format(new Date(iso));
 }
 
 const compact = new Intl.NumberFormat("es-ES", { notation: "compact", maximumFractionDigits: 1 });
