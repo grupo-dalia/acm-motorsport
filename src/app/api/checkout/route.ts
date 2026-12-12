@@ -1,3 +1,4 @@
+import { href, isLocale } from "@/i18n/config";
 import { NextResponse, after } from "next/server";
 import { TEAM_INBOX, html, layout, sendEmail } from "@/lib/email";
 import { formatPrice } from "@/lib/format";
@@ -27,11 +28,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, message: "Revisa los datos del formulario.", issues: parsed.error.issues.map((i) => ({ path: i.path.join("."), message: i.message })) }, { status: 422 });
   }
   const { cart, customer, idempotencyKey, marketingConsent } = parsed.data;
+  const rawLocale = (json as { locale?: unknown } | null)?.locale;
+  const locale = typeof rawLocale === "string" && isLocale(rawLocale) ? rawLocale : "es";
   try {
     const { order, replayed } = await createDraftOrder(cart, { ...customer, address2: customer.address2 || undefined, phone: customer.phone || undefined }, idempotencyKey);
     const { redirectUrl, sessionId } = await paymentsProvider().createCheckout(order, {
-      successUrl: absoluteUrl("/checkout/exito"),
-      cancelUrl: absoluteUrl("/carrito"),
+      successUrl: absoluteUrl(href(locale, "success")),
+      cancelUrl: absoluteUrl(href(locale, "cart")),
       tracking: metaTracking(req, marketingConsent),
     });
     if (sessionId) await attachPaymentSession(order.id, sessionId);

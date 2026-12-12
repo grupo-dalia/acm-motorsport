@@ -1,5 +1,10 @@
 "use client";
 
+import { useLocale } from "@/i18n/use-locale";
+import { href } from "@/i18n/config";
+import { shopT } from "@/i18n/shop";
+import { localizedName } from "@/i18n/product";
+
 import Link from "next/link";
 import { Minus, Plus } from "lucide-react";
 import { useCart } from "./cart-provider";
@@ -11,13 +16,15 @@ import { fulfillmentLabels } from "@/domain/catalog";
 
 export function CartView() {
   const { totals, dispatch, catalog, hydrated } = useCart();
-  if (!hydrated) return <div className="h-64 animate-pulse rounded-[6px] bg-mist" aria-busy="true" aria-label="Cargando la cesta" />;
+  const locale = useLocale();
+  const t = shopT(locale);
+  if (!hydrated) return <div className="h-64 animate-pulse rounded-[6px] bg-mist" aria-busy="true" aria-label={t.loadingCart} />;
   if (totals.lines.length === 0)
     return (
       <div className="py-16">
-        <p className="t-title">Tu cesta está vacía.</p>
-        <p className="mt-3 text-slate">Cuando añadas algo, aparecerá aquí.</p>
-        <Link href="/tienda" className={buttonVariants({ variant: "dark", className: "mt-8" })}>Ir a la tienda</Link>
+        <p className="t-title">{t.emptyCart}</p>
+        <p className="mt-3 text-slate">{t.emptyCartHint}</p>
+        <Link href={href(locale, "shop")} className={buttonVariants({ variant: "dark", className: "mt-8" })}>{t.goToShop}</Link>
       </div>
     );
 
@@ -32,17 +39,17 @@ export function CartView() {
               {product && <ProductVisual product={product} colorId={color?.id} sizes="144px" className="size-28 shrink-0 rounded-[4px] sm:size-36" showDemoTag={false} />}
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex justify-between gap-4">
-                  <Link href={`/tienda/${line.slug}`} className="font-medium hover:underline">{line.name}</Link>
-                  <span className="tnum">{formatPrice(line.totalCents)}</span>
+                  <Link href={href(locale, "shop", `/${line.slug}`)} className="font-medium hover:underline">{localizedName(locale, line.slug, line.name)}</Link>
+                  <span className="tnum">{formatPrice(line.totalCents, locale)}</span>
                 </div>
-                <span className="t-small text-slate">{line.variantLabel} · {fulfillmentLabels[line.fulfillment].short}</span>
+                <span className="t-small text-slate">{line.variantLabel} · {(t.fulfillment[line.fulfillment] ?? fulfillmentLabels[line.fulfillment]).short}</span>
                 <div className="mt-auto flex items-center gap-5 pt-3">
                   <div className="flex items-center rounded-[var(--radius-btn)] bg-mist">
-                    <button type="button" className="grid size-9 place-items-center" onClick={() => dispatch({ type: "setQty", variantId: line.variantId, qty: line.qty - 1 })} aria-label="Quitar una unidad"><Minus className="size-3.5" /></button>
+                    <button type="button" className="grid size-9 place-items-center" onClick={() => dispatch({ type: "setQty", variantId: line.variantId, qty: line.qty - 1 })} aria-label={t.removeOne}><Minus className="size-3.5" /></button>
                     <span className="w-7 text-center tnum">{line.qty}</span>
-                    <button type="button" className="grid size-9 place-items-center" onClick={() => dispatch({ type: "setQty", variantId: line.variantId, qty: line.qty + 1 })} aria-label="Añadir una unidad"><Plus className="size-3.5" /></button>
+                    <button type="button" className="grid size-9 place-items-center" onClick={() => dispatch({ type: "setQty", variantId: line.variantId, qty: line.qty + 1 })} aria-label={t.addOne}><Plus className="size-3.5" /></button>
                   </div>
-                  <button type="button" className="t-small text-slate hover:text-racing" onClick={() => dispatch({ type: "remove", variantId: line.variantId })}>Quitar</button>
+                  <button type="button" className="t-small text-slate hover:text-racing" onClick={() => dispatch({ type: "remove", variantId: line.variantId })}>{t.remove}</button>
                 </div>
               </div>
             </li>
@@ -52,7 +59,7 @@ export function CartView() {
       <div className="lg:col-span-4 lg:col-start-9">
         <div className="space-y-4 lg:sticky lg:top-28">
           <OrderSummary />
-          <Link href="/checkout" className={buttonVariants({ size: "lg", className: "w-full" })}>Finalizar compra</Link>
+          <Link href={href(locale, "checkout")} className={buttonVariants({ size: "lg", className: "w-full" })}>{t.checkout}</Link>
         </div>
       </div>
     </div>

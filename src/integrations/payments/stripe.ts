@@ -57,7 +57,7 @@ export class StripePayments implements PaymentProvider {
     const session = await s.checkout.sessions.create(
       {
         mode: "payment",
-        locale: "es",
+        locale: "auto",
         currency: "eur",
         customer_email: order.customer.email,
         client_reference_id: order.id,

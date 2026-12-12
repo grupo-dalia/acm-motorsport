@@ -7,7 +7,7 @@ import { nivaManual, pajeroManual, pajeroManualEn } from "@/content/manual-defs"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
-  const staticRoutes = ["/", "/motorsport", "/objetivo-dakar", "/workshop", "/sim-racing", "/guias", "/guias/manual-pajero-iii", "/guias/manual-lada-niva", "/noticias", "/starlink", "/tienda", "/tienda/recambios", "/descuentos", "/navidad", "/patrocinio", "/en/sponsorship", "/contacto", "/en/manuals", "/en/manuals/mitsubishi-pajero-4d56"].map((p) => ({
+  const staticRoutes = ["/", "/motorsport", "/objetivo-dakar", "/workshop", "/sim-racing", "/guias", "/guias/manual-pajero-iii", "/guias/manual-lada-niva", "/noticias", "/starlink", "/tienda", "/tienda/recambios", "/descuentos", "/navidad", "/patrocinio", "/en/sponsorship", "/contacto", "/en/manuals", "/en/manuals/mitsubishi-pajero-4d56", "/en", "/en/shop"].map((p) => ({
     url: absoluteUrl(p),
     lastModified: now,
     changeFrequency: "weekly" as const,
@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Los productos demo no se incluyen: solo productos reales a la venta.
   const products = (await catalog.listProducts())
     .filter((p) => !p.demo)
-    .map((p) => ({ url: absoluteUrl(`/tienda/${p.slug}`), lastModified: now, changeFrequency: "weekly" as const, priority: 0.6 }));
+    .flatMap((p) => [`/tienda/${p.slug}`, `/en/shop/${p.slug}`].map((path) => ({ url: absoluteUrl(path), lastModified: now, changeFrequency: "weekly" as const, priority: 0.6 })));
   const news = (await getArticles())
     .filter((a) => !a.draft)
     .map((a) => ({ url: absoluteUrl(`/noticias/${a.slug}`), lastModified: a.updated ?? a.date, changeFrequency: "monthly" as const, priority: 0.7 }));

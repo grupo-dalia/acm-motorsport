@@ -1,5 +1,9 @@
 "use client";
 
+import { useLocale } from "@/i18n/use-locale";
+import { href } from "@/i18n/config";
+import { shopT, tError } from "@/i18n/shop";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -33,6 +37,14 @@ const countries = activeCountries();
 
 export function CheckoutForm({ live = false }: { live?: boolean }) {
   const { cart, totals, hydrated, catalog } = useCart();
+  const locale = useLocale();
+  const t = shopT(locale);
+  const te = (m?: string) => tError(locale, m);
+  const regionName = (code: string) => {
+    if (locale === "es") return countryLabel(code);
+    try { return new Intl.DisplayNames([locale], { type: "region" }).of(code) ?? code; } catch { return code; }
+  };
+  const sortedCountries = locale === "es" ? countries : [...countries].sort((a, b) => regionName(a.code).localeCompare(regionName(b.code), locale));
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
   // Una clave por intento de compra: reintentos/dobles clics no duplican pedidos.
@@ -40,7 +52,7 @@ export function CheckoutForm({ live = false }: { live?: boolean }) {
 
   const { register, handleSubmit, control, formState: { errors, isSubmitting } } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: { country: "ES", acceptTerms: false },
+    defaultValues: { country: locale === "es" ? "ES" : "US", acceptTerms: false },
   });
 
   const [country, postalCode] = useWatch({ control, name: ["country", "postalCode"] });
@@ -50,8 +62,8 @@ export function CheckoutForm({ live = false }: { live?: boolean }) {
   if (totals.lines.length === 0)
     return (
       <div className="py-16">
-        <p className="t-title">Tu cesta está vacía.</p>
-        <Link href="/tienda" className={buttonVariants({ variant: "dark", className: "mt-8" })}>Ir a la tienda</Link>
+        <p className="t-title">{t.emptyCart}</p>
+        <Link href={href(locale, "shop")} className={buttonVariants({ variant: "dark", className: "mt-8" })}>{t.goToShop}</Link>
       </div>
     );
 
@@ -69,11 +81,11 @@ export function CheckoutForm({ live = false }: { live?: boolean }) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       // marketingConsent: el servidor solo manda la compra a Meta (API de conversiones) si es true.
-      body: JSON.stringify({ cart, customer, acceptTerms, idempotencyKey: idemKey, marketingConsent: readMarketingConsent() }),
+      body: JSON.stringify({ cart, customer, acceptTerms, idempotencyKey: idemKey, marketingConsent: readMarketingConsent(), locale }),
     });
-    const data = (await res.json().catch(() => ({ ok: false, message: "Error de red" }))) as { ok: boolean; message?: string; redirectUrl?: string };
+    const data = (await res.json().catch(() => ({ ok: false, message: t.networkError }))) as { ok: boolean; message?: string; redirectUrl?: string };
     if (!data.ok || !data.redirectUrl) {
-      setServerError(data.message ?? "No se ha podido completar.");
+      setServerError(te(data.message) ?? t.genericError);
       return;
     }
     if (/^https?:\/\//.test(data.redirectUrl)) window.location.assign(data.redirectUrl); // Stripe Checkout
@@ -84,57 +96,57 @@ export function CheckoutForm({ live = false }: { live?: boolean }) {
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-10 lg:grid-cols-12">
       <div className="space-y-10 lg:col-span-7">
         <fieldset className="space-y-5">
-          <legend className="t-sub mb-2">Contacto</legend>
-          <Field label="Email" error={errors.email?.message}>
+          <legend className="t-sub mb-2">{t.contact}</legend>
+          <Field label={t.email} error={te(errors.email?.message)}>
             <input type="email" autoComplete="email" className={inputCls} aria-invalid={!!errors.email} {...register("email")} />
           </Field>
-          <Field label="Teléfono (opcional, para el transportista)" error={errors.phone?.message}>
+          <Field label={t.phone} error={te(errors.phone?.message)}>
             <input type="tel" autoComplete="tel" className={inputCls} {...register("phone")} />
           </Field>
         </fieldset>
         <fieldset className="grid gap-5 sm:grid-cols-2">
-          <legend className="t-sub mb-2">Dirección de envío</legend>
-          <Field label="Nombre y apellidos" error={errors.name?.message} className="sm:col-span-2">
+          <legend className="t-sub mb-2">{t.address}</legend>
+          <Field label={t.fullName} error={te(errors.name?.message)} className="sm:col-span-2">
             <input autoComplete="name" className={inputCls} aria-invalid={!!errors.name} {...register("name")} />
           </Field>
-          <Field label="Dirección" error={errors.address1?.message} className="sm:col-span-2">
+          <Field label={t.street} error={te(errors.address1?.message)} className="sm:col-span-2">
             <input autoComplete="address-line1" className={inputCls} aria-invalid={!!errors.address1} {...register("address1")} />
           </Field>
-          <Field label="Piso, puerta… (opcional)" className="sm:col-span-2">
+          <Field label={t.street2} className="sm:col-span-2">
             <input autoComplete="address-line2" className={inputCls} {...register("address2")} />
           </Field>
-          <Field label="Código postal" error={errors.postalCode?.message}>
+          <Field label={t.postalCode} error={te(errors.postalCode?.message)}>
             <input autoComplete="postal-code" className={inputCls} aria-invalid={!!errors.postalCode} {...register("postalCode")} />
           </Field>
-          <Field label="Localidad" error={errors.city?.message}>
+          <Field label={t.city} error={te(errors.city?.message)}>
             <input autoComplete="address-level2" className={inputCls} aria-invalid={!!errors.city} {...register("city")} />
           </Field>
-          <Field label="Provincia" error={errors.province?.message}>
+          <Field label={t.province} error={te(errors.province?.message)}>
             <input autoComplete="address-level1" className={inputCls} aria-invalid={!!errors.province} {...register("province")} />
           </Field>
-          <Field label="País">
+          <Field label={t.country} error={te(errors.country?.message)}>
             <select className={inputCls} {...register("country")}>
-              {countries.map((c) => <option key={c.code} value={c.code}>{countryLabel(c.code)}</option>)}
+              {sortedCountries.map((c) => <option key={c.code} value={c.code}>{regionName(c.code)}</option>)}
             </select>
           </Field>
         </fieldset>
         <label className="flex items-start gap-3 text-slate">
           <input type="checkbox" className="mt-0.5 size-4 accent-racing" {...register("acceptTerms")} />
-          <span>He leído y acepto las <Link href="/legal/condiciones" className="underline underline-offset-2">condiciones de contratación</Link> y la <Link href="/legal/privacidad" className="underline underline-offset-2">política de privacidad</Link>.</span>
+          <span>{t.acceptPre} <Link href="/legal/condiciones" className="underline underline-offset-2">{t.acceptTerms}</Link> {t.acceptAnd} <Link href="/legal/privacidad" className="underline underline-offset-2">{t.acceptPrivacy}</Link>.</span>
         </label>
-        {errors.acceptTerms && <p role="alert" className="-mt-6 text-xs text-racing">{errors.acceptTerms.message}</p>}
+        {errors.acceptTerms && <p role="alert" className="-mt-6 text-xs text-racing">{te(errors.acceptTerms.message)}</p>}
       </div>
 
       <div className="lg:col-span-5">
         <div className="space-y-4 lg:sticky lg:top-28">
           <OrderSummary editableCoupon={false} />
-          {!live && <p className="t-small text-slate">Tienda en pruebas: al confirmar se crea un pedido de ejemplo. No se conecta con ninguna pasarela ni se cobra nada.</p>}
-          {zone?.active && zone.dutiesNotice && <p className="t-small text-slate">{DUTIES_NOTICE}</p>}
+          {!live && <p className="t-small text-slate">{t.testCheckout}</p>}
+          {zone?.active && zone.dutiesNotice && <p className="t-small text-slate">{locale === "es" ? DUTIES_NOTICE : "Outside the EU, any import duties or local taxes are paid by you on delivery."}</p>}
           {serverError && <p role="alert" className="text-racing">{serverError}</p>}
           <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-            {isSubmitting ? (live ? "Abriendo el pago…" : "Creando el pedido…") : live ? "Ir al pago seguro" : "Confirmar pedido de prueba"}
+            {isSubmitting ? (live ? t.openingPayment : t.creatingOrder) : live ? t.goToPayment : t.confirmTest}
           </Button>
-          {live && <p className="t-small text-slate">Pagas en la página segura de Stripe: tarjeta, Apple Pay o Google Pay.</p>}
+          {live && <p className="t-small text-slate">{t.stripeNote}</p>}
         </div>
       </div>
     </form>
