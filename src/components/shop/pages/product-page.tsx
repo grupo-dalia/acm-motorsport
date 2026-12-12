@@ -67,7 +67,7 @@ export async function ProductPage({ params, locale = "es" }: { params: Params; l
         {product.fulfillment !== "affiliate" && (
           <dl className="mt-24 grid gap-10 border-t border-line-dark pt-10 md:grid-cols-3">
             {(es ? [
-              ["Envíos", `${activeZonesSummary()}${anyActiveDutiesZone() ? ` Fuera de la UE: ${DUTIES_NOTICE.charAt(0).toLowerCase()}${DUTIES_NOTICE.slice(1)}` : ""}`, "/legal/envios"],
+              ["Envíos", `${activeZonesSummary()}${anyActiveDutiesZone() ? ` A EE. UU., Reino Unido, Canadá y Australia se fabrica allí, sin aduanas. En el resto fuera de la UE: ${DUTIES_NOTICE.charAt(0).toLowerCase()}${DUTIES_NOTICE.slice(1)}` : ""}`, "/legal/envios"],
               ["Devoluciones", "14 días, salvo productos personalizados.", "/legal/devoluciones"],
               ["Pago", "Pasarela segura externa. No guardamos datos de tarjeta.", "/legal/condiciones"],
             ] : [

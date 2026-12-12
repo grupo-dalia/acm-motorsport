@@ -18,7 +18,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { readMarketingConsent, trackPixel } from "@/lib/meta-pixel";
 import { activeCountries, countryLabel, zoneFor } from "@/domain/shipping";
-import { DUTIES_NOTICE } from "@/content/shipping";
+import { DUTIES_NOTICE, LOCAL_FULFILLMENT_COUNTRIES } from "@/content/shipping";
 
 const formSchema = customerBaseSchema.extend({ acceptTerms: z.boolean().refine((v) => v, "Debes aceptar las condiciones") }).superRefine(refineCustomer);
 type FormValues = z.input<typeof formSchema>;
@@ -142,7 +142,7 @@ export function CheckoutForm({ live = false }: { live?: boolean }) {
         <div className="space-y-4 lg:sticky lg:top-28">
           <OrderSummary editableCoupon={false} />
           {!live && <p className="t-small text-slate">{t.testCheckout}</p>}
-          {zone?.active && zone.dutiesNotice && <p className="t-small text-slate">{locale === "es" ? DUTIES_NOTICE : siteT(locale).duties}</p>}
+          {zone?.active && zone.dutiesNotice && !LOCAL_FULFILLMENT_COUNTRIES.includes(country ?? "") && <p className="t-small text-slate">{locale === "es" ? DUTIES_NOTICE : siteT(locale).duties}</p>}
           {serverError && <p role="alert" className="text-racing">{serverError}</p>}
           <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
             {isSubmitting ? (live ? t.openingPayment : t.creatingOrder) : live ? t.goToPayment : t.confirmTest}

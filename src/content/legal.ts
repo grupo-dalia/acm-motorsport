@@ -78,7 +78,7 @@ export const legalDocs: LegalDoc[] = [
       { h: "Zonas", p: [`Enviamos a: ${activeZones.map((z) => z.label).join(", ")}.`, ...(notServed.includes("ES-islas") ? ["A Canarias, Ceuta y Melilla todavía no enviamos."] : []), ...(notServed.includes("UE") || notServed.includes("LATAM") ? ["De momento no enviamos fuera de España. Estamos preparando envíos a Europa y Latinoamérica."] : [])] },
       { h: "Plazos", p: ["Las prendas se fabrican cuando haces el pedido: la impresión suele tardar de 2 a 5 días laborables y el transporte, de 3 a 6 más. En campañas como Black Friday o Navidad puede alargarse."] },
       { h: "Costes", p: activeZones.map(zoneCost) },
-      ...(activeZones.some((z) => z.dutiesNotice) ? [{ h: "Aranceles e impuestos de importación", p: [`${DUTIES_NOTICE} Pasa en envíos fuera de la Unión Europea y a Canarias, Ceuta y Melilla.`] }] : []),
+      ...(activeZones.some((z) => z.dutiesNotice) ? [{ h: "Aranceles e impuestos de importación", p: [`${DUTIES_NOTICE} Pasa en envíos fuera de la Unión Europea y a Canarias, Ceuta y Melilla, salvo en Estados Unidos, Reino Unido, Canadá y Australia, donde el pedido se fabrica en el propio país y no pasa aduana.`] }] : []),
       { h: "Seguimiento", p: ["Recibirás el número de seguimiento por email cuando el pedido salga."] },
     ],
   },
