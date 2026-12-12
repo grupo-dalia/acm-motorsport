@@ -211,3 +211,12 @@ html[data-consent="1"] [data-cookie-banner=""] { display: none; }
   from { opacity: 0; transform: translateY(16px) scale(0.96); }
   to { opacity: 1; transform: none; }
 }
+
+/* Tarjeta regalo imprimible: al imprimir, solo sale la tarjeta. */
+@media print {
+  body:has(.gift-print) * { visibility: hidden; }
+  body:has(.gift-print) .gift-print,
+  body:has(.gift-print) .gift-print * { visibility: visible; }
+  body:has(.gift-print) .gift-print { position: absolute; left: 0; top: 0; width: 100%; }
+  body:has(.gift-print) { background: #fff; }
+}

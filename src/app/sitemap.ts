@@ -8,7 +8,7 @@ import { nivaManual, pajeroManual, pajeroManualEn } from "@/content/manual-defs"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
-  const staticRoutes = ["/", "/motorsport", "/objetivo-dakar", "/workshop", "/sim-racing", "/guias", "/guias/manual-pajero-iii", "/guias/manual-lada-niva", "/noticias", "/starlink", "/tienda", "/tienda/recambios", "/descuentos", "/navidad", "/patrocinio", "/en/sponsorship", "/contacto", "/en/manuals", "/en/manuals/mitsubishi-pajero-4d56", ...foreignLocales.flatMap((l) => [href(l, "home"), href(l, "shop"), href(l, "news")])].map((p) => ({
+  const staticRoutes = ["/", "/motorsport", "/objetivo-dakar", "/workshop", "/sim-racing", "/guias", "/guias/manual-pajero-iii", "/guias/manual-lada-niva", "/noticias", "/starlink", "/tienda", "/tienda/recambios", "/descuentos", "/navidad", "/tarjeta-regalo", "/patrocinio", "/en/sponsorship", "/contacto", "/en/manuals", "/en/manuals/mitsubishi-pajero-4d56", ...foreignLocales.flatMap((l) => [href(l, "home"), href(l, "shop"), href(l, "news"), href(l, "giftCard")])].map((p) => ({
     url: absoluteUrl(p),
     lastModified: now,
     changeFrequency: "weekly" as const,

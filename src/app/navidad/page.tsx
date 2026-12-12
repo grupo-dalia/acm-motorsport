@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button";
 import { ProductCard } from "@/components/shop/product-card";
 import { catalog } from "@/integrations/commerce";
-import { christmas, activeShippingPromo } from "@/content/pricing";
+import { christmas, activeShippingPromo, giftCardPath, isLastMinute, reyesDaysLeft } from "@/content/pricing";
 import { Snow } from "@/components/navidad/snow";
 import { AdventCalendar, type Door } from "@/components/navidad/advent";
 import { JsonLd, breadcrumbLd, faqLd, pageMetadata } from "@/lib/seo";
@@ -53,6 +53,7 @@ const fmt = (iso: string) => new Intl.DateTimeFormat("es-ES", { weekday: "long",
 
 const faqs = [
   { q: "¿Llega a tiempo?", a: `Para Navidad, pide antes del ${fmt(christmas.orderBy)} (es la fecha que da nuestro taller de impresión para España). Para Reyes, antes del ${fmt(christmas.reyesBy)}. Cada prenda se imprime cuando haces el pedido, por eso tarda unos días más que un paquete de almacén.` },
+  { q: "¿Y si ya no llega para Reyes?", a: "Regálalo igual. Haz el pedido, imprime nuestra tarjeta regalo (pones su nombre, el tuyo y una frase) y déjala con los regalos el día 6. La camiseta se imprime para esa persona y le llega unos días después." },
   { q: "¿Y si no le vale la talla?", a: "Mira la guía de tallas de cada camiseta antes de pedir. Si aun así no le queda bien, escríbenos en los 14 días siguientes a recibirla y te decimos cómo cambiarla. El envío de la talla nueva corre de tu cuenta." },
   { q: "¿Se la puedo mandar directamente a su casa?", a: "Sí. Pon su dirección en el pedido y le llega directamente a él; la confirmación del pedido te llega a ti." },
   { q: "¿Cuánto cuesta el envío?", a: "Nada hasta el 6 de enero: envío gratis a España peninsular y Baleares, sin pedido mínimo." },
@@ -106,6 +107,8 @@ export default async function NavidadPage() {
   const now = new Date();
   const xmasOpen = now <= new Date(christmas.orderBy);
   const reyesOpen = now <= new Date(christmas.reyesBy);
+  const daysLeft = reyesDaysLeft(now);
+  const late = isLastMinute(now);
   const freeShipping = activeShippingPromo(now);
   const doors = buildDoors(bySlug);
 
@@ -122,6 +125,7 @@ export default async function NavidadPage() {
       >
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <ButtonLink href="#regalos">Ver los regalos</ButtonLink>
+          {late && <ButtonLink href={giftCardPath} variant="text">Tarjeta regalo imprimible</ButtonLink>}
           {freeShipping && <span className="t-small uppercase tracking-[0.14em] text-racing-bright">Envío gratis hasta Reyes</span>}
         </div>
       </PageHero>
@@ -136,6 +140,8 @@ export default async function NavidadPage() {
             <li className={`rounded-[8px] border p-6 ${reyesOpen ? (xmasOpen ? "border-line" : "border-racing bg-racing/10") : "border-line opacity-60"}`}>
               <p className="t-small uppercase tracking-[0.14em] opacity-70">Para Reyes</p>
               <p className="t-title mt-2">{reyesOpen ? `Pide antes del ${fmt(christmas.reyesBy)}` : "Ya no llega para Reyes"}</p>
+              {reyesOpen && daysLeft <= 5 && <p className="mt-2 font-semibold text-racing-bright">{daysLeft === 1 ? "Hoy es el último día" : `Quedan ${daysLeft} días`}</p>}
+              {late && <p className="mt-2 opacity-80">Pero puedes regalarlo igual: <Link href={giftCardPath} className="link-u font-semibold">imprime la tarjeta regalo</Link> y la camiseta llega después.</p>}
             </li>
             <li className="rounded-[8px] border border-line p-6">
               <p className="t-small uppercase tracking-[0.14em] opacity-70">Envío</p>

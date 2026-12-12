@@ -1,4 +1,4 @@
-import { applyPricing, announcement } from "@/content/pricing";
+import { applyPricing, announcement, announcementHref, reyesDaysLeft } from "@/content/pricing";
 import { test, expect } from "vitest";
 test("pricing", () => {
   const bf = new Date("2026-11-25T12:00:00+01:00");
@@ -7,6 +7,12 @@ test("pricing", () => {
   expect(applyPricing("sudaderas", 3250, new Date("2026-12-05"))).toEqual({ priceCents: 4495, compareAtCents: null });
   expect(announcement(new Date("2026-12-05T12:00:00+01:00"))).toMatch(/6 de diciembre/);
   expect(announcement(new Date("2026-12-07T12:00:00+01:00"))).toMatch(/16 de diciembre.*Reyes/);
-  expect(announcement(new Date("2026-12-20T12:00:00+01:00"))).toMatch(/después de Reyes/);
+  expect(announcement(new Date("2026-12-12T12:00:00+01:00"))).toMatch(/Quedan 5 días.*Reyes/);
+  expect(announcement(new Date("2026-12-16T09:00:00+01:00"))).toMatch(/Último día/);
+  expect(reyesDaysLeft(new Date("2026-12-15T23:00:00+01:00"))).toBe(2);
+  expect(reyesDaysLeft(new Date("2026-12-17T00:30:00+01:00"))).toBe(0);
+  expect(announcement(new Date("2026-12-20T12:00:00+01:00"))).toMatch(/tarjeta regalo.*envío gratis/);
+  expect(announcementHref(new Date("2026-12-20T12:00:00+01:00"))).toBe("/tarjeta-regalo");
+  expect(announcementHref(new Date("2026-12-10T12:00:00+01:00"))).toBe("/tienda");
   expect(announcement(new Date("2027-01-08"))).toBeNull();
 });

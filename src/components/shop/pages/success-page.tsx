@@ -59,6 +59,7 @@ export async function SuccessPage({ searchParams, locale = "es" }: { searchParam
       <div className="mt-10 flex flex-wrap items-center gap-8">
         <ButtonLink href={es ? "/objetivo-dakar" : sponsorshipHref(locale)} variant="dark">{st.followProject}</ButtonLink>
         <ButtonLink href={href(locale, "shop")} variant="text">{st.backToShop}</ButtonLink>
+        {!demo && !pending && <ButtonLink href={href(locale, "giftCard")} variant="text">{st.giftCardCta}</ButtonLink>}
       </div>
     </Container></div>
   );

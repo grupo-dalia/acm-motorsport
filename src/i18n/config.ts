@@ -32,6 +32,7 @@ const routes = {
   success: { es: "/checkout/exito", x: "/checkout/success" },
   sponsorship: { es: "/patrocinio", x: "/sponsorship" },
   news: { es: "/noticias", x: "/news" },
+  giftCard: { es: "/tarjeta-regalo", x: "/gift-card" },
 } as const;
 export type RouteKey = keyof typeof routes;
 
