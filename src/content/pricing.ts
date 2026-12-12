@@ -57,7 +57,26 @@ export const christmas = {
   banner: "Pide antes del domingo 6 de diciembre y lo tienes para Navidad · envío gratis",
   reyesBanner: "Pide antes del 16 de diciembre y llega para Reyes · envío gratis",
   late: "Los pedidos de hoy pueden llegar después de Reyes",
+  /** Del 17 de diciembre al 6 de enero: regalo de última hora con tarjeta imprimible (la prenda llega después). */
+  lastMinute: "¿Llega tarde para Reyes? Regálalo igual: imprime la tarjeta regalo y la camiseta llega después",
 };
+
+const DAY = 86_400_000;
+
+/** Días que quedan para pedir y que llegue para Reyes (1 = hoy es el último día; 0 = ya no llega). */
+export function reyesDaysLeft(now = new Date()): number {
+  const end = new Date(christmas.reyesBy);
+  if (now > end) return 0;
+  return Math.max(1, Math.ceil((end.getTime() - now.getTime()) / DAY));
+}
+
+/** Del día siguiente al plazo de Reyes hasta el 6 de enero: toca vender el regalo de última hora. */
+export function isLastMinute(now = new Date()): boolean {
+  return now > new Date(christmas.reyesBy) && now <= new Date(christmas.until);
+}
+
+/** Página de la tarjeta regalo imprimible (para regalar aunque la prenda llegue después). */
+export const giftCardPath = "/tarjeta-regalo";
 
 /** Envío gratis en España por tiempo limitado (sin mínimo). Fechas en hora de Madrid, inclusive. */
 export type ShippingPromo = { id: string; label: string; from: string; to: string };
@@ -79,8 +98,18 @@ export function announcement(now = new Date()): string | null {
   if (c) return c.banner;
   if (now < new Date(christmas.from) || now > new Date(christmas.until)) return null;
   if (now <= new Date(christmas.orderBy)) return christmas.banner;
-  if (now <= new Date(christmas.reyesBy)) return christmas.reyesBanner;
-  return activeShippingPromo(now) ? `${christmas.late} · envío gratis hasta el 6 de enero` : christmas.late;
+  if (now <= new Date(christmas.reyesBy)) {
+    const d = reyesDaysLeft(now);
+    if (d === 1) return "Último día para que llegue para Reyes: pide antes de medianoche · envío gratis";
+    if (d <= 5) return `Quedan ${d} días para pedir y que llegue para Reyes (hasta el 16 de diciembre) · envío gratis`;
+    return christmas.reyesBanner;
+  }
+  return activeShippingPromo(now) ? `${christmas.lastMinute} · envío gratis` : christmas.lastMinute;
+}
+
+/** Adónde lleva la barra superior: en el tramo de última hora, a la tarjeta regalo. */
+export function announcementHref(now = new Date()): string {
+  return isLastMinute(now) && !activeCampaign(now) ? giftCardPath : "/tienda";
 }
 
 /** Redondea al precio psicológico .95 más cercano por debajo (19,96 → 19,95). */

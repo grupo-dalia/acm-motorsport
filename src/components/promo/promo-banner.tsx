@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
-import { activeCampaign, christmas } from "@/content/pricing";
+import { activeCampaign, christmas, giftCardPath, isLastMinute, reyesDaysLeft } from "@/content/pricing";
 import { promoShirts } from "@/content/promo";
 import { catalog } from "@/integrations/commerce";
 import { formatPrice } from "@/lib/format";
@@ -22,7 +22,12 @@ function lead(now = new Date()): { pill: string; title: string; text: string; bt
   const c = activeCampaign(now);
   if (c) return { pill: "Black Friday", title: `−${c.percent} % en todo`, text: "Hasta el lunes 30 de noviembre.", btn: "Comprar ahora" };
   if (now >= new Date(christmas.from) && now <= new Date(christmas.orderBy)) return { pill: "Navidad", title: "Regala rally", text: "Pide antes del 6 de diciembre y llega para Navidad. Envío gratis.", btn: "Ver regalos", href: "/navidad" };
-  if (now > new Date(christmas.orderBy) && now <= new Date(christmas.reyesBy)) return { pill: "Reyes", title: "Regala rally", text: "Pide antes del 16 de diciembre y llega para Reyes. Envío gratis.", btn: "Ver regalos", href: "/navidad" };
+  if (now > new Date(christmas.orderBy) && now <= new Date(christmas.reyesBy)) {
+    const d = reyesDaysLeft(now);
+    const pill = d === 1 ? "Reyes · último día" : d <= 5 ? `Reyes · quedan ${d} días` : "Reyes";
+    return { pill, title: "Regala rally", text: "Pide antes del 16 de diciembre y llega para Reyes. Envío gratis.", btn: "Ver regalos", href: "/navidad" };
+  }
+  if (isLastMinute(now)) return { pill: "Última hora", title: "Regala igual", text: "Imprime la tarjeta regalo para el día 6 y la camiseta llega después. Envío gratis.", btn: "Hacer la tarjeta", href: giftCardPath };
   return { pill: "Tienda ACM", title: "Hecha para correr", text: "Diseñada por el equipo, impresa bajo pedido.", btn: "Ver la tienda" };
 }
 

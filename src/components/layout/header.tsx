@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Logo } from "./logo";
 import { mainNav, site } from "@/content/site";
@@ -13,12 +13,19 @@ import { localeFromPath, localeNames, locales } from "@/i18n/config";
 import { Flag, LanguagePicker, goToLocale } from "./language-picker";
 import { useCart } from "@/components/shop/cart-provider";
 import { cn } from "@/lib/utils";
+import { announcement as bannerFor, announcementHref as bannerHrefFor } from "@/content/pricing";
+
+const noSubscribe = () => () => {};
 
 /** Páginas cuya cabecera arranca sobre fondo claro */
-const LIGHT_TOP = ["/tienda", "/carrito", "/checkout", "/legal", "/contacto", "/noticias", "/admin", "/en/shop", "/en/cart", "/en/checkout", "/en/news"];
+const LIGHT_TOP = ["/tienda", "/carrito", "/checkout", "/legal", "/contacto", "/noticias", "/admin", "/en/shop", "/en/cart", "/en/checkout", "/en/news", "/tarjeta-regalo"];
 
-export function Header({ announcement }: { announcement?: string | null }) {
+export function Header({ announcement: initialBanner, announcementHref: initialBannerHref = "/tienda" }: { announcement?: string | null; announcementHref?: string }) {
   const pathname = usePathname();
+  // La barra depende de la fecha (cuenta atrás de Reyes, última hora…). Las páginas estáticas la traen
+  // congelada del día del build, así que se recalcula con la fecha real del visitante al montar.
+  const announcement = useSyncExternalStore(noSubscribe, () => bannerFor(), () => initialBanner ?? null);
+  const announcementHref = useSyncExternalStore(noSubscribe, () => bannerHrefFor(), () => initialBannerHref);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { count, hydrated, setOpen } = useCart();
@@ -52,7 +59,7 @@ export function Header({ announcement }: { announcement?: string | null }) {
   }, [menuOpen]);
 
   const barePath = locale === "es" ? pathname : pathname.slice(locale.length + 1) || "/";
-  const lightTop = LIGHT_TOP.some((p) => pathname.startsWith(p)) || ["/shop", "/cart", "/checkout", "/news"].some((p) => barePath.startsWith(p));
+  const lightTop = LIGHT_TOP.some((p) => pathname.startsWith(p)) || ["/shop", "/cart", "/checkout", "/news", "/gift-card"].some((p) => barePath.startsWith(p));
   const solid = scrolled || menuOpen;
   const light = lightTop && !menuOpen;
 
@@ -66,7 +73,7 @@ export function Header({ announcement }: { announcement?: string | null }) {
       )}
     >
       {announcement && !scrolled && !menuOpen && locale === "es" ? (
-        <Link href="/tienda" className="block bg-racing px-4 py-1.5 text-center text-xs font-semibold text-paper hover:bg-racing-dark sm:text-sm">
+        <Link href={announcementHref} className="block bg-racing px-4 py-1.5 text-center text-xs font-semibold text-paper hover:bg-racing-dark sm:text-sm">
           {announcement} <span aria-hidden>→</span>
         </Link>
       ) : null}
