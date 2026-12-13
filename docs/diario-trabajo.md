@@ -3,7 +3,44 @@
 Memoria del día a día: qué se hizo, por qué y con qué números. Lo más nuevo, arriba.
 Palabras clave que se vigilan (rotar 6-10 al día): camisetas 4x4 · camiseta rally · ropa offroad · pajero mk1 ·
 dakar 2027 fechas · starlink mini coche · regalo para piloto de rally · camiseta 4x4 regalo · 4x4 t-shirt ·
-camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en movimiento.
+camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en movimiento · ropa offroad camisetas · t-shirt 4x4 rallye ·
+4x4 T-Shirt Geschenk.
+
+---
+
+## 2026-12-13 (domingo) · la prenda, protagonista
+
+### Cómo vamos
+- **Ventas (Stripe, últimos 100 checkouts):** 0 pedidos reales y 0 abandonos reales. Ninguna sesión nueva desde el
+  12/12; las 9 que hay son pruebas internas. Sin Plomo 98 se cobra a **24,95 €** (línea de la prueba del 7/12).
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos de la web. Solo correos de colaboraciones que manda Andrés.
+- **Instagram (Metricool):** 21.383 (10/12) → 21.394 (11/12) → **21.414** (12/12): +20 el sábado.
+  **El carrusel "Regalo resuelto en 3 pasos" de hoy (id 465361350) está en borrador**: lo he dejado así. Su portada
+  era el Pajero; con la regla nueva (la prenda manda, el coche solo de apoyo) entiendo que no vale.
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en el top 10 en: camiseta 4x4 regalo, ropa offroad
+  camisetas, starlink mini en movimiento coche, camisola 4x4, t-shirt 4x4 rallye, 4x4 T-Shirt Geschenk.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés en esta ejecución; no los he mirado.
+- La web y el CDN de Printful no se pueden descargar desde aquí (red bloqueada), así que hoy solo he podido usar los
+  recortes propios de `public/promo` (Sin Plomo 98 en 8 colores).
+
+### Qué he hecho y por qué
+1. **Carrusel "Sin Plomo 98, de la buena"** (5 diapositivas, solo camisetas, sin coche) en
+   `public/redes/sin-plomo-98-reyes/`, para hoy a las 20:00. Portada con la camiseta y su precio (24,95 €), los 8
+   colores, "se imprime cuando la pides" (por eso el plazo es el 16), fechas y envío gratis, y cierre a /tienda.
+   Hasta ahora los carruseles vendían "regalos" con el coche delante; este vende una prenda concreta con precio.
+2. **Aviso de cookies en los 6 idiomas** (`src/i18n/cookies.ts`). Salía en español en /en, /pt, /fr, /it y /de: un
+   alemán que entra a una guía y ve un banner en español desconfía justo antes de llegar a la tienda. También el
+   botón "Preferencias de cookies" del pie. La política de cookies sigue solo en español (lo dice el enlace).
+
+### Qué espero
+- Que el carrusel con precio lleve más clics a la tienda que los de "ideas de regalo". Lo comparo mañana con el
+  del 12/12 (alcance, guardados y clics en el enlace de la bio).
+
+### Mañana (lunes 14)
+- Balance semanal para Andrés. Último empujón antes del 16: si el carrusel funciona, otro con otra prenda (necesito
+  mockups: la red de esta sesión no llega a la web ni a Printful; probar desde Metricool o pedir acceso).
+- Traducir "Qué plan de Starlink elegir" a PT/FR/IT/DE.
+- 17/12: redesplegar para que los bloques de servidor pasen al mensaje de última hora.
 
 ---
 
