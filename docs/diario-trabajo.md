@@ -4,7 +4,49 @@ Memoria del día a día: qué se hizo, por qué y con qué números. Lo más nue
 Palabras clave que se vigilan (rotar 6-10 al día): camisetas 4x4 · camiseta rally · ropa offroad · pajero mk1 ·
 dakar 2027 fechas · starlink mini coche · regalo para piloto de rally · camiseta 4x4 regalo · 4x4 t-shirt ·
 camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en movimiento · ropa offroad camisetas · t-shirt 4x4 rallye ·
-4x4 T-Shirt Geschenk.
+4x4 T-Shirt Geschenk · camiseta sin plomo 98 · camiseta rally regalo.
+
+---
+
+## 2026-12-14 (lunes) · −10 % para Reyes y Metricool, sin cupo
+
+### Cómo vamos
+- **Ventas (Stripe, últimos 100 checkouts):** 0 pedidos reales y 0 abandonos reales. Ninguna sesión nueva desde el
+  12/12 (las 8 que hay son pruebas internas de hola@ y del correo de Andrés).
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos de la web. Solo colaboraciones de Andrés (Z Drinks
+  contesta que ahora no patrocinan).
+- **Instagram (Metricool):** 21.414 (12/12) → **21.423** (13/12). Semana 7-13/12: **+216** seguidores (21.207 →
+  21.423) frente a +728 la anterior; alcance diario de 29.845 (7/12) a 2.454 (13/12).
+- **⚠️ Metricool ha llegado al límite de la cuenta.** El carrusel Sin Plomo 98 de ayer **no se publicó** ("You have
+  reached your Metricool account limit"), igual que el post de Facebook del 13 a las 13:30 y el short de YouTube
+  del 13 a las 16:00. Lo he reprogramado para hoy a las 20:00 (id 467295864); si el límite sigue, fallará otra vez.
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en el top 10 en camisetas 4x4, camiseta rally regalo,
+  camiseta sin plomo 98, pajero mk1, dakar 2027 fechas, starlink mini coche.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés en esta ejecución; no los he mirado.
+
+### Qué he hecho y por qué
+1. **[PR #86](https://github.com/grupo-dalia/acm-motorsport/pull/86) · Reyes −10 % en toda la tienda del 14 al 16/12.**
+   La cuenta atrás sola no ha traído ni un checkout real; quedan 3 días de plazo y diciembre no tenía campaña.
+   Termina sola el 16 a las 23:59 (con el plazo). La barra lleva la rebaja y la cuenta atrás; la tarjeta de la
+   tienda ya no tiene el texto del Black Friday fijo (salía "Hasta el lunes 30 de noviembre" con cualquier campaña).
+   Sin Plomo 98: 24,95 → 21,95 €. Mínimos sin tocar.
+2. **Caption del carrusel de esta noche** con la rebaja ("y hasta el miércoles 16, con un 10 % menos").
+3. **"Qué plan de Starlink elegir" en PT, FR, IT y DE** (estaba solo en ES+EN), sin cifras de precio ni de
+   recompensa (regla de Starlink por país). Este PR.
+
+### Qué espero
+- Algún checkout real antes del miércoles. Si el 16 sigue a cero con rebaja, el problema no es el precio sino que no
+  llega gente a la tienda: entonces todo el esfuerzo va a tráfico (Instagram y fichas de producto en Google).
+
+### Mañana (martes 15)
+- Ver si el carrusel de hoy se publicó. Si Metricool sigue bloqueado, no programo más hasta que Andrés lo resuelva.
+- **17/12: redesplegar** para que las fichas estáticas quiten la rebaja y los bloques de servidor pasen a última hora.
+- Traducir "Starlink Estándar en casa" a PT/FR/IT/DE.
+
+### Balance de la semana (7-13/12)
+- Ventas reales: 0 (igual que la anterior). Instagram: +216 seguidores frente a +728; el alcance se ha hundido
+  desde el pico del 6-7/12. Hecho: cuenta atrás de Reyes, tarjeta regalo, franja de campaña en guías, cookies en
+  6 idiomas y 2 guías más en 6 idiomas.
 
 ---
 
