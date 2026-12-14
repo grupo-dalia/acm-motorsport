@@ -15,7 +15,7 @@ export const guideCollections: GuideCollection[] = [
     id: "empezar-rally",
     title: "Empezar en el rally",
     lead: "Lo que nadie te explica antes de tu primera carrera.",
-    upcoming: ["Cómo leer un roadbook", "Tu primera carrera: papeles, licencia y verificaciones", "El copiloto perfecto: qué hace y cómo entrenarlo"],
+    upcoming: ["Tu primera carrera: papeles, licencia y verificaciones", "El copiloto perfecto: qué hace y cómo entrenarlo"],
   },
   {
     id: "starlink",
