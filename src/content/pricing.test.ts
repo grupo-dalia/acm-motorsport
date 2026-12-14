@@ -15,4 +15,10 @@ test("pricing", () => {
   expect(announcementHref(new Date("2026-12-20T12:00:00+01:00"))).toBe("/tarjeta-regalo");
   expect(announcementHref(new Date("2026-12-10T12:00:00+01:00"))).toBe("/tienda");
   expect(announcement(new Date("2027-01-08"))).toBeNull();
+  // Reyes −10 % (14-16/12): rebaja sin bajar de lo que había, cuenta atrás en la barra y fin exacto el 16 a medianoche.
+  const reyes = new Date("2026-12-15T12:00:00+01:00");
+  expect(applyPricing("camisetas", 2495, reyes)).toEqual({ priceCents: 2195, compareAtCents: 2495 });
+  expect(announcement(reyes)).toMatch(/−10 %.*quedan 2 días/);
+  expect(announcementHref(reyes)).toBe("/tienda");
+  expect(applyPricing("camisetas", 2495, new Date("2026-12-17T00:01:00+01:00"))).toEqual({ priceCents: 2495, compareAtCents: null });
 });

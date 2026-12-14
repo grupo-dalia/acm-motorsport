@@ -28,6 +28,11 @@ export type Campaign = {
   /** Fechas en hora de Madrid, inclusive. */
   from: string;
   to: string;
+  /** Primera tarjeta de la tienda en la portada y los artículos (ES): etiqueta y frase. */
+  cardPill?: string;
+  cardText?: string;
+  /** Si coincide con el plazo de Reyes, la barra superior lleva también la cuenta atrás ("quedan N días"). */
+  reyesCountdown?: boolean;
   /** Imagen 1200×630 para las vistas previas (WhatsApp, Instagram…) de la portada y la tienda mientras dure. */
   ogImage?: string;
 };
@@ -41,6 +46,20 @@ export const campaigns: Campaign[] = [
     from: "2026-11-20T00:00:00+01:00",
     to: "2026-11-30T23:59:59+01:00",
     ogImage: "/og/black-friday",
+    cardPill: "Black Friday",
+    cardText: "Hasta el lunes 30 de noviembre.",
+  },
+  {
+    // Último empujón real antes del plazo de Reyes de Printful (16/12). Termina con el plazo: el 17 ya no hay rebaja.
+    id: "reyes-2026",
+    label: "−10 %",
+    banner: "Reyes: −10 % en toda la tienda hasta el miércoles 16, último día para que llegue · envío gratis",
+    percent: 10,
+    from: "2026-12-14T00:00:00+01:00",
+    to: "2026-12-16T23:59:59+01:00",
+    cardPill: "Reyes · −10 %",
+    cardText: "Hasta el miércoles 16, y llega para Reyes. Envío gratis.",
+    reyesCountdown: true,
   },
 ];
 
@@ -95,6 +114,11 @@ export function activeCampaign(now = new Date()): Campaign | null {
 /** Mensaje de la barra superior según la fecha: campaña > plazo de Navidad > plazo de Reyes > aviso tardío. */
 export function announcement(now = new Date()): string | null {
   const c = activeCampaign(now);
+  if (c?.reyesCountdown && now > new Date(christmas.orderBy) && now <= new Date(christmas.reyesBy)) {
+    const d = reyesDaysLeft(now);
+    if (d === 1) return `Último día para Reyes: −${c.percent} % en toda la tienda y llega a tiempo si pides antes de medianoche · envío gratis`;
+    return `Reyes: −${c.percent} % en toda la tienda · quedan ${d} días para pedir y que llegue (hasta el 16 de diciembre) · envío gratis`;
+  }
   if (c) return c.banner;
   if (now < new Date(christmas.from) || now > new Date(christmas.until)) return null;
   if (now <= new Date(christmas.orderBy)) return christmas.banner;
