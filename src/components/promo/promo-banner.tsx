@@ -17,10 +17,10 @@ const barlow = localFont({
   display: "swap",
 });
 
-/** Primera tarjeta: cambia sola según la fecha (Black Friday → Navidad → colección). */
+/** Primera tarjeta: cambia sola según la fecha (campaña → Navidad → Reyes → última hora → colección). */
 function lead(now = new Date()): { pill: string; title: string; text: string; btn: string; href?: string } {
   const c = activeCampaign(now);
-  if (c) return { pill: "Black Friday", title: `−${c.percent} % en todo`, text: "Hasta el lunes 30 de noviembre.", btn: "Comprar ahora" };
+  if (c) return { pill: c.cardPill ?? c.label, title: `−${c.percent} % en todo`, text: c.cardText ?? "", btn: "Comprar ahora" };
   if (now >= new Date(christmas.from) && now <= new Date(christmas.orderBy)) return { pill: "Navidad", title: "Regala rally", text: "Pide antes del 6 de diciembre y llega para Navidad. Envío gratis.", btn: "Ver regalos", href: "/navidad" };
   if (now > new Date(christmas.orderBy) && now <= new Date(christmas.reyesBy)) {
     const d = reyesDaysLeft(now);
