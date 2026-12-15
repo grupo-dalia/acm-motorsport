@@ -8,6 +8,44 @@ camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en 
 
 ---
 
+## 2026-12-15 (martes) · la web está parada por el límite de Vercel
+
+### Cómo vamos
+- **⚠️ Web y tienda fuera de servicio desde el 14/12 a las 5:08**, según el correo de Vercel: la cuenta gratuita llegó
+  al 104 % de la CPU incluida y la pausaron. Solo vuelve pasando a Pro o esperando al 13 de enero. Los despliegues de
+  los PRs #86 y #87 fallaron con "Account is blocked". No he podido abrir la web desde aquí (red bloqueada).
+- **Corrección del diario de ayer:** el −10 % de Reyes y la guía de planes de Starlink se fusionaron, pero **no llegaron
+  a publicarse**. El aviso de Vercel ya estaba en el correo y no lo vi. Aviso urgente enviado hoy a Andrés.
+- **Ventas (Stripe):** 0 pedidos reales y 0 abandonos reales. Las 9 sesiones que hay son pruebas internas.
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos de la web. ToAuto contesta interesado a Andrés (colaboración).
+- **Instagram (Metricool):** 21.423 (13/12) → **21.435** (14/12). Alcance del día: 2.164.
+- **Metricool:** plan gratuito, 20 publicaciones al mes, agotadas. Ayer fallaron el carrusel Sin Plomo 98 y el post de
+  Facebook. No programo nada más hasta enero salvo que Andrés cambie de plan. Los posts de Facebook ya programados
+  hasta el 23/12 fallarán también.
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en camisetas 4x4, camiseta sin plomo 98, qué es un rally de
+  regularidad, starlink mini in movimento test auto ni mitsubishi pajero mk1 guía de compra.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **[PR #88](https://github.com/grupo-dalia/acm-motorsport/pull/88) · La web gasta mucha menos CPU.** El layout carga el
+   catálogo de Printful, así que su caché de 10 minutos obligaba a regenerar toda la web. Con un catálogo simulado de 40
+   productos: 429 rutas caducaban cada 10 minutos; ahora 423 lo hacen cada 6 horas, o justo cuando cambia una campaña o
+   un plazo. El carrito recibe un catálogo más ligero. Botón "Actualizar catálogo" en /admin para no esperar.
+2. **"Instalar Starlink Estándar en casa" en PT, FR, IT y DE** (estaba solo en ES+EN). Este PR.
+
+### Qué espero
+- Nada cambia para el visitante hasta que Andrés reactive Vercel. Después, que el consumo de CPU baje con claridad:
+  comprobarlo en Vercel → Usage. El ahorro en producción no está medido todavía.
+
+### Mañana (miércoles 16)
+- **Lo primero: mirar el correo de Vercel y el estado del último commit** (`commits/main/status`). Si la cuenta está
+  activa, comprobar que main está desplegado; un push lanza el despliegue.
+- Si vuelve después del 16, la rebaja ya habrá terminado sola y la web dirá "regalo de última hora". Ya no hace falta
+  redesplegar el 17/12 para eso: las páginas con catálogo caducan con el plazo.
+- Siguiente ahorro posible: que el navegador pida el catálogo solo si hay algo en el carrito.
+
+---
+
 ## 2026-12-14 (lunes) · −10 % para Reyes y Metricool, sin cupo
 
 ### Cómo vamos
