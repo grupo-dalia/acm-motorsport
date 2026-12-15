@@ -154,3 +154,21 @@ export function relatedProducts(products: Product[], product: Product, limit = 4
     .map((x) => x.p);
   return [...first, ...rest].slice(0, limit);
 }
+
+/**
+ * El catálogo que viaja al navegador en cada página (solo para el carrito): nombre, precio, variantes y la primera
+ * foto de cada color. Sin descripciones, etiquetas ni costes, que pesaban en todas las páginas y ahí no se usan.
+ */
+export function cartCatalog(products: Product[]): Product[] {
+  return products.map((p) => ({
+    ...p,
+    tagline: "",
+    description: "",
+    details: [],
+    tags: [],
+    sizes: null,
+    unitCostCents: null,
+    images: p.images ? Object.fromEntries(Object.entries(p.images).map(([color, urls]) => [color, urls.slice(0, 1)])) : p.images,
+    variants: p.variants.map(({ id, sku, colorId, size, priceCents, available }) => ({ id, sku, colorId, size, priceCents, available, providerVariantId: null })),
+  }));
+}

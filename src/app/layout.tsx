@@ -14,6 +14,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/site";
 import { catalog } from "@/integrations/commerce";
+import { cartCatalog } from "@/domain/catalog";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const products = await catalog.listProducts();
+  const products = cartCatalog(await catalog.listProducts());
   return (
     <html lang="es" className={`${hubot.variable} ${mona.variable}`} suppressHydrationWarning>
       <head>

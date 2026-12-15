@@ -1,12 +1,14 @@
 import "server-only";
 import { productCopy } from "@/content/product-copy";
-import { applyPricing, activeCampaign } from "@/content/pricing";
+import { applyPricing, activeCampaign, secondsUntilPricingChange } from "@/content/pricing";
 import type { CategorySlug, ColorOption, Product, ProductArtKind, Variant } from "@/domain/catalog";
 
 /**
  * Catálogo desde la tienda "Manual order platform / API" de Printful (API v1, Products API).
  * Lo que Andrés crea en Printful aparece en la web con fotos, tallas, colores y precio de venta.
- * Se cachea 10 minutos; si Printful falla, la tienda sigue con el último catálogo bueno o el demo.
+ * Se cachea 6 horas (o hasta el próximo cambio de campaña o de plazo). El catálogo lo usa el layout, así que este
+ * tiempo es el de TODAS las páginas: con 10 minutos se agotó la CPU del plan de Vercel y la web se paró (14/12/2026).
+ * Para ver antes un cambio hecho en Printful: botón «Actualizar catálogo» en /admin. Si Printful falla, la tienda sigue con el último catálogo bueno o el demo.
  */
 type PfSyncProduct = { id: number; external_id: string; name: string; thumbnail_url: string | null; is_ignored: boolean };
 type PfFile = { type: string; preview_url: string | null; thumbnail_url: string | null };
@@ -26,12 +28,13 @@ type PfSyncVariant = {
 };
 
 const API = "https://api.printful.com";
-const REVALIDATE = 600;
+const REVALIDATE = 6 * 3600;
+export const PRINTFUL_TAG = "printful";
 
 async function pf<T>(path: string, key: string, storeId?: string): Promise<T> {
   const res = await fetch(`${API}${path}`, {
     headers: { Authorization: `Bearer ${key}`, ...(storeId ? { "X-PF-Store-Id": storeId } : {}) },
-    next: { revalidate: REVALIDATE, tags: ["printful"] },
+    next: { revalidate: secondsUntilPricingChange(REVALIDATE), tags: [PRINTFUL_TAG] },
   });
   if (!res.ok) throw new Error(`Printful ${res.status} ${path}: ${(await res.text()).slice(0, 200)}`);
   return ((await res.json()) as { result: T }).result;

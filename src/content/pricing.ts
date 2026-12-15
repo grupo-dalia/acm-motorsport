@@ -111,6 +111,19 @@ export function activeCampaign(now = new Date()): Campaign | null {
   return campaigns.find((c) => now >= new Date(c.from) && now <= new Date(c.to)) ?? null;
 }
 
+/**
+ * Segundos que puede guardarse una página sin enseñar un precio o un plazo caducado: `maxSeconds`, o menos si
+ * antes empieza o termina una campaña, el envío gratis o uno de los plazos de Reyes. Así las páginas se regeneran
+ * pocas veces al día (Vercel cobra CPU por cada una) y, aun así, cambian solas al llegar la fecha.
+ */
+export function secondsUntilPricingChange(maxSeconds: number, now = new Date()): number {
+  const starts = [...campaigns, ...shippingPromos].map((x) => Date.parse(x.from));
+  // Los finales son inclusivos hasta el segundo 59: el cambio llega un segundo después.
+  const ends = [...[...campaigns, ...shippingPromos].map((x) => x.to), christmas.orderBy, christmas.reyesBy, christmas.until].map((d) => Date.parse(d) + 1000);
+  const next = [...starts, Date.parse(christmas.from), ...ends].filter((t) => t > now.getTime()).map((t) => Math.ceil((t - now.getTime()) / 1000));
+  return Math.max(1, Math.min(maxSeconds, ...next));
+}
+
 /** Mensaje de la barra superior según la fecha: campaña > plazo de Navidad > plazo de Reyes > aviso tardío. */
 export function announcement(now = new Date()): string | null {
   const c = activeCampaign(now);

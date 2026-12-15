@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { queryProducts, relatedProducts, findVariant } from "./catalog";
+import { queryProducts, relatedProducts, findVariant, cartCatalog } from "./catalog";
+import { priceCart } from "./cart";
 import { demoCatalog } from "@/integrations/commerce/demo-catalog";
 
 describe("catálogo", () => {
@@ -29,5 +30,13 @@ describe("catálogo", () => {
     const p = demoCatalog.find((x) => x.id === "tee-acm-core")!;
     expect(findVariant(p, "negro", "M")?.id).toBe("tee-acm-core-negro-m");
     expect(findVariant(p, "negro", null)).toBeNull();
+  });
+  it("el catálogo ligero del carrito da los mismos totales y no lleva textos ni costes", () => {
+    const light = cartCatalog(demoCatalog);
+    const lines = demoCatalog.flatMap((p) => p.variants.map((v) => ({ productId: p.id, variantId: v.id, qty: 1 })));
+    const now = new Date("2026-12-15T12:00:00+01:00");
+    expect(priceCart({ lines, coupon: null }, light, undefined, now)).toEqual(priceCart({ lines, coupon: null }, demoCatalog, undefined, now));
+    expect(light.every((p) => p.description === "" && p.unitCostCents === null)).toBe(true);
+    expect(JSON.stringify(light).length).toBeLessThan(JSON.stringify(demoCatalog).length);
   });
 });
