@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { serverEnv, effectiveCommerceMode } from "@/lib/env";
 import { priceCart, type Cart } from "@/domain/cart";
 import { activeZoneFor, stateCodeFor, withoutVat } from "@/domain/shipping";
@@ -15,6 +16,8 @@ import { db } from "@/lib/supabase/service";
  * Con PRINTFUL_API_KEY y al menos un producto creado en Printful, la tienda muestra el catálogo real.
  * Si Printful no responde o aún no hay productos, se queda el catálogo demo.
  */
+/** Si Printful falla, la página hecha con el catálogo de respaldo caduca en 5 minutos en vez de en horas. */
+const retrySoon = unstable_cache(async () => true, ["printful-retry"], { revalidate: 300 });
 let lastGood: Product[] | null = null;
 /** Último resultado de Printful, para /api/status (sin secretos). */
 export const printfulHealth: { ok: boolean | null; products: number; error: string | null } = { ok: null, products: 0, error: null };
@@ -30,6 +33,7 @@ async function liveProducts(): Promise<Product[]> {
     const msg = e instanceof Error ? e.message : String(e);
     Object.assign(printfulHealth, { ok: false, error: msg.replace(/Bearer\s+\S+/g, "").slice(0, 160) });
     console.error("[printful] catálogo", msg);
+    await retrySoon().catch(() => null);
     return lastGood ?? demoCatalog;
   }
 }

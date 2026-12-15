@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { authClient, currentAdmin } from "@/lib/supabase/auth";
 import { db } from "@/lib/supabase/service";
 import { navidad2026 } from "@/emails/navidad-2026";
@@ -33,6 +33,13 @@ export async function toggleLeadHandled(form: FormData) {
   const handled = form.get("handled") === "1";
   await db()?.from("leads").update({ handled_at: handled ? null : new Date().toISOString() }).eq("id", id);
   revalidatePath("/admin");
+}
+
+/** Trae ya los productos, precios y fotos de Printful, sin esperar a que caduque la caché de 6 horas. */
+export async function refreshCatalog() {
+  if (!(await currentAdmin())) throw new Error("No autorizado");
+  updateTag("printful");
+  redirect("/admin?catalogo=ok");
 }
 
 // ───────── Correo de campaña (Navidad 2026) ─────────

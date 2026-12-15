@@ -6,7 +6,7 @@ import { currentAdmin } from "@/lib/supabase/auth";
 import { db } from "@/lib/supabase/service";
 import { formatPrice } from "@/lib/format";
 import { affiliates } from "@/content/affiliates";
-import { clubRecipients, logout, sendCampaignClub, sendCampaignTest, toggleLeadHandled } from "./actions";
+import { clubRecipients, logout, refreshCatalog, sendCampaignClub, sendCampaignTest, toggleLeadHandled } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -24,8 +24,8 @@ const statusLabel: Record<string, string> = {
 
 const dt = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
 
-export default async function AdminPage({ searchParams }: { searchParams: Promise<{ correo?: string }> }) {
-  const { correo } = await searchParams;
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ correo?: string; catalogo?: string }> }) {
+  const { correo, catalogo } = await searchParams;
   const admin = await currentAdmin();
   if (!admin) redirect("/admin/login");
   const supa = db()!;
@@ -74,6 +74,15 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <Link href="/admin/patrocinio" className="mt-12 flex items-center justify-between rounded-[8px] bg-ink p-6 text-paper hover:bg-ink/90">
         <span className="t-title">Patrocinio 2027</span><span>Paquetes, aportaciones, solicitudes →</span>
       </Link>
+
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[8px] border border-line-dark p-6">
+        <div>
+          <h2 className="t-title">Catálogo de Printful</h2>
+          <p className="mt-2 text-slate">La web lo revisa cada 6 horas. Si acabas de cambiar un producto o un precio, tráelo ya.</p>
+          {catalogo === "ok" && <p role="status" className="mt-2 font-medium">Listo: la próxima visita ya carga el catálogo nuevo.</p>}
+        </div>
+        <form action={refreshCatalog}><Button variant="outline" size="sm">Actualizar catálogo</Button></form>
+      </div>
 
       <section id="correo" className="mt-12 rounded-[8px] border border-line-dark p-6">
         <h2 className="t-title">Correo de Navidad al Club ACM</h2>
