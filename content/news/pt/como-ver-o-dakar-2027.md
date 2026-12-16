@@ -54,7 +54,7 @@ Corremos com um Mitsubishi Pajero de 1989 com o Dakar como objetivo, por isso se
 | 22 jan | 11 | Smara > Marrakech | 1.035 | 455 |
 | 23 jan | 12 | Marrakech > Marrakech (meta) | 240 | 22 |
 
-O percurso total são 7.824 km, 4.341 cronometrados. As etapas 8 e 9 são a maratona: as equipas dormem num refúgio sem assistência. A etapa 11 é a mais longa, mais de mil quilómetros de Smara a Marraquexe.
+O percurso total são 7.824 km, 4.341 cronometrados. As etapas 8 e 9 são a maratona: as equipas dormem num refúgio sem assistência. A etapa 11 é a mais longa, mais de mil quilómetros de Smara a Marraquexe. Está tudo explicado em [o percurso do Dakar 2027, etapa a etapa](/pt/news/dakar-2027-percurso-etapas-datas).
 
 ## Onde ver na televisão e online
 

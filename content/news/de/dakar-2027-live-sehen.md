@@ -54,7 +54,7 @@ Wir fahren einen Mitsubishi Pajero von 1989 mit der Dakar als Ziel und verfolgen
 | 22. Jan. | 11 | Smara > Marrakech | 1.035 | 455 |
 | 23. Jan. | 12 | Marrakech > Marrakech (Ziel) | 240 | 22 |
 
-Die Gesamtstrecke beträgt 7.824 km, davon 4.341 gewertet. Etappen 8 und 9 sind die Marathon-Etappe: Die Teams übernachten ohne ihre Servicecrews in einem Biwak. Etappe 11 ist das Monster, über tausend Kilometer von Smara nach Marrakesch.
+Die Gesamtstrecke beträgt 7.824 km, davon 4.341 gewertet. Etappen 8 und 9 sind die Marathon-Etappe: Die Teams übernachten ohne ihre Servicecrews in einem Biwak. Etappe 11 ist das Monster, über tausend Kilometer von Smara nach Marrakesch. Alle Details stehen in der [Route der Dakar 2027, Etappe für Etappe](/de/news/dakar-2027-route-etappen-termine).
 
 ## Wo du sie im TV und online siehst
 
