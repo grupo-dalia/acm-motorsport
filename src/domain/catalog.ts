@@ -110,8 +110,24 @@ export type ShopQuery = {
   orden?: "destacados" | "precio-asc" | "precio-desc" | "nombre";
 };
 
-/** Búsqueda y filtros puros: se usan en servidor (página de tienda) y en tests. */
-export function queryProducts(products: Product[], query: ShopQuery) {
+/** Filtros de la tienda a partir de la URL; lo que no se reconoce se ignora. */
+export function parseShopQuery(params: URLSearchParams): ShopQuery {
+  const cat = params.get("categoria");
+  const tipo = params.get("tipo");
+  const orden = params.get("orden");
+  return {
+    q: params.get("q")?.slice(0, 80) || undefined,
+    categoria: categories.find((c) => c.slug === cat)?.slug,
+    tipo: tipo && Object.hasOwn(fulfillmentLabels, tipo) ? (tipo as FulfillmentType) : undefined,
+    orden: (["destacados", "precio-asc", "precio-desc", "nombre"] as const).find((o) => o === orden),
+  };
+}
+
+/** Lo que necesita el buscador de la tienda: así el navegador no recibe el producto entero. */
+export type QueryableProduct = Pick<Product, "name" | "tagline" | "description" | "tags" | "category" | "fulfillment" | "priceCents" | "featured">;
+
+/** Búsqueda y filtros puros: se usan en el navegador (ShopBrowser) y en tests. */
+export function queryProducts<T extends QueryableProduct>(products: T[], query: ShopQuery): T[] {
   const q = query.q?.trim().toLowerCase();
   let list = products.filter((p) => {
     if (query.categoria && p.category !== query.categoria) return false;

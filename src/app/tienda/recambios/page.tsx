@@ -40,9 +40,9 @@ export default async function RecambiosPage({ searchParams }: { searchParams: SP
       <section className="on-paper pb-24 lg:pb-36">
         <Container>
           <nav aria-label="Marcas" className="flex flex-wrap gap-3 border-y border-line-dark py-5">
-            <Link href={href({})} className={chip(!marca)}>Todas</Link>
+            <Link href={href({})} prefetch={false} className={chip(!marca)}>Todas</Link>
             {partBrands.map((b) => (
-              <Link key={b.slug} href={href({ marca: b.slug })} className={chip(marca === b.slug)} aria-current={marca === b.slug ? "true" : undefined}>
+              <Link key={b.slug} href={href({ marca: b.slug })} prefetch={false} className={chip(marca === b.slug)} aria-current={marca === b.slug ? "true" : undefined}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- logotipo SVG de marca */}
                 <img src={b.logo} alt="" className={cn("h-6 w-auto", b.slug === "lada" && "rounded bg-[#1d3fa6] px-1")} />
                 {b.name}
@@ -52,7 +52,7 @@ export default async function RecambiosPage({ searchParams }: { searchParams: SP
 
           <nav aria-label="Modelos" className="mt-5 flex flex-wrap gap-2">
             {vehicles.map((v) => (
-              <Link key={v.slug} href={href({ marca, coche: v.slug })} className={cn("rounded-[6px] border px-4 py-2", v.slug === coche.slug ? "border-ink bg-ink text-paper" : "border-line-dark hover:bg-mist")}>
+              <Link key={v.slug} href={href({ marca, coche: v.slug })} prefetch={false} className={cn("rounded-[6px] border px-4 py-2", v.slug === coche.slug ? "border-ink bg-ink text-paper" : "border-line-dark hover:bg-mist")}>
                 <span className="font-medium">{v.name}</span> <span className="opacity-60">{v.engine}</span>
               </Link>
             ))}
