@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { queryProducts, relatedProducts, findVariant, cartCatalog } from "./catalog";
+import { queryProducts, relatedProducts, findVariant, cartCatalog, parseShopQuery } from "./catalog";
 import { priceCart } from "./cart";
 import { demoCatalog } from "@/integrations/commerce/demo-catalog";
 
@@ -16,6 +16,10 @@ describe("catálogo", () => {
   it("ordena por precio", () => {
     const r = queryProducts(demoCatalog, { orden: "precio-asc" });
     for (let i = 1; i < r.length; i++) expect(r[i]!.priceCents).toBeGreaterThanOrEqual(r[i - 1]!.priceCents);
+  });
+  it("lee los filtros de la URL e ignora los que no existen", () => {
+    expect(parseShopQuery(new URLSearchParams("categoria=gorras&orden=precio-asc&q=rally"))).toEqual({ q: "rally", categoria: "gorras", tipo: undefined, orden: "precio-asc" });
+    expect(parseShopQuery(new URLSearchParams("categoria=zapatos&tipo=toString&orden=x&q="))).toEqual({ q: undefined, categoria: undefined, tipo: undefined, orden: undefined });
   });
   it("slugs y SKUs únicos", () => {
     expect(new Set(demoCatalog.map((p) => p.slug)).size).toBe(demoCatalog.length);

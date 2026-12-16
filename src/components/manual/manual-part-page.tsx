@@ -119,7 +119,7 @@ export function ManualPartPage({ manual, id }: { manual: ManualDef; id: string }
               <section className="mt-16" aria-label={t.parts}>
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <h2 className="t-sub">{t.parts}</h2>
-                  <Link href={`/tienda/recambios?coche=${v.slug}`} className="t-small text-racing-bright">{t.sparesAll} {v.name}</Link>
+                  <Link href={`/tienda/recambios?coche=${v.slug}`} prefetch={false} className="t-small text-racing-bright">{t.sparesAll} {v.name}</Link>
                 </div>
                 <div className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
                   {items.map((p) => <SparePartCard key={p.ref + p.category} part={p} dark />)}
