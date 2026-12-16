@@ -58,7 +58,7 @@ We race a 1989 Mitsubishi Pajero with the Dakar as our goal, so we've been follo
 | Fri 22 Jan | Stage 11 | Smara > Marrakech | 1,035 | 455 |
 | Sat 23 Jan | Stage 12 | Marrakech > Marrakech (finish) | 240 | 22 |
 
-The full route is 7,824 km, 4,341 of them timed. Stages 8 and 9 are the marathon: crews sleep at a refuge without their support teams and make do with what they carry. Stage 11 is the monster, over a thousand kilometres from Smara to Marrakech.
+The full route is 7,824 km, 4,341 of them timed. Stages 8 and 9 are the marathon: crews sleep at a refuge without their support teams and make do with what they carry. Stage 11 is the monster, over a thousand kilometres from Smara to Marrakech. The full breakdown is in [the 2027 Dakar route, stage by stage](/en/news/dakar-2027-route-stages-dates).
 
 ## Where to watch it on TV and online
 

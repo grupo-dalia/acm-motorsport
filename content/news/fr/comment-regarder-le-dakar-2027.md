@@ -54,7 +54,7 @@ Nous courons avec un Mitsubishi Pajero de 1989 avec le Dakar pour objectif, alor
 | 22 janv. | 11 | Smara > Marrakech | 1 035 | 455 |
 | 23 janv. | 12 | Marrakech > Marrakech (arrivée) | 240 | 22 |
 
-Le parcours total fait 7 824 km, dont 4 341 chronométrés. Les étapes 8 et 9 forment le marathon : les équipages dorment dans un refuge sans leur assistance. L'étape 11 est le monstre, plus de mille kilomètres de Smara à Marrakech.
+Le parcours total fait 7 824 km, dont 4 341 chronométrés. Les étapes 8 et 9 forment le marathon : les équipages dorment dans un refuge sans leur assistance. L'étape 11 est le monstre, plus de mille kilomètres de Smara à Marrakech. Tout est détaillé dans [le parcours du Dakar 2027, étape par étape](/fr/news/dakar-2027-parcours-etapes-dates).
 
 ## Où le regarder à la télé et en ligne
 

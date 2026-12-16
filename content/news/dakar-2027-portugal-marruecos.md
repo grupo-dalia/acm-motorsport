@@ -4,11 +4,21 @@ summary: "El Dakar 2027 sale del Algarve el 9 de enero y acaba en Marrakech el 2
 seoTitle: "Dakar 2027: recorrido, etapas y fechas (Portugal y Marruecos)"
 seoDescription: "Recorrido del Dakar 2027 etapa a etapa: sale del Algarve el 9 de enero y llega a Marrakech el 23. Fechas, ruta, paso por España y por qué deja Arabia Saudí."
 date: 2026-11-02
+updated: 2026-12-16
 image: "/media/certt-2024-tierra-roja-2.jpg"
 imageAlt: "El Mitsubishi Pajero MK1 de ACM Motorsport rodando por una pista de tierra en el CERTT 2024"
 category: rally-raid
 tags: [dakar, dakar 2027, marruecos, portugal, recorrido]
+faq:
+  - q: "¿Cuál es el recorrido del Dakar 2027?"
+    a: "Sale de Loulé-Faro, en el Algarve, cruza en barco hasta Nador y pasa por Bouarfa, Zagora, Agadir y Smara antes de terminar en Marrakech. Son 7.824 km, 4.341 de ellos cronometrados."
+  - q: "¿Cuándo empieza y cuándo acaba el Dakar 2027?"
+    a: "El prólogo es el sábado 9 de enero de 2027 y la última etapa, el sábado 23 de enero. El día de descanso es el domingo 17 en Agadir."
+  - q: "¿Pasa el Dakar 2027 por España?"
+    a: "Sí, pero solo por carretera: la caravana cruza el sur el 11 de enero para coger el barco a Marruecos. No hay tramos cronometrados en España."
 sources:
+  - title: "El Esquiú (4/12/2026) · Oficial: el Dakar 2027 ya tiene recorrido confirmado"
+    url: "https://www.elesquiu.com/deportes/2026/12/4/oficial-el-dakar-2027-ya-tiene-recorrido-confirmado-605807.html"
   - title: "Infobae (EFE) · El director del Dakar considera que el de Marruecos será «más duro que en Arabia Saudí»"
     url: "https://www.infobae.com/espana/agencias/2026/10/31/el-director-del-dakar-considera-que-el-de-marruecos-sera-mas-duro-que-en-arabia-saudi/"
   - title: "Atalayar · 2027 Dakar Rally: official route between Portugal and Morocco"
@@ -34,13 +44,13 @@ Castera reconoce que montar un Dakar nuevo con tan poco margen ha sido el mayor 
 ## Fechas y cifras clave
 
 - **Edición:** la 49.ª.
-- **Fechas:** del 9 al 23 de enero de 2027 (pendiente del visto bueno del Consejo Mundial de la FIA).
+- **Fechas:** del 9 al 23 de enero de 2027 (a principios de diciembre seguía pendiente del visto bueno del Consejo Mundial de la FIA).
 - **Salida:** Loulé-Faro, en el Algarve portugués. **Meta:** Marrakech.
 - **Distancia:** 7.824 km en total, **4.341 km cronometrados**.
 - **Formato:** prólogo y 12 etapas, casi todas con especiales de entre 350 y 500 km.
 - **Verificaciones:** del 6 al 8 de enero en el Estadio do Algarve.
 - **Día de descanso:** 17 de enero, en Agadir.
-- **Inscritos:** la organización habla de unos 350 participantes; la lista definitiva se publicará a finales de noviembre.
+- **Inscritos:** unos 350, según la organización.
 
 ## El recorrido, etapa a etapa
 
@@ -90,4 +100,4 @@ Y si quieres ver lo que pasa cuando un coche de 1989 se mete muchos kilómetros 
 
 {{video:xJ8g1Qms29E}}
 
-Todo el proyecto, paso a paso, en [Objetivo Dakar](/objetivo-dakar).
+Todo el proyecto, paso a paso, en [Objetivo Dakar](/objetivo-dakar). Y si quieres llevarlo puesto, [nuestras camisetas y sudaderas](/tienda) ayudan a que el Pajero llegue a la salida.

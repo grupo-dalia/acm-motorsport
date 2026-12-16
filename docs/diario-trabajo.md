@@ -4,7 +4,45 @@ Memoria del día a día: qué se hizo, por qué y con qué números. Lo más nue
 Palabras clave que se vigilan (rotar 6-10 al día): camisetas 4x4 · camiseta rally · ropa offroad · pajero mk1 ·
 dakar 2027 fechas · starlink mini coche · regalo para piloto de rally · camiseta 4x4 regalo · 4x4 t-shirt ·
 camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en movimiento · ropa offroad camisetas · t-shirt 4x4 rallye ·
-4x4 T-Shirt Geschenk · camiseta sin plomo 98 · camiseta rally regalo.
+4x4 T-Shirt Geschenk · camiseta sin plomo 98 · camiseta rally regalo · camiseta rally todoterreno · cómo leer un roadbook ·
+Starlink Mini 12V Auto.
+
+---
+
+## 2026-12-16 (miércoles) · la web sigue parada, pero volverá mucho más ligera
+
+### Cómo vamos
+- **⚠️ Vercel sigue bloqueado**: el despliegue del PR #90, hoy, falla con "Account is blocked". No he podido abrir la web desde
+  aquí. Último día del plazo de Reyes y de la rebaja: los dos han pasado con la tienda cerrada.
+- **Dato nuevo:** la [guía de uso de Vercel](https://vercel.com/docs/limits/fair-use-guidelines) dice que una cuenta gratuita
+  pausada **no se reactiva sola** al acabar el periodo. Esperar al 13 de enero, sin más, no basta (y el Dakar empieza el 9).
+  [Pro cuesta 20 $/mes](https://vercel.com/pricing) con 20 $ de consumo incluidos. Decide Andrés.
+- **Ventas (Stripe):** 0 pedidos reales y 0 abandonos reales. Las 9 sesiones que hay son pruebas internas; ninguna nueva.
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos de la web. Metricool confirma el límite de 20 publicaciones al mes.
+- **Instagram (Metricool):** 21.435 (14/12) → **21.442** (15/12). Alcance del día: 1.164 (el 14/12, 2.556).
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en camiseta rally todoterreno, dakar 2027 fechas recorrido, ropa
+  offroad 4x4, cómo leer un roadbook ni Starlink Mini 12V Auto. Tampoco buscando "acmmotorsport.com tienda".
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **[PR #90](https://github.com/grupo-dalia/acm-motorsport/pull/90) · /noticias y /tienda (6 idiomas), estáticas.** El PR #88 arregló
+   la regeneración, pero estas páginas se calculaban enteras en cada visita **y en cada precarga de enlace** (cada botón de
+   categoría lanzaba una). Peticiones calculadas en servidor por visita, medidas en local: portada 4 → 0, /noticias 8 → 0,
+   /tienda 11 → 0, /de/shop 7 → 0, una guía 6 → 0. Los filtros van en el navegador, con las mismas URLs.
+   Regla para el futuro: no leer `searchParams` en páginas públicas con tráfico.
+2. **"Recorrido del Dakar 2027" en EN, PT, FR, IT y DE** (estaba solo en ES), con tabla de etapas, FAQ y enlace a la tienda.
+   Es lo que más se va a buscar del 9 al 23 de enero. La versión española, al día (FIA, inscritos) y con FAQ. Las guías de
+   "cómo ver el Dakar" enlazan a la nueva. Este PR.
+
+No he programado Instagram: sin cupo en Metricool hasta enero y la tienda a la que llevaría está cerrada.
+
+### Qué espero
+- Nada visible hasta que vuelva Vercel. Después, que la CPU caiga con claridad: comprobarlo en Vercel → Usage.
+
+### Mañana (jueves 17)
+- Mirar correo de Vercel y estado de main. Si ha vuelto: comprobar que el último commit está desplegado.
+- El PR #85 (guía del roadbook, de otra sesión) espera a Vercel: revisarlo, traducirlo a los otros 5 idiomas y publicarlo.
+- /tienda/recambios sigue calculándose en cada visita (ya sin precargas): pasarla a estática si se nota.
 
 ---
 

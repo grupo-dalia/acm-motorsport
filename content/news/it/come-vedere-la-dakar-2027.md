@@ -54,7 +54,7 @@ Corriamo con un Mitsubishi Pajero del 1989 con la Dakar come obiettivo, quindi s
 | 22 gen | 11 | Smara > Marrakech | 1.035 | 455 |
 | 23 gen | 12 | Marrakech > Marrakech (arrivo) | 240 | 22 |
 
-Il percorso totale è di 7.824 km, 4.341 cronometrati. Le tappe 8 e 9 sono la maratona: gli equipaggi dormono in un rifugio senza assistenza. La tappa 11 è il mostro, oltre mille chilometri da Smara a Marrakech.
+Il percorso totale è di 7.824 km, 4.341 cronometrati. Le tappe 8 e 9 sono la maratona: gli equipaggi dormono in un rifugio senza assistenza. La tappa 11 è il mostro, oltre mille chilometri da Smara a Marrakech. Trovi tutto nel [percorso della Dakar 2027, tappa per tappa](/it/news/dakar-2027-percorso-tappe-date).
 
 ## Dove vederla in TV e online
 
