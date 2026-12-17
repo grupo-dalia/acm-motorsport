@@ -64,6 +64,8 @@ Watching a two-time F1 champion return to the desert at 45 says a lot about how 
 
 {{video:OFNJkwPBwto}}
 
+Alonso runs number **214**: [see the full entry list](/en/news/dakar-2027-entry-list-car-numbers).
+
 Want to help? [Become a sponsor](/en/sponsorship) or wear the project:
 
 {{product:camiseta-racing-culture-acm}}

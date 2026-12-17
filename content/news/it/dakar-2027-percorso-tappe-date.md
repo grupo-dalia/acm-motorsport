@@ -87,4 +87,6 @@ Il nostro programma passa dal Rallye du Maroc nel 2027 prima di provare la [Daka
 
 {{video:xJ8g1Qms29E}}
 
+Chi corre? Ecco [l'elenco iscritti con tutti i numeri](/it/news/dakar-2027-elenco-iscritti-numeri-auto).
+
 Per seguire la gara, ecco [come vedere la Dakar 2027](/it/news/come-vedere-la-dakar-2027). E se vuoi indossare il progetto, [le nostre magliette e felpe](/it/shop) aiutano a portare il Pajero al via.

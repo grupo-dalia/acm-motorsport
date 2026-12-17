@@ -49,4 +49,6 @@ Le Dakar 2027 se court **du 9 au 23 janvier** : départ d'Algarve, traversée ve
 
 {{video:OFNJkwPBwto}}
 
+Alonso porte le numéro **214** : [voir la liste complète des engagés](/fr/news/dakar-2027-liste-engages-numeros-voitures).
+
 {{product:camiseta-racing-culture-acm}}

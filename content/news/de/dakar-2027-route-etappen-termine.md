@@ -87,4 +87,6 @@ Unser Plan führt 2027 über die Rallye du Maroc. 2028 wollen wir dann die [Daka
 
 {{video:xJ8g1Qms29E}}
 
+Wer startet? Hier ist [die komplette Starterliste mit allen Nummern](/de/news/dakar-2027-starterliste-startnummern-autos).
+
 Wo du die Rallye verfolgen kannst, steht in [Dakar 2027 live sehen](/de/news/dakar-2027-live-sehen). Und wenn du das Projekt tragen willst: [Unsere T-Shirts und Hoodies](/de/shop) helfen, den Pajero an den Start zu bringen.

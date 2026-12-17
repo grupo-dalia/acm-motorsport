@@ -100,4 +100,6 @@ Y si quieres ver lo que pasa cuando un coche de 1989 se mete muchos kilómetros 
 
 {{video:xJ8g1Qms29E}}
 
+¿Quién corre? Aquí tienes [la lista completa de dorsales e inscritos](/noticias/dorsales-dakar-2027-alonso-sainz-espanoles).
+
 Todo el proyecto, paso a paso, en [Objetivo Dakar](/objetivo-dakar). Y si quieres llevarlo puesto, [nuestras camisetas y sudaderas](/tienda) ayudan a que el Pajero llegue a la salida.

@@ -87,4 +87,6 @@ Notre programme passe par le Rallye du Maroc en 2027 avant de tenter le [Dakar C
 
 {{video:xJ8g1Qms29E}}
 
+Qui roule ? Voici [la liste des engagés avec tous les numéros](/fr/news/dakar-2027-liste-engages-numeros-voitures).
+
 Pour suivre la course, voici [comment regarder le Dakar 2027](/fr/news/comment-regarder-le-dakar-2027). Et pour porter le projet, [nos T-shirts et sweats](/fr/shop) aident à amener le Pajero jusqu'au départ.

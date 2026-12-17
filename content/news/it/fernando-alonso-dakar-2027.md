@@ -47,4 +47,6 @@ La Dakar 2027 si corre **dal 9 al 23 gennaio**: parte dall'Algarve, passa in Mar
 
 {{video:OFNJkwPBwto}}
 
+Alonso ha il numero **214**: [guarda l'elenco completo degli iscritti](/it/news/dakar-2027-elenco-iscritti-numeri-auto).
+
 {{product:camiseta-racing-culture-acm}}

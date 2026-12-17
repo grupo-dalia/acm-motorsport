@@ -87,4 +87,6 @@ O nosso plano passa pelo Rallye du Maroc em 2027 antes de tentar o [Dakar Classi
 
 {{video:xJ8g1Qms29E}}
 
+Quem corre? Aqui está [a lista de inscritos com todos os números](/pt/news/dakar-2027-lista-inscritos-numeros-carros).
+
 Se quiser vestir o projeto, [as nossas T-shirts e sweatshirts](/pt/shop) ajudam a levar o Pajero até à partida.

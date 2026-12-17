@@ -47,4 +47,6 @@ Die Dakar 2027 läuft **vom 9. bis 23. Januar**: Start an der Algarve, Überfahr
 
 {{video:OFNJkwPBwto}}
 
+Alonso fährt mit der Startnummer **214**: [zur kompletten Starterliste](/de/news/dakar-2027-starterliste-startnummern-autos).
+
 {{product:camiseta-racing-culture-acm}}

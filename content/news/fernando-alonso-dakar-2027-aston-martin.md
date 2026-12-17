@@ -76,4 +76,6 @@ Así se ve una carrera nuestra por dentro:
 
 {{video:OFNJkwPBwto}}
 
+Alonso lleva el dorsal **214**: [mira la lista completa de inscritos](/noticias/dorsales-dakar-2027-alonso-sainz-espanoles).
+
 El plan completo, en [Objetivo Dakar](/objetivo-dakar).
