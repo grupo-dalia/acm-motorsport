@@ -47,4 +47,4 @@ O Dakar 2027 corre-se **de 9 a 23 de janeiro**: parte do Algarve, passa para Mar
 
 {{video:OFNJkwPBwto}}
 
-{{product:camiseta-objetivo-dakar-2028}}
+{{product:camiseta-racing-culture-acm}}

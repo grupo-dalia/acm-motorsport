@@ -60,4 +60,4 @@ Alles begann mit **Thierry Sabine**, einem französischen Fahrer, der sich 1977 
 
 **Nasser Al-Attiyah** verteidigt den Titel. Der große Name ist **Fernando Alonso** im von Prodrive gebauten Aston Martin mit **Marc Coma** als Beifahrer, an der Seite von **Sébastien Loeb**. Mehr unter [Fernando Alonso bei der Dakar 2027](/de/news/fernando-alonso-dakar-2027).
 
-{{product:camiseta-objetivo-dakar-2028}}
+{{product:camiseta-racing-culture-acm}}

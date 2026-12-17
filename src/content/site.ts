@@ -23,13 +23,13 @@ export const site = {
 export type NavItem = { label: string; href: string; description?: string };
 
 export const mainNav: NavItem[] = [
+  { label: "Tienda", href: "/tienda", description: "Camisetas, sudaderas y gorras del equipo" },
   { label: "Motorsport", href: "/motorsport", description: "Equipo, piloto y Pajero MK1" },
   { label: "Objetivo Dakar", href: "/objetivo-dakar", description: "La serie documental" },
   { label: "Workshop", href: "/workshop", description: "Mecánica, fabricación y proyectos" },
   { label: "Sim Racing", href: "/sim-racing", description: "Cockpit, equipo y directos" },
   { label: "Guías", href: "/guias", description: "Aprende rally, 4x4 y taller" },
   { label: "Noticias", href: "/noticias", description: "Crónicas y actualidad" },
-  { label: "Tienda", href: "/tienda", description: "Merchandising oficial" },
   { label: "Descuentos", href: "/descuentos", description: "Nuestros códigos y enlaces directos" },
 ];
 

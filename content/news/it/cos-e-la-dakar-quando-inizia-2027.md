@@ -60,4 +60,4 @@ Tutto inizia con **Thierry Sabine**, pilota francese che si perse nel deserto li
 
 **Nasser Al-Attiyah** difende il titolo. Il nome di punta è **Fernando Alonso**, con l'Aston Martin preparata da Prodrive e **Marc Coma** come copilota. Di più in [Fernando Alonso alla Dakar 2027](/it/news/fernando-alonso-dakar-2027).
 
-{{product:camiseta-objetivo-dakar-2028}}
+{{product:camiseta-racing-culture-acm}}

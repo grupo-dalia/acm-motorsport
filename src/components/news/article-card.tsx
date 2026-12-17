@@ -3,6 +3,7 @@ import Image from "next/image";
 import { coverOf, type Article } from "@/lib/news";
 import { categoryLabel } from "@/lib/news-categories";
 import { href } from "@/i18n/config";
+import { siteT } from "@/i18n/site";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +25,7 @@ export function ArticleCard({ a, large = false, className, headingLevel = 3 }: {
           </p>
           <H className={cn("mt-3 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4", large ? "t-display" : "t-sub")}>{a.title}</H>
           <p className="mt-3 max-w-[60ch] opacity-70">{a.summary}</p>
-          <p className="mt-4 t-small opacity-60">{a.readingMinutes} min de lectura</p>
+          <p className="mt-4 t-small opacity-60">{a.readingMinutes} {siteT(a.locale).minRead}</p>
         </div>
       </Link>
     </article>

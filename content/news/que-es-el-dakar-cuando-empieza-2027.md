@@ -92,6 +92,6 @@ Sí. La mayoría de los que salen no son pilotos oficiales: son aficionados que 
 
 Nosotros estamos en ello: un Pajero de 1989, la regularidad como escuela y una [hoja de ruta hasta el Dakar 2028](/noticias/objetivo-dakar-hoja-de-ruta). Si quieres ayudarnos a llegar, la camiseta del proyecto financia kilómetros:
 
-{{product:camiseta-objetivo-dakar-2028}}
+{{product:camiseta-racing-culture-acm}}
 
 Y si te ha picado el gusanillo, por aquí empezamos todos: [qué es un rally de regularidad y cómo empezar](/noticias/que-es-un-rally-de-regularidad).

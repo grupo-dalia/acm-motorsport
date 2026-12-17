@@ -60,4 +60,4 @@ Tout commence avec **Thierry Sabine**, pilote français perdu dans le désert li
 
 **Nasser Al-Attiyah** défend son titre. La grosse affiche, c'est **Fernando Alonso**, avec l'Aston Martin préparée par Prodrive et **Marc Coma** comme copilote, aux côtés de **Sébastien Loeb**. Plus de détails dans [Fernando Alonso au Dakar 2027](/fr/news/fernando-alonso-dakar-2027).
 
-{{product:camiseta-objetivo-dakar-2028}}
+{{product:camiseta-racing-culture-acm}}
