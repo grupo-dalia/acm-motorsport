@@ -87,4 +87,6 @@ Our own plan goes through the Rallye du Maroc in 2027 before trying the [Dakar C
 
 {{video:xJ8g1Qms29E}}
 
+Who's racing? Here's [the full entry list with every car number](/en/news/dakar-2027-entry-list-car-numbers).
+
 To follow the race, here is [how to watch the 2027 Dakar](/en/news/how-to-watch-dakar-2027). And if you want to wear the project, [our T-shirts and hoodies](/en/shop) help get the Pajero to the start line.

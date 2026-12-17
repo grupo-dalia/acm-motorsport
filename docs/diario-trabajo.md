@@ -5,7 +5,46 @@ Palabras clave que se vigilan (rotar 6-10 al día): camisetas 4x4 · camiseta ra
 dakar 2027 fechas · starlink mini coche · regalo para piloto de rally · camiseta 4x4 regalo · 4x4 t-shirt ·
 camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en movimiento · ropa offroad camisetas · t-shirt 4x4 rallye ·
 4x4 T-Shirt Geschenk · camiseta sin plomo 98 · camiseta rally regalo · camiseta rally todoterreno · cómo leer un roadbook ·
-Starlink Mini 12V Auto.
+Starlink Mini 12V Auto · dorsales dakar 2027 · dakar 2027 entry list · Dakar 2027 Startnummern · liste engagés dakar 2027.
+
+---
+
+## 2026-12-17 (jueves) · en el móvil no se podía abrir bien el menú
+
+### Cómo vamos
+- **⚠️ Vercel sigue bloqueado** (cuarto día; el último despliegue falla con "Account is blocked"). Desde el 14/12 no hay tienda.
+- **⚠️ Google ya lo nota:** Search Console avisa hoy (3:36) de páginas que no se indexan por "otro problema de tipo 4xx". Según
+  [Google](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes), las URL indexadas que devuelven 4xx
+  se retiran del índice. No da plazo. Esperar al 13 de enero pone en riesgo las posiciones, no solo las ventas.
+- **Ventas (Stripe):** 0 pedidos reales y 0 abandonos reales. Las 9 sesiones son pruebas internas; la última, del 7/12.
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos de la web. Metricool repite el aviso de límite de publicaciones.
+- **Instagram (Metricool):** 21.442 (15/12) → **21.448** (16/12). Alcance del día 16: 5.881; 228 interacciones en posts y reels.
+  No se publica ni se toca nada (orden de Andrés). Quedan 7 posts de Facebook pendientes hasta el 23/12, sin tocar.
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en dorsales dakar 2027, dakar 2027 entry list, camisetas 4x4, qué es un
+  rally de regularidad, Dakar 2027 Startnummern, pajero mk1 ni maglietta 4x4 fuoristrada.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **[PR #92](https://github.com/grupo-dalia/acm-motorsport/pull/92) · Menú en el móvil, tienda primero y camisetas reales en las guías.**
+   - En móviles de hasta 412 px, la cabecera medía entre 409 y 455 px: el botón "Menú" quedaba cortado, en los 6 idiomas. Ahora cabe
+     desde 360 px. Puede explicar parte de que nadie llegara a la tienda; no está demostrado.
+   - "Tienda" era la séptima opción del menú español; ahora es la primera.
+   - 13 guías enseñaban una camiseta del catálogo demo que no está en nuestra lista de productos: si no existe en Printful, la ficha no
+     sale. Ahora es la Racing Culture. Un test avisa si vuelve a pasar.
+   - "min de lectura" salía en español en todos los idiomas. Traducido.
+2. **Dorsales del Dakar 2027: lista completa, en 6 idiomas** (estaba solo en ES y sin la lista). La FIA la publicó el 15/12: los 64
+   coches Ultimate con piloto, copiloto y coche, y una tabla con los de cada país. Datos del PDF de la FIA alojado en Rallye-Infos,
+   contrastados con su web; los 5 Ford, también con Ford. Enlazada desde el recorrido y desde la guía de Alonso. Este PR.
+
+### Qué espero
+- Nada visible hasta que vuelva Vercel. Después: más páginas vistas por visita en móvil y primeras visitas a /tienda desde las guías.
+- La lista de dorsales debería traer búsquedas del 9 al 23 de enero, si la web está en pie.
+
+### Mañana (viernes 18)
+- Estado de Vercel. Si ha vuelto: comprobar el despliegue de main y pedir a Andrés que valide la corrección en Search Console.
+- PR #85 (guía del roadbook, de otra sesión): sigue esperando a Vercel, como pide su descripción. Traducirla a los otros 5.
+- Traducir "Qué es un rally de regularidad" o "Santana / Cristina Gutiérrez".
+- /tienda/recambios sigue calculándose en cada visita.
 
 ---
 
