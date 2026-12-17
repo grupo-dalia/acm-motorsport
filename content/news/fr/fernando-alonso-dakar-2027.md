@@ -49,4 +49,4 @@ Le Dakar 2027 se court **du 9 au 23 janvier** : départ d'Algarve, traversée ve
 
 {{video:OFNJkwPBwto}}
 
-{{product:camiseta-objetivo-dakar-2028}}
+{{product:camiseta-racing-culture-acm}}

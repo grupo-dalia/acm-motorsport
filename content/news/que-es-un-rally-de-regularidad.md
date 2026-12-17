@@ -146,6 +146,6 @@ En el capítulo 6 nos fuimos 770 km hasta Salou para entrenar regularidad y road
 
 La regularidad obliga a conocer el coche al milímetro y a trabajar en equipo bajo presión. Es la mejor escuela antes de saltar al rally raid, donde la navegación lo es todo. Por eso la hoja de ruta de Objetivo Dakar arranca aquí: **2026 Offroad Classic Cup, 2027 CERTT y Rallye du Maroc, 2028 Dakar**.
 
-{{product:camiseta-objetivo-dakar-2028}}
+{{product:camiseta-racing-culture-acm}}
 
 Si te ha servido, [apúntate a la newsletter](/newsletter) y te avisamos cuando salga la siguiente guía.

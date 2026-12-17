@@ -66,4 +66,4 @@ Watching a two-time F1 champion return to the desert at 45 says a lot about how 
 
 Want to help? [Become a sponsor](/en/sponsorship) or wear the project:
 
-{{product:camiseta-objetivo-dakar-2028}}
+{{product:camiseta-racing-culture-acm}}

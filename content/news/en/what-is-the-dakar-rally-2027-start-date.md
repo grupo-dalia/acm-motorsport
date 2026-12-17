@@ -74,4 +74,4 @@ Yes. Most starters aren't factory drivers: they're amateurs who saved for years,
 
 We're working on it: a 1989 Pajero, regularity rallies as our school and a plan to reach the Dakar in 2028. If you want to help, the project t-shirt funds kilometres:
 
-{{product:camiseta-objetivo-dakar-2028}}
+{{product:camiseta-racing-culture-acm}}

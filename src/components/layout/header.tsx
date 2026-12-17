@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { ShoppingBag } from "lucide-react";
 import { Logo } from "./logo";
 import { mainNav, site } from "@/content/site";
 import { siteT } from "@/i18n/site";
@@ -78,7 +79,7 @@ export function Header({ announcement: initialBanner, announcementHref: initialB
         </Link>
       ) : null}
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-[76px] lg:px-12">
-        <Logo />
+        <Logo compact href={href(locale, "home")} />
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-9">
             {nav.map((item) => {
@@ -97,7 +98,8 @@ export function Header({ announcement: initialBanner, announcementHref: initialB
         <div className="flex items-center gap-2">
           <LanguagePicker locale={locale} pathname={pathname} />
           <button type="button" onClick={() => setOpen(true)} className="flex h-10 items-center gap-2 px-2 text-[0.95rem] font-medium">
-            {locale === "es" ? "Cesta" : shopT(locale).cart}
+            <ShoppingBag aria-hidden className="size-5 sm:hidden" />
+            <span className="max-sm:sr-only">{locale === "es" ? "Cesta" : shopT(locale).cart}</span>
             <span className={cn("grid size-6 place-items-center rounded-full text-[0.75rem] tnum", hydrated && count > 0 ? "bg-racing text-paper" : "bg-current/12")}>{hydrated ? count : 0}</span>
             <span className="sr-only">{st.items}</span>
           </button>

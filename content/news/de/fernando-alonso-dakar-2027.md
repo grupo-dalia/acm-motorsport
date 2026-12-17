@@ -47,4 +47,4 @@ Die Dakar 2027 läuft **vom 9. bis 23. Januar**: Start an der Algarve, Überfahr
 
 {{video:OFNJkwPBwto}}
 
-{{product:camiseta-objetivo-dakar-2028}}
+{{product:camiseta-racing-culture-acm}}

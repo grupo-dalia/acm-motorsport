@@ -36,4 +36,4 @@ Cada camiseta de la tienda, cada vídeo que ves entero y cada código de nuestro
 
 {{affiliate:euro4x4parts}}
 
-{{product:camiseta-acm-motorsport-core}}
+{{product:camiseta-racing-culture-acm}}
