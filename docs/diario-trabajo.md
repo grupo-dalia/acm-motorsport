@@ -5,7 +5,36 @@ Palabras clave que se vigilan (rotar 6-10 al día): camisetas 4x4 · camiseta ra
 dakar 2027 fechas · starlink mini coche · regalo para piloto de rally · camiseta 4x4 regalo · 4x4 t-shirt ·
 camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en movimiento · ropa offroad camisetas · t-shirt 4x4 rallye ·
 4x4 T-Shirt Geschenk · camiseta sin plomo 98 · camiseta rally regalo · camiseta rally todoterreno · cómo leer un roadbook ·
-Starlink Mini 12V Auto · dorsales dakar 2027 · dakar 2027 entry list · Dakar 2027 Startnummern · liste engagés dakar 2027.
+Starlink Mini 12V Auto · dorsales dakar 2027 · dakar 2027 entry list · Dakar 2027 Startnummern · liste engagés dakar 2027 · cómo leer un roadbook dakar · how to read a rally roadbook.
+
+---
+
+## 2026-12-18 (viernes) · la guía del roadbook, por fin y en 6 idiomas
+
+### Cómo vamos
+- **⚠️ Vercel sigue bloqueado** (quinto día): el último despliegue de main (17/12, 9:01) falla con "Account is blocked". Ningún
+  correo nuevo de Vercel en 48 h. No he podido abrir la web desde aquí (la petición se quedó sin permiso).
+- **Ventas (Stripe):** 0 pedidos reales y 0 abandonos reales. Las mismas 9 sesiones de prueba interna; ninguna nueva desde el 7/12.
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos de la web. Solo los dos avisos de Search Console del 17/12 (4xx), ya contados ayer.
+- **Instagram (Metricool):** 21.448 (16/12) → **21.444** (17/12): −4, normal sin publicar. No se toca nada (orden de Andrés).
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en camiseta rally regalo, dakar 2027 entry list, starlink mini en
+  movimiento coche, t-shirt 4x4 rallye, liste engagés dakar 2027 ni 4x4 T-Shirt Geschenk. Con la web caída, es lo esperable.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **Guía "Cómo leer un roadbook" en los 6 idiomas** (estaba en el PR #85, solo en ES y parado desde el 14/12). Rescato el texto
+   español con fecha de hoy y la traduzco a EN, PT, FR, IT y DE, con FAQ, fuentes y enlaces al recorrido y al Dakar Classic de cada
+   idioma. Añado al final la camiseta Racing Culture con enlace a la tienda, que el original no tenía. **No incluyo el carrusel de
+   Instagram** del PR #85 (orden del 16/12). Es una búsqueda que crece cada enero con el Dakar y donde una web pequeña puede entrar.
+   El PR #85 queda superado: Andrés puede cerrarlo.
+
+### Qué espero
+- Nada visible hasta que vuelva Vercel. Después, que la guía empiece a recibir búsquedas de "roadbook" durante el Dakar (9-23 enero).
+
+### Mañana (sábado 19)
+- Estado de Vercel. Si ha vuelto: comprobar el despliegue y pedir validación en Search Console.
+- Traducir "Qué es un rally de regularidad" (las guías nuevas enlazan a la versión española).
+- /tienda/recambios sigue calculándose en cada visita.
 
 ---
 
