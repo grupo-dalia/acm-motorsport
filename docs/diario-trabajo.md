@@ -22,7 +22,7 @@ Starlink Mini 12V Auto · dorsales dakar 2027 · dakar 2027 entry list · Dakar 
 - **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
 
 ### Qué he hecho y por qué
-1. **Guía "Cómo leer un roadbook" en los 6 idiomas** (estaba en el PR #85, solo en ES y parado desde el 14/12). Rescato el texto
+1. **[PR #94](https://github.com/grupo-dalia/acm-motorsport/pull/94) · Guía "Cómo leer un roadbook" en los 6 idiomas** (estaba en el PR #85, solo en ES y parado desde el 14/12). Rescato el texto
    español con fecha de hoy y la traduzco a EN, PT, FR, IT y DE, con FAQ, fuentes y enlaces al recorrido y al Dakar Classic de cada
    idioma. Añado al final la camiseta Racing Culture con enlace a la tienda, que el original no tenía. **No incluyo el carrusel de
    Instagram** del PR #85 (orden del 16/12). Es una búsqueda que crece cada enero con el Dakar y donde una web pequeña puede entrar.
