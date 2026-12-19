@@ -107,7 +107,7 @@ Tous les copilotes ne l'ont pas bien accueilli. Lucas Cruz, copilote de Carlos S
 
 En régularité, le roadbook est plus simple, mais le principe est le même : distance, dessin et cap. Ce que nous avons retenu :
 
-- **Le tripmaster commande.** Avec le GPS du téléphone, on perdait des dixièmes, alors on s'est fabriqué [notre propre tripmaster avec GPS RTK](/noticias/que-es-un-rally-de-regularidad) (article en espagnol).
+- **Le tripmaster commande.** Avec le GPS du téléphone, on perdait des dixièmes, alors on s'est fabriqué [notre propre tripmaster avec GPS RTK](/fr/news/rallye-de-regularite-comment-ca-marche).
 - **Annoncez la case en avance.** Si vous prévenez une fois au carrefour, c'est trop tard.
 - **Recalez le partiel à chaque repère clair.** Une erreur de 100 mètres au début devient un mauvais carrefour plus loin.
 - **Un carrefour mal lu, et c'est tout le secteur qui part en l'air.** Dans le doute, mieux vaut perdre quelques secondes à vérifier que des centaines de mètres à revenir.

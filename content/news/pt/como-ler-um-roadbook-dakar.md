@@ -107,7 +107,7 @@ Nem todos os navegadores o receberam bem. Lucas Cruz, navegador de Carlos Sainz,
 
 Em regularidade o roadbook é mais simples, mas o princípio é o mesmo: distância, desenho e rumo. O que temos claro:
 
-- **O tripmaster manda.** Com o GPS do telemóvel perdíamos décimas, por isso fizemos [um tripmaster próprio com GPS RTK](/noticias/que-es-un-rally-de-regularidad) (artigo em espanhol).
+- **O tripmaster manda.** Com o GPS do telemóvel perdíamos décimas, por isso fizemos [um tripmaster próprio com GPS RTK](/pt/news/o-que-e-um-rali-de-regularidade).
 - **Canta a vinheta antes.** Se avisas quando já estás no cruzamento, chegas tarde.
 - **Corrige o parcial em cada referência clara.** Um erro de 100 metros ao início transforma-se num cruzamento errado mais à frente.
 - **Um cruzamento mal lido é o troço inteiro no ar.** Na dúvida, mais vale perder uns segundos a confirmar do que centenas de metros a voltar para trás.

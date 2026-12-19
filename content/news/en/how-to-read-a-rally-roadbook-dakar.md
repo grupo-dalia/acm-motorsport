@@ -107,7 +107,7 @@ Not every co-driver welcomed it. Lucas Cruz, Carlos Sainz's co-driver, complaine
 
 In regularity the roadbook is simpler, but the principle is the same: distance, drawing and heading. What we've learned:
 
-- **The tripmaster rules.** With a phone GPS we were losing tenths, so we built [our own RTK GPS tripmaster](/noticias/que-es-un-rally-de-regularidad) (article in Spanish).
+- **The tripmaster rules.** With a phone GPS we were losing tenths, so we built [our own RTK GPS tripmaster](/en/news/what-is-a-regularity-rally).
 - **Call the box early.** If you warn when you're already at the junction, you're late.
 - **Correct the partial at every clear landmark.** A 100-metre error early on turns into a wrong junction later.
 - **One misread junction and the whole section is in the air.** When in doubt, lose a few seconds confirming rather than hundreds of metres coming back.

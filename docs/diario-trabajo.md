@@ -5,7 +5,42 @@ Palabras clave que se vigilan (rotar 6-10 al día): camisetas 4x4 · camiseta ra
 dakar 2027 fechas · starlink mini coche · regalo para piloto de rally · camiseta 4x4 regalo · 4x4 t-shirt ·
 camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en movimiento · ropa offroad camisetas · t-shirt 4x4 rallye ·
 4x4 T-Shirt Geschenk · camiseta sin plomo 98 · camiseta rally regalo · camiseta rally todoterreno · cómo leer un roadbook ·
-Starlink Mini 12V Auto · dorsales dakar 2027 · dakar 2027 entry list · Dakar 2027 Startnummern · liste engagés dakar 2027 · cómo leer un roadbook dakar · how to read a rally roadbook.
+Starlink Mini 12V Auto · dorsales dakar 2027 · dakar 2027 entry list · Dakar 2027 Startnummern · liste engagés dakar 2027 · cómo leer un roadbook dakar · how to read a rally roadbook · qué es un rally de regularidad · rali de regularidade ·
+rallye de régularité · rally di regolarità · Gleichmäßigkeitsrallye.
+
+---
+
+## 2026-12-19 (sábado) · la regularidad, en 6 idiomas, y una página menos que gaste CPU
+
+### Cómo vamos
+- **⚠️ Vercel sigue bloqueado** (sexto día): el último despliegue de main (18/12, 9:56) falla con "Account is blocked". En el
+  correo de 48 h solo hay publicidad de Vercel; ningún aviso de reactivación. Nada de lo fusionado desde el 14/12 está en la calle.
+- **Ventas (Stripe):** 0 pedidos reales y 0 abandonos reales. Las mismas 9 sesiones de prueba interna; ninguna nueva desde el 7/12.
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos de la web, ni Search Console.
+- **Instagram (Metricool):** 21.444 (17/12) → **21.445** (18/12). Sin publicar ni tocar nada (orden de Andrés).
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en qué es un rally de regularidad, camiseta rally, how to read a rally
+  roadbook, camisola 4x4 ni dakar 2027 fechas. Buscando "acmmotorsport.com" tampoco aparece la web.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **"Qué es un rally de regularidad" en EN, PT, FR, IT y DE** (estaba solo en ES; era la que tocaba según el plan de ayer).
+   Misma guía, con FAQ, la tabla de cuentas y el tripmaster del taller, enlace a la guía del roadbook de cada idioma y a la tienda
+   del idioma. Las 5 guías del roadbook enlazaban a la versión española "(artículo en español)"; ahora enlazan a la de su idioma.
+   Es la puerta de entrada del Dakar Classic, que se corre en regularidad: tráfico de enero.
+2. **/tienda/recambios, estática.** Era la última página pública que leía `searchParams` y se calculaba en cada visita (la regla
+   que dejamos el 16/12). El filtro por marca y modelo va ahora en el navegador, con las mismas URLs; el HTML estático sale con el
+   Pajero III. Comprobado en local: ?marca=lada → 23 recambios del Niva; Pajero I → 45. En el build pasa de ƒ a ○.
+   Con la cuenta parada por CPU, cada página que deja de gastar cuenta.
+   Los dos cambios, en el [PR #95](https://github.com/grupo-dalia/acm-motorsport/pull/95).
+
+### Qué espero
+- Nada visible hasta que vuelva Vercel. Después, que la regularidad entre en búsquedas de "rally de regularidad" en PT/FR/IT, donde
+  hay poca competencia de webs con experiencia real.
+
+### Mañana (domingo 20)
+- Estado de Vercel. Si ha vuelto: comprobar el despliegue y pedir validación en Search Console.
+- Traducir "Santana / Cristina Gutiérrez" (noticia del Dakar 2027, sirve para enero).
+- Enlazar la guía de regularidad desde las del Dakar Classic en los 6 idiomas.
 
 ---
 
