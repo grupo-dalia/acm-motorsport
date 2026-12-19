@@ -107,7 +107,7 @@ Non tutti i navigatori l'hanno accolto bene. Lucas Cruz, navigatore di Carlos Sa
 
 Nella regolarità il roadbook è più semplice, ma il principio è lo stesso: distanza, disegno e rotta. Ciò che abbiamo imparato:
 
-- **Comanda il tripmaster.** Con il GPS del telefono perdevamo decimi, così ci siamo costruiti [un tripmaster nostro con GPS RTK](/noticias/que-es-un-rally-de-regularidad) (articolo in spagnolo).
+- **Comanda il tripmaster.** Con il GPS del telefono perdevamo decimi, così ci siamo costruiti [un tripmaster nostro con GPS RTK](/it/news/rally-di-regolarita-cos-e-come-iniziare).
 - **Chiama la nota prima.** Se avvisi quando sei già all'incrocio, arrivi tardi.
 - **Correggi il parziale a ogni riferimento chiaro.** Un errore di 100 metri all'inizio diventa un incrocio sbagliato più avanti.
 - **Un incrocio letto male e salta tutto il settore.** Nel dubbio, meglio perdere qualche secondo per confermare che centinaia di metri per tornare indietro.

@@ -107,7 +107,7 @@ Nicht jeder Beifahrer war begeistert. Lucas Cruz, der Beifahrer von Carlos Sainz
 
 Bei Gleichmäßigkeitsrallyes ist das Roadbook einfacher, das Prinzip aber dasselbe: Distanz, Zeichnung und Kurs. Was wir gelernt haben:
 
-- **Der Tripmaster hat das Sagen.** Mit dem Handy-GPS haben wir Zehntel verloren, also haben wir [einen eigenen Tripmaster mit RTK-GPS gebaut](/noticias/que-es-un-rally-de-regularidad) (Artikel auf Spanisch).
+- **Der Tripmaster hat das Sagen.** Mit dem Handy-GPS haben wir Zehntel verloren, also haben wir [einen eigenen Tripmaster mit RTK-GPS gebaut](/de/news/gleichmaessigkeitsrallye-erklaert).
 - **Kästchen früh ansagen.** Wer erst an der Kreuzung warnt, ist zu spät.
 - **Teildistanz an jedem klaren Orientierungspunkt korrigieren.** 100 Meter Fehler am Anfang werden später zu einer falschen Kreuzung.
 - **Eine falsch gelesene Kreuzung, und die ganze Prüfung ist dahin.** Im Zweifel lieber ein paar Sekunden zum Bestätigen verlieren als Hunderte Meter zurückfahren.
