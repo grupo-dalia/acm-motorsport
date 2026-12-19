@@ -31,7 +31,7 @@ rallye de régularité · rally di regolarità · Gleichmäßigkeitsrallye.
    que dejamos el 16/12). El filtro por marca y modelo va ahora en el navegador, con las mismas URLs; el HTML estático sale con el
    Pajero III. Comprobado en local: ?marca=lada → 23 recambios del Niva; Pajero I → 45. En el build pasa de ƒ a ○.
    Con la cuenta parada por CPU, cada página que deja de gastar cuenta.
-   Los dos cambios, en el mismo PR.
+   Los dos cambios, en el [PR #95](https://github.com/grupo-dalia/acm-motorsport/pull/95).
 
 ### Qué espero
 - Nada visible hasta que vuelva Vercel. Después, que la regularidad entre en búsquedas de "rally de regularidad" en PT/FR/IT, donde
