@@ -31,7 +31,7 @@ rallye de régularité · rally di regolarità · Gleichmäßigkeitsrallye.
    terminaba sin ninguna salida a la tienda). Cristina Gutiérrez es de las caras más buscadas del Dakar en España: tráfico de enero.
 2. **Las guías del Dakar Classic en EN/PT/FR/IT/DE enlazan ya a la guía de regularidad de su idioma** (la española ya lo hacía).
    Las dos guías se alimentan entre sí y la de regularidad acaba en la tienda.
-   Todo en el PR de hoy.
+   Todo en el [PR #96](https://github.com/grupo-dalia/acm-motorsport/pull/96).
 
 ### Qué espero
 - Nada visible hasta que vuelva Vercel. Después: búsquedas de "Cristina Gutiérrez Dakar" del 9 al 23 de enero, y algo de clic
