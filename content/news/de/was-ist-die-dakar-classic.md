@@ -4,7 +4,7 @@ summary: "Seit 2021 läuft neben den Prototypen eine zweite Dakar: die Dakar Cla
 seoTitle: "Was ist die Dakar Classic? Regeln, Autos und Nennung"
 seoDescription: "Die Dakar Classic erklärt: Gleichmäßigkeit und Navigation für Autos und Lkw vor 2000 auf eigener Strecke. Welche Autos dürfen und warum sie Privatfahrern passt."
 date: 2026-10-29
-updated: 2026-12-12
+updated: 2026-12-20
 image: "/media/garrotxa-vadeo.jpg"
 imageAlt: "Der Pajero von ACM Motorsport durchquert einen Fluss bei der Rallye La Garrotxa"
 category: rally-raid
@@ -34,7 +34,7 @@ Die Classic hat eine **eigene Strecke** mit Tausenden Kilometern, Wertungsprüfu
 
 ## Warum es unser Weg ist
 
-Unser Pajero MK1 ist von **1989**, mitten in der Classic-Epoche, und Gleichmäßigkeit fahren wir diese Saison im Off-Road Classic Cup, mit einem selbst gebauten Tripmaster mit RTK-GPS.
+Unser Pajero MK1 ist von **1989**, mitten in der Classic-Epoche, und Gleichmäßigkeit fahren wir diese Saison im Off-Road Classic Cup, mit einem selbst gebauten Tripmaster mit RTK-GPS. Neu im Thema? Hier steht, [was eine Gleichmäßigkeitsrallye ist](/de/news/gleichmaessigkeitsrallye-erklaert).
 
 {{video:QQJvq4OI-Iw}}
 

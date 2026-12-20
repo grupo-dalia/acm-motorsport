@@ -4,7 +4,7 @@ summary: "Depuis 2021, un autre Dakar se court à côté des prototypes : le Dak
 seoTitle: "Le Dakar Classic : règles, voitures et inscription"
 seoDescription: "Le Dakar Classic expliqué : régularité et navigation pour autos et camions d'avant 2000, sur son parcours. Quelles voitures et pourquoi il convient aux privés."
 date: 2026-10-29
-updated: 2026-12-12
+updated: 2026-12-20
 image: "/media/garrotxa-vadeo.jpg"
 imageAlt: "Le Pajero d'ACM Motorsport traversant une rivière au Rally de La Garrotxa"
 category: rally-raid
@@ -34,7 +34,7 @@ Le Classic a son **propre parcours**, avec des milliers de kilomètres, des spé
 
 ## Pourquoi c'est notre voie
 
-Notre Pajero MK1 date de **1989**, en plein dans l'époque du Classic, et la régularité, c'est ce qu'on court cette saison en Off-Road Classic Cup, avec un tripmaster maison à GPS RTK.
+Notre Pajero MK1 date de **1989**, en plein dans l'époque du Classic, et la régularité, c'est ce qu'on court cette saison en Off-Road Classic Cup, avec un tripmaster maison à GPS RTK. Si c'est nouveau pour vous, commencez par [ce qu'est un rallye de régularité](/fr/news/rallye-de-regularite-comment-ca-marche).
 
 {{video:QQJvq4OI-Iw}}
 

@@ -4,7 +4,7 @@ summary: "Since 2021 there's another Dakar running alongside the prototypes: the
 seoTitle: "What is the Dakar Classic? Rules, cars and how to enter"
 seoDescription: "The Dakar Classic explained: regularity and navigation for pre-2000 cars and trucks, on its own route. Which cars can enter and why it suits privateers."
 date: 2026-10-29
-updated: 2026-12-12
+updated: 2026-12-20
 image: "/media/garrotxa-vadeo.jpg"
 imageAlt: "ACM Motorsport's Pajero crossing a river at the Rally de La Garrotxa"
 category: rally-raid
@@ -40,7 +40,7 @@ The Classic doesn't copy the prototypes' race: it has its **own route**, with th
 
 ## Why it's our route
 
-Our Mitsubishi Pajero MK1 is from **1989**: right in the Classic's era. And regularity isn't something we'll learn on the day: it's exactly what we're racing this season in the Off-Road Classic Cup in Catalonia, with a trip computer we built ourselves using RTK GPS.
+Our Mitsubishi Pajero MK1 is from **1989**: right in the Classic's era. And regularity isn't something we'll learn on the day: it's exactly what we're racing this season in the Off-Road Classic Cup in Catalonia, with a trip computer we built ourselves using RTK GPS. New to it? Start with [what a regularity rally is](/en/news/what-is-a-regularity-rally).
 
 ![The Pajero MK1 on a gravel stage](/media/pajero-polvo-garrotxa.jpg)
 
