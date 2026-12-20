@@ -4,7 +4,7 @@ summary: "Desde 2021 há outro Dakar a correr ao lado dos protótipos: o Dakar C
 seoTitle: "O que é o Dakar Classic? Regras, carros e inscrição"
 seoDescription: "O Dakar Classic explicado: regularidade e navegação para carros e camiões anteriores a 2000, com percurso próprio. Que carros entram e porque serve a privados."
 date: 2026-10-29
-updated: 2026-12-12
+updated: 2026-12-20
 image: "/media/garrotxa-vadeo.jpg"
 imageAlt: "O Pajero da ACM Motorsport a atravessar um rio no Rally de La Garrotxa"
 category: rally-raid
@@ -34,7 +34,7 @@ O Classic tem **percurso próprio**, com milhares de quilómetros, especiais, di
 
 ## Porque é o nosso caminho
 
-O nosso Pajero MK1 é de **1989**, em cheio na época do Classic, e a regularidade é o que corremos esta temporada na Off-Road Classic Cup, com um tripmaster feito por nós com GPS RTK.
+O nosso Pajero MK1 é de **1989**, em cheio na época do Classic, e a regularidade é o que corremos esta temporada na Off-Road Classic Cup, com um tripmaster feito por nós com GPS RTK. Se é novidade para ti, começa por [o que é um rali de regularidade](/pt/news/o-que-e-um-rali-de-regularidade).
 
 {{video:QQJvq4OI-Iw}}
 

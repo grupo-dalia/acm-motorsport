@@ -10,6 +10,40 @@ rallye de régularité · rally di regolarità · Gleichmäßigkeitsrallye.
 
 ---
 
+## 2026-12-20 (domingo) · Santana en 6 idiomas y el Dakar Classic, cosido a la regularidad
+
+### Cómo vamos
+- **⚠️ Vercel sigue bloqueado** (séptimo día): el último despliegue de main (19/12, 9:52) falla con "Account is blocked". En el
+  correo de 48 h solo hay publicidad de Vercel. Nada de lo fusionado desde el 14/12 está en la calle.
+- **⚠️ Ventas (Stripe): sin datos hoy.** El conector de Stripe pide volver a conectarse; no he podido mirar las sesiones.
+  Gmail (48 h) no trae ningún aviso de pedido ni de Printful, así que lo más probable es 0 ventas.
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos de la web, ni Search Console.
+- **Instagram (Metricool):** 21.445 (18/12) → **21.452** (19/12): +7 sin publicar. Sin tocar nada (orden de Andrés).
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en camisetas 4x4, ropa offroad, pajero mk1, starlink mini coche,
+  maglietta 4x4 ni "Cristina Gutiérrez Santana Dakar 2027". Con la web caída, es lo esperable.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **"Santana en el Dakar 2027" en EN, PT, FR, IT y DE** (era una de las tres noticias que quedaban solo en ES). Antes de traducir,
+   la he puesto al día con fuentes nuevas (Motorsport.com del 17/12 y Artículo14 del 14/12): dorsal 211 de Cristina Gutiérrez,
+   segunda presentación en Valencia el 17/12, "Baja Aragón" con los 53 s al podio. Añado seoTitle y seoDescription (no tenía),
+   enlace a la lista de dorsales y, al final, la camiseta Racing Culture con enlace a la tienda de cada idioma (antes la noticia
+   terminaba sin ninguna salida a la tienda). Cristina Gutiérrez es de las caras más buscadas del Dakar en España: tráfico de enero.
+2. **Las guías del Dakar Classic en EN/PT/FR/IT/DE enlazan ya a la guía de regularidad de su idioma** (la española ya lo hacía).
+   Las dos guías se alimentan entre sí y la de regularidad acaba en la tienda.
+   Todo en el PR de hoy.
+
+### Qué espero
+- Nada visible hasta que vuelva Vercel. Después: búsquedas de "Cristina Gutiérrez Dakar" del 9 al 23 de enero, y algo de clic
+  hacia la tienda desde una noticia que antes no tenía salida.
+
+### Mañana (lunes 21)
+- Estado de Vercel y de Stripe. Balance semanal.
+- Traducir "Objetivo Dakar: hoja de ruta" o "Starlink Mini en el techo del Pajero" (las dos que quedan solo en ES).
+- Revisar qué noticias siguen sin enlace a la tienda.
+
+---
+
 ## 2026-12-19 (sábado) · la regularidad, en 6 idiomas, y una página menos que gaste CPU
 
 ### Cómo vamos
