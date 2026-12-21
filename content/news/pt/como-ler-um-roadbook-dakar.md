@@ -120,6 +120,6 @@ No episódio 6 fomos até Salou treinar regularidade e roadbook. Spoiler: nem tu
 
 O [Dakar 2027 corre-se em Portugal e Marrocos](/pt/news/dakar-2027-percurso-etapas-datas), com muito terreno aberto onde o CAP e os waypoints vão decidir mais etapas do que os cavalos. E no [Dakar Classic](/pt/news/o-que-e-o-dakar-classic), a nossa meta, a navegação pesa tanto como o volante.
 
-Como pensamos lá chegar com um Pajero de 1989 está em [Objetivo Dakar](/en/sponsorship) (em inglês). E se gostas de ir de navegador, nem que seja no sofá, [a t-shirt da equipa](/pt/shop) ajuda a pagar quilómetros:
+Como pensamos lá chegar com um Pajero de 1989 está em [Objetivo Dakar](/pt/news/caminho-para-o-dakar-2028). E se gostas de ir de navegador, nem que seja no sofá, [a t-shirt da equipa](/pt/shop) ajuda a pagar quilómetros:
 
 {{product:camiseta-racing-culture-acm}}

@@ -142,7 +142,7 @@ In episode 6 we drove 770 km to Salou to train regularity and roadbook (video in
 
 ## Why start here
 
-Regularity forces you to know your car inside out and to work as a team under pressure. It's the best school before jumping to rally raid, where navigation is everything. That's why the Objetivo Dakar roadmap starts here: **2026 Offroad Classic Cup, 2027 CERTT (Spanish cross-country championship) and Rallye du Maroc, 2028 Dakar**. The whole plan is on the [Objective Dakar page](/en/sponsorship).
+Regularity forces you to know your car inside out and to work as a team under pressure. It's the best school before jumping to rally raid, where navigation is everything. That's why the Objetivo Dakar roadmap starts here: **2026 Offroad Classic Cup, 2027 CERTT (Spanish cross-country championship) and Rallye du Maroc, 2028 Dakar**. The whole plan is in [our roadmap to 2028](/en/news/road-to-dakar-2028-roadmap).
 
 If you like the project, [the team T-shirt](/en/shop) is the best way to come along for the ride.
 

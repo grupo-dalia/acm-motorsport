@@ -120,6 +120,6 @@ Nell'episodio 6 siamo andati fino a Salou ad allenarci con regolarità e roadboo
 
 La [Dakar 2027 si corre tra Portogallo e Marocco](/it/news/dakar-2027-percorso-tappe-date), con molto terreno aperto dove CAP e waypoint decideranno più tappe dei cavalli. E nella [Dakar Classic](/it/news/cos-e-la-dakar-classic), il nostro obiettivo, la navigazione pesa quanto il volante.
 
-Come pensiamo di arrivarci con un Pajero del 1989 è in [Obiettivo Dakar](/en/sponsorship) (in inglese). E se ti piace fare il navigatore, anche dal divano, [la maglietta della squadra](/it/shop) aiuta a pagare i chilometri:
+Come pensiamo di arrivarci con un Pajero del 1989 è in [Obiettivo Dakar](/it/news/verso-la-dakar-2028). E se ti piace fare il navigatore, anche dal divano, [la maglietta della squadra](/it/shop) aiuta a pagare i chilometri:
 
 {{product:camiseta-racing-culture-acm}}

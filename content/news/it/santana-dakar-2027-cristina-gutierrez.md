@@ -75,7 +75,7 @@ Santana è di Linares e noi abbiamo corso a Jaén con il Pajero, quindi questa l
 
 {{video:cHshlVUk5bk}}
 
-La nostra porta per la Dakar non è la T1+, è la [Dakar Classic](/it/news/cos-e-la-dakar-classic), con un Pajero del 1989 e tanta [regolarità](/it/news/rally-di-regolarita-cos-e-come-iniziare). Il piano completo è nella [pagina Objective Dakar](/en/sponsorship) (in inglese).
+La nostra porta per la Dakar non è la T1+, è la [Dakar Classic](/it/news/cos-e-la-dakar-classic), con un Pajero del 1989 e tanta [regolarità](/it/news/rally-di-regolarita-cos-e-come-iniziare). Il piano completo è nella [nostra tabella di marcia fino al 2028](/it/news/verso-la-dakar-2028).
 
 Se segui la Dakar dal divano o dal bordo pista, fallo con [la maglietta del team](/it/shop): così ci aiuti ad arrivarci.
 

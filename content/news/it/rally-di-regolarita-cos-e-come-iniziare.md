@@ -142,7 +142,7 @@ Nell'episodio 6 abbiamo fatto 770 km fino a Salou per allenarci su regolarità e
 
 ## Perché iniziare da qui
 
-La regolarità ti obbliga a conoscere l'auto al millimetro e a lavorare in squadra sotto pressione. È la scuola migliore prima di passare al rally raid, dove la navigazione è tutto. Per questo la tabella di marcia di Objetivo Dakar parte da qui: **2026 Offroad Classic Cup, 2027 CERTT (campionato spagnolo fuoristrada) e Rallye du Maroc, 2028 Dakar**. Il piano completo è nella [pagina Objective Dakar](/en/sponsorship) (in inglese).
+La regolarità ti obbliga a conoscere l'auto al millimetro e a lavorare in squadra sotto pressione. È la scuola migliore prima di passare al rally raid, dove la navigazione è tutto. Per questo la tabella di marcia di Objetivo Dakar parte da qui: **2026 Offroad Classic Cup, 2027 CERTT (campionato spagnolo fuoristrada) e Rallye du Maroc, 2028 Dakar**. Il piano completo è nella [nostra tabella di marcia fino al 2028](/it/news/verso-la-dakar-2028).
 
 Se il progetto ti piace, [la maglietta del team](/it/shop) è il modo migliore per salire a bordo con noi.
 

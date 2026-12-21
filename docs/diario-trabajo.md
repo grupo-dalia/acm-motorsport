@@ -6,7 +6,53 @@ dakar 2027 fechas · starlink mini coche · regalo para piloto de rally · camis
 camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en movimiento · ropa offroad camisetas · t-shirt 4x4 rallye ·
 4x4 T-Shirt Geschenk · camiseta sin plomo 98 · camiseta rally regalo · camiseta rally todoterreno · cómo leer un roadbook ·
 Starlink Mini 12V Auto · dorsales dakar 2027 · dakar 2027 entry list · Dakar 2027 Startnummern · liste engagés dakar 2027 · cómo leer un roadbook dakar · how to read a rally roadbook · qué es un rally de regularidad · rali de regularidade ·
-rallye de régularité · rally di regolarità · Gleichmäßigkeitsrallye.
+rallye de régularité · rally di regolarità · Gleichmäßigkeitsrallye · dakar 2027 portimão · dónde ver el dakar 2027 algarve.
+
+---
+
+## 2026-12-21 (lunes) · el Dakar cambió de salida y nuestras guías no se habían enterado
+
+### Cómo vamos
+- **⚠️ Vercel sigue bloqueado** (octavo día): el despliegue del PR #98, hoy, falla con "Account is blocked". Ningún correo de
+  reactivación. Nada de lo fusionado desde el 14/12 está en la calle. No he podido abrir la web desde aquí.
+- **⚠️ Ventas (Stripe): sin datos por segundo día.** El conector pide volver a conectarse. Gmail (72 h) no trae pedidos ni
+  avisos de Printful; con la tienda cerrada, lo probable es 0, pero no está comprobado.
+- **Gmail (72 h):** ni contactos de la web ni patrocinio nuevo. Torq Effect contesta a Andrés que ahora no amplían.
+  Metricool repite el aviso de límite de publicaciones (19/12).
+- **Instagram (Metricool):** 21.452 (19/12) → **21.451** (20/12). Alcance del 20/12: 1.046. Sin tocar nada (orden de Andrés).
+  Quedan 3 publicaciones programadas hasta el 23/12, sin tocar.
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en camisetas 4x4, regalo para piloto de rally, dakar 2027 fechas
+  recorrido, instalar Starlink Mini en el techo del coche, camisola 4x4 ni Gleichmäßigkeitsrallye.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **[PR #98](https://github.com/grupo-dalia/acm-motorsport/pull/98) · La salida del Dakar 2027 es en Portimão, no en el Estádio Algarve.**
+   La organización movió la base a finales de noviembre y nuestras guías (ver el Dakar, recorrido, qué es el Dakar y Santana, en 6
+   idiomas) seguían con Loulé-Faro. Error nuestro: el 16/12 y el 17/12 las tocamos sin comprobar la sede. Corregido, y con lo
+   que hay para el público: autógrafos en Portimão del 6 al 8, podio en la Marina de Vilamoura el 9, zonas de público el 5/1.
+   Fuentes: AutoSport (10/12) y MotoSport (6/12). Km del prólogo y la etapa 1: 29 y 100 según el recorrido presentado; Benecar
+   cita 24 y 110 del reglamento. Lo decimos en una nota.
+2. **Tienda dentro de las guías que no la tenían** (mismo PR): sudadera Racing Culture en "ver el Dakar", camiseta Ficha Técnica en
+   la del Pajero MK1 y Racing Culture en Dakar Classic, en los 6 idiomas. Hasta ahora el producto solo salía al final de la página.
+   Sin comprobar con el catálogo real: en local no hay Printful y las tarjetas no se pintan. Mirarlo cuando vuelva la web.
+3. **"Objetivo Dakar: hoja de ruta" en EN, PT, FR, IT y DE** (este PR). La española era muy corta: ahora lleva tabla, FAQ, SEO y
+   enlaces a las guías. Las guías extranjeras mandaban a la página de patrocinio en inglés para "ver el plan": ya van a la suya.
+
+### Qué espero
+- Nada visible hasta que vuelva Vercel. Después, "Dakar Portimão" y "dónde ver el Dakar" son las búsquedas del 5 al 23 de enero, y
+  esas guías tienen ahora una prenda a mitad de lectura. Comparar clics a ficha de producto antes y después.
+
+### Mañana (martes 22)
+- Estado de Vercel y de Stripe.
+- "Starlink Mini en el techo del Pajero" es lo único que queda solo en ES. No la he traducido: repite lo de "Cómo instalar Starlink
+  Mini en el coche" y las dos competirían por la misma búsqueda. Opción: ampliarla con algo propio antes de traducirla.
+- Producto dentro del texto en "Requisitos para correr el Dakar" (la única guía del Dakar que sigue sin él).
+- **5 de enero: añadir las zonas de público de Portugal** a "ver el Dakar" en los 6 idiomas. Y los horarios de Teledeporte cuando salgan.
+
+### Balance de la semana (14-20/12)
+- Tienda cerrada toda la semana. Ventas: 0 hasta el 19/12 (Stripe); 20 y 21, sin datos. Instagram: **+28** seguidores
+  (21.423 → 21.451) frente a +216 la anterior, sin apenas publicar.
+- Hecho, a la espera de Vercel: web mucho más ligera (PRs #88, #90 y #95), menú del móvil arreglado y 7 guías más en 6 idiomas.
 
 ---
 

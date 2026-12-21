@@ -75,7 +75,7 @@ Santana kommt aus Linares, und wir sind mit dem Pajero in Jaén gefahren – das
 
 {{video:cHshlVUk5bk}}
 
-Unser Weg zur Dakar ist nicht der T1+, sondern die [Dakar Classic](/de/news/was-ist-die-dakar-classic), mit einem Pajero von 1989 und viel [Gleichmäßigkeit](/de/news/gleichmaessigkeitsrallye-erklaert). Den ganzen Plan gibt es auf der [Seite Objective Dakar](/en/sponsorship) (auf Englisch).
+Unser Weg zur Dakar ist nicht der T1+, sondern die [Dakar Classic](/de/news/was-ist-die-dakar-classic), mit einem Pajero von 1989 und viel [Gleichmäßigkeit](/de/news/gleichmaessigkeitsrallye-erklaert). Den ganzen Plan findest du in [unserem Fahrplan bis 2028](/de/news/weg-zur-dakar-2028-fahrplan).
 
 Wenn du die Dakar vom Sofa oder vom Pistenrand aus verfolgst, dann im [Team-T-Shirt](/de/shop): So hilfst du uns, dorthin zu kommen.
 

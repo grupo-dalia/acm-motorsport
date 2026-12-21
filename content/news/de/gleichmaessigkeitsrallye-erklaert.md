@@ -142,7 +142,7 @@ In Folge 6 sind wir 770 km nach Salou gefahren, um Gleichmäßigkeit und Roadboo
 
 ## Warum hier anfangen
 
-Gleichmäßigkeit zwingt dich, dein Auto genau zu kennen und unter Druck im Team zu arbeiten. Sie ist die beste Schule vor dem Wechsel zum Rallye-Raid, wo Navigation alles ist. Deshalb beginnt der Fahrplan von Objetivo Dakar hier: **2026 Offroad Classic Cup, 2027 CERTT (spanische Cross-Country-Meisterschaft) und Rallye du Maroc, 2028 Dakar**. Den ganzen Plan gibt es auf der [Seite Objective Dakar](/en/sponsorship) (auf Englisch).
+Gleichmäßigkeit zwingt dich, dein Auto genau zu kennen und unter Druck im Team zu arbeiten. Sie ist die beste Schule vor dem Wechsel zum Rallye-Raid, wo Navigation alles ist. Deshalb beginnt der Fahrplan von Objetivo Dakar hier: **2026 Offroad Classic Cup, 2027 CERTT (spanische Cross-Country-Meisterschaft) und Rallye du Maroc, 2028 Dakar**. Den ganzen Plan findest du in [unserem Fahrplan bis 2028](/de/news/weg-zur-dakar-2028-fahrplan).
 
 Wenn dir das Projekt gefällt: [Das Team-T-Shirt](/de/shop) ist der beste Weg, mit an Bord zu kommen.
 

@@ -112,4 +112,4 @@ The organisers will announce the Moroccan spectator zones **48 hours before each
 
 ## Why we care
 
-Our [road to the Dakar](/en/sponsorship) goes through the Rallye du Maroc before attempting the Dakar Classic in 2028 with our Pajero. A Dakar in Morocco this year is a chance to study, on the ground, how a caravan like this moves.
+Our [road to the Dakar](/en/news/road-to-dakar-2028-roadmap) goes through the Rallye du Maroc before attempting the Dakar Classic in 2028 with our Pajero. A Dakar in Morocco this year is a chance to study, on the ground, how a caravan like this moves.

@@ -120,6 +120,6 @@ In Folge 6 sind wir nach Salou gefahren, um Gleichmäßigkeit und Roadbook zu tr
 
 Die [Dakar 2027 führt durch Portugal und Marokko](/de/news/dakar-2027-route-etappen-termine), mit viel offenem Gelände, in dem CAP und Wegpunkte mehr Etappen entscheiden werden als PS. Und bei der [Dakar Classic](/de/news/was-ist-die-dakar-classic), unserem Ziel, zählt die Navigation so viel wie das Lenkrad.
 
-Wie wir mit einem Pajero von 1989 dorthin kommen wollen, steht unter [Objective Dakar](/en/sponsorship) (auf Englisch). Und wer gern Beifahrer spielt, und sei es vom Sofa aus: [Das Team-T-Shirt](/de/shop) hilft, die Kilometer zu bezahlen.
+Wie wir mit einem Pajero von 1989 dorthin kommen wollen, steht unter [Objective Dakar](/de/news/weg-zur-dakar-2028-fahrplan). Und wer gern Beifahrer spielt, und sei es vom Sofa aus: [Das Team-T-Shirt](/de/shop) hilft, die Kilometer zu bezahlen.
 
 {{product:camiseta-racing-culture-acm}}

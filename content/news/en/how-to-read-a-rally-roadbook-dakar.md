@@ -120,6 +120,6 @@ In episode 6 we went to Salou to train regularity and roadbook. Spoiler: not eve
 
 The [2027 Dakar runs through Portugal and Morocco](/en/news/dakar-2027-route-stages-dates), with plenty of open terrain where CAP and waypoints will decide more stages than horsepower. And in the [Dakar Classic](/en/news/what-is-the-dakar-classic), our goal, navigation counts as much as the steering wheel.
 
-How we plan to get there with a 1989 Pajero is in [Objective Dakar](/en/sponsorship). And if you like playing co-driver, even from the sofa, [the team T-shirt](/en/shop) helps pay for the kilometres:
+How we plan to get there with a 1989 Pajero is in [Objective Dakar](/en/news/road-to-dakar-2028-roadmap). And if you like playing co-driver, even from the sofa, [the team T-shirt](/en/shop) helps pay for the kilometres:
 
 {{product:camiseta-racing-culture-acm}}
