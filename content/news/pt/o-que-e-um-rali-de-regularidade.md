@@ -142,7 +142,7 @@ No episódio 6 fizemos 770 km até Salou para treinar regularidade e roadbook (v
 
 ## Porque começar por aqui
 
-A regularidade obriga a conhecer o carro ao milímetro e a trabalhar em equipa sob pressão. É a melhor escola antes de saltar para o rali raid, onde a navegação é tudo. Por isso o plano do Objetivo Dakar começa aqui: **2026 Offroad Classic Cup, 2027 CERTT (campeonato espanhol de todo-o-terreno) e Rallye du Maroc, 2028 Dakar**. O plano completo está na [página Objective Dakar](/en/sponsorship) (em inglês).
+A regularidade obriga a conhecer o carro ao milímetro e a trabalhar em equipa sob pressão. É a melhor escola antes de saltar para o rali raid, onde a navegação é tudo. Por isso o plano do Objetivo Dakar começa aqui: **2026 Offroad Classic Cup, 2027 CERTT (campeonato espanhol de todo-o-terreno) e Rallye du Maroc, 2028 Dakar**. O plano completo está no [nosso caminho para o Dakar 2028](/pt/news/caminho-para-o-dakar-2028).
 
 Se gostas do projeto, [a t-shirt da equipa](/pt/shop) é a melhor maneira de vires connosco.
 

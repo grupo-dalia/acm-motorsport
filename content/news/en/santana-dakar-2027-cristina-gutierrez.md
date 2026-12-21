@@ -75,7 +75,7 @@ Santana is from Linares and we've raced in Jaén with the Pajero, so this one hi
 
 {{video:cHshlVUk5bk}}
 
-Our way into the Dakar isn't the T1+, it's the [Dakar Classic](/en/news/what-is-the-dakar-classic), with a 1989 Pajero and a lot of [regularity](/en/news/what-is-a-regularity-rally). The whole plan is on the [Objective Dakar page](/en/sponsorship).
+Our way into the Dakar isn't the T1+, it's the [Dakar Classic](/en/news/what-is-the-dakar-classic), with a 1989 Pajero and a lot of [regularity](/en/news/what-is-a-regularity-rally). The whole plan is in [our roadmap to 2028](/en/news/road-to-dakar-2028-roadmap).
 
 If you're following the Dakar from the sofa or from the roadside, do it in [the team T-shirt](/en/shop): it helps us get there.
 

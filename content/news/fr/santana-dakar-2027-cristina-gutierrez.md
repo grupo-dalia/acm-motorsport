@@ -75,7 +75,7 @@ Santana vient de Linares et nous avons couru à Jaén avec le Pajero : celle-ci,
 
 {{video:cHshlVUk5bk}}
 
-Notre porte d'entrée vers le Dakar, ce n'est pas le T1+, c'est le [Dakar Classic](/fr/news/qu-est-ce-que-le-dakar-classic), avec un Pajero de 1989 et beaucoup de [régularité](/fr/news/rallye-de-regularite-comment-ca-marche). Le plan complet est sur la [page Objective Dakar](/en/sponsorship) (en anglais).
+Notre porte d'entrée vers le Dakar, ce n'est pas le T1+, c'est le [Dakar Classic](/fr/news/qu-est-ce-que-le-dakar-classic), avec un Pajero de 1989 et beaucoup de [régularité](/fr/news/rallye-de-regularite-comment-ca-marche). Le plan complet est dans [notre feuille de route jusqu’en 2028](/fr/news/route-vers-le-dakar-2028).
 
 Si vous suivez le Dakar depuis le canapé ou le bord de la piste, faites-le avec [le t-shirt de l'équipe](/fr/shop) : c'est une façon de nous aider à y arriver.
 

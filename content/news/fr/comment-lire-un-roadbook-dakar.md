@@ -120,6 +120,6 @@ Dans l'épisode 6, nous sommes allés à Salou nous entraîner à la régularit�
 
 Le [Dakar 2027 se court au Portugal et au Maroc](/fr/news/dakar-2027-parcours-etapes-dates), avec beaucoup de terrain ouvert où le CAP et les waypoints décideront plus d'étapes que les chevaux. Et au [Dakar Classic](/fr/news/qu-est-ce-que-le-dakar-classic), notre objectif, la navigation compte autant que le volant.
 
-Comment nous comptons y arriver avec un Pajero de 1989, c'est dans [Objectif Dakar](/en/sponsorship) (en anglais). Et si vous aimez jouer les copilotes, même depuis le canapé, [le T-shirt de l'équipe](/fr/shop) aide à payer les kilomètres :
+Comment nous comptons y arriver avec un Pajero de 1989, c'est dans [Objectif Dakar](/fr/news/route-vers-le-dakar-2028). Et si vous aimez jouer les copilotes, même depuis le canapé, [le T-shirt de l'équipe](/fr/shop) aide à payer les kilomètres :
 
 {{product:camiseta-racing-culture-acm}}

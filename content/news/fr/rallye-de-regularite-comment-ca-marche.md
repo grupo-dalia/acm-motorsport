@@ -142,7 +142,7 @@ Dans l'épisode 6, on a fait 770 km jusqu'à Salou pour s'entraîner à la régu
 
 ## Pourquoi commencer par là
 
-La régularité oblige à connaître sa voiture au millimètre et à travailler en équipe sous pression. C'est la meilleure école avant de passer au rallye-raid, où la navigation fait tout. C'est pour ça que la feuille de route d'Objetivo Dakar commence ici : **2026 Offroad Classic Cup, 2027 CERTT (championnat d'Espagne de tout-terrain) et Rallye du Maroc, 2028 Dakar**. Le plan complet est sur la [page Objective Dakar](/en/sponsorship) (en anglais).
+La régularité oblige à connaître sa voiture au millimètre et à travailler en équipe sous pression. C'est la meilleure école avant de passer au rallye-raid, où la navigation fait tout. C'est pour ça que la feuille de route d'Objetivo Dakar commence ici : **2026 Offroad Classic Cup, 2027 CERTT (championnat d'Espagne de tout-terrain) et Rallye du Maroc, 2028 Dakar**. Le plan complet est dans [notre feuille de route jusqu’en 2028](/fr/news/route-vers-le-dakar-2028).
 
 Si le projet vous plaît, [le t-shirt de l'équipe](/fr/shop) est la meilleure façon de monter à bord avec nous.
 
