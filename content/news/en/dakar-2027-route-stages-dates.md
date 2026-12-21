@@ -4,7 +4,7 @@ summary: "The 2027 Dakar starts in the Algarve on 9 January and finishes in Marr
 seoTitle: "Dakar 2027 route: stages, dates and distances"
 seoDescription: "Dakar 2027 route, stage by stage: from the Algarve on 9 January to Marrakech on the 23rd. Dates, distances, rest day and why it isn't in Saudi Arabia."
 date: 2026-11-02
-updated: 2026-12-16
+updated: 2026-12-21
 image: "/media/certt-2024-tierra-roja-2.jpg"
 imageAlt: "ACM Motorsport's Mitsubishi Pajero MK1 on a red dirt track"
 category: rally-raid
@@ -12,12 +12,16 @@ translationOf: dakar-2027-portugal-marruecos
 tags: [dakar, dakar 2027, route, portugal, morocco]
 faq:
   - q: "What is the route of the 2027 Dakar Rally?"
-    a: "It starts in Loulé-Faro, in Portugal's Algarve, crosses by ferry to Nador and runs through Bouârfa, Zagora, Agadir and Smara before finishing in Marrakech. It covers 7,824 km, 4,341 of them timed."
+    a: "It starts in Portimão, in Portugal's Algarve, crosses by ferry to Nador and runs through Bouârfa, Zagora, Agadir and Smara before finishing in Marrakech. It covers 7,824 km, 4,341 of them timed."
   - q: "When does the 2027 Dakar start and finish?"
     a: "The prologue is on Saturday 9 January 2027 and the last stage is on Saturday 23 January. The rest day is Sunday 17 January in Agadir."
   - q: "Why is the 2027 Dakar not in Saudi Arabia?"
     a: "For security reasons linked to the conflict in the region. The organisers plan to go back to Saudi Arabia in 2028 for the 50th edition."
 sources:
+  - title: "AutoSport · Organização do Dakar 2027 divulga guia para espectadores em Portugal e Marrocos (10/12/2026)"
+    url: "https://www.autosport.pt/todooterreno/organizacao-do-dakar-2027-divulga-guia-para-espectadores-em-portugal-e-marrocos/"
+  - title: "MotoSport · Dakar 2027: partida passa do Estádio Algarve para Portimão (6/12/2026)"
+    url: "https://www.motosport.com.pt/tt/dakar-2027-partida-passa-do-estadio-algarve-para-portimao/"
   - title: "RACER · Dakar Rally set for Portugal-to-Morocco route in 2027"
     url: "https://racer.com/2026/10/30/dakar-rally-set-for-portugal-to-morocco-route-in-2027"
   - title: "Cycle News · Dakar Rally Confirms 2027 Route"
@@ -37,19 +41,19 @@ New to it? Start with [what the Dakar is and how it works](/en/news/what-is-the-
 ## Key facts
 
 - **Dates:** 9 to 23 January 2027. In early December the calendar was still waiting for final approval from the FIA World Motor Sport Council.
-- **Start and finish:** Loulé-Faro, in the Algarve, to Marrakech.
+- **Start and finish:** Portimão, in the Algarve, to Marrakech.
 - **Distance:** 7,824 km, of which **4,341 km are timed**.
 - **Format:** a prologue and 12 stages, most of them with 350 to 500 km against the clock.
-- **Scrutineering:** 6 to 8 January in Loulé-Faro.
+- **Scrutineering:** 6 to 8 January in Portimão.
 - **Entries:** around 350, according to race director David Castera.
 
 ## The route, stage by stage
 
 | Date | Stage | Route | Total km | Timed km |
 |---|---|---|---|---|
-| 9 Jan | Prologue | Loulé > Loulé | 129 | 29 |
-| 10 Jan | 1 | Loulé > Loulé | 300 | 100 |
-| 11 Jan | Transfer | Loulé > Bouârfa | – | – |
+| 9 Jan | Prologue | Portimão (Algarve) | – | 29 |
+| 10 Jan | 1 | Portimão (Algarve) | – | 100 |
+| 11 Jan | Transfer | Portimão > Bouârfa | – | – |
 | 12 Jan | 2 | Bouârfa > Bouârfa | 490 | 390 |
 | 13 Jan | 3 | Bouârfa > Bouârfa | 490 | 410 |
 | 14 Jan | 4 | Bouârfa > Zagora | 750 | 490 |
@@ -62,6 +66,8 @@ New to it? Start with [what the Dakar is and how it works](/en/news/what-is-the-
 | 21 Jan | 10 | Smara > Smara | 560 | 470 |
 | 22 Jan | 11 | Smara > Marrakech | 1,035 | 455 |
 | 23 Jan | 12 | Marrakech > Marrakech | 240 | 22 |
+
+*Portimão replaces Loulé-Faro as the base. Timed distances for the prologue and stage 1 are those of the route as presented; some outlets already quote 24 and 110 km from the regulations. The total with liaisons from Portimão hasn't been published.*
 
 This is the route presented at the end of October, so details can still change.
 

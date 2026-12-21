@@ -4,6 +4,7 @@ summary: "El rally más duro del mundo, explicado para quien nunca lo ha seguido
 seoTitle: "Cuándo empieza el Dakar 2027 (9 de enero) y qué es el Dakar"
 seoDescription: "El Dakar 2027 empieza el 9 de enero en el Algarve y acaba el 23 en Marrakech. Qué es el Rally Dakar, cómo funciona, categorías, fechas y dónde verlo."
 date: 2026-11-24
+updated: 2026-12-21
 image: "/media/pajero-polvo-garrotxa.jpg"
 imageAlt: "El Mitsubishi Pajero MK1 de ACM Motorsport levantando polvo en un tramo de tierra"
 category: rally-raid
@@ -17,7 +18,7 @@ faq:
   - q: "¿Cuándo empieza el Dakar 2027?"
     a: "El 9 de enero de 2027 con el prólogo en el Algarve (Portugal). Las verificaciones son del 6 al 8 de enero y la última etapa llega a Marrakech el 23 de enero."
   - q: "¿Dónde se corre el Dakar 2027?"
-    a: "En Portugal y Marruecos. Sale de Loulé-Faro, en el Algarve, cruza en barco hasta Nador y el resto de etapas se disputan en Marruecos hasta Marrakech."
+    a: "En Portugal y Marruecos. Sale de Portimão, en el Algarve, cruza en barco hasta Nador y el resto de etapas se disputan en Marruecos hasta Marrakech."
   - q: "¿Cuánto dura el Dakar?"
     a: "Unas dos semanas. En 2027 son un prólogo y 12 etapas, con un día de descanso en Agadir el 17 de enero. En total, 7.824 km, de ellos 4.341 cronometrados."
   - q: "¿Por qué se llama Dakar si no se corre en Dakar?"
@@ -25,6 +26,10 @@ faq:
   - q: "¿Dónde se puede ver el Dakar 2027?"
     a: "En España, RTVE lo emitirá por Teledeporte y RTVE Play. Y como sale del Algarve, también se puede ver en persona a pocas horas en coche desde el sur de España."
 sources:
+  - title: "AutoSport · Organização do Dakar 2027 divulga guia para espectadores em Portugal e Marrocos (10/12/2026)"
+    url: "https://www.autosport.pt/todooterreno/organizacao-do-dakar-2027-divulga-guia-para-espectadores-em-portugal-e-marrocos/"
+  - title: "MotoSport · Dakar 2027: partida passa do Estádio Algarve para Portimão (6/12/2026)"
+    url: "https://www.motosport.com.pt/tt/dakar-2027-partida-passa-do-estadio-algarve-para-portimao/"
   - title: "Infobae (EFE) · El director del Dakar considera que el de Marruecos será «más duro que en Arabia Saudí»"
     url: "https://www.infobae.com/espana/agencias/2026/10/31/el-director-del-dakar-considera-que-el-de-marruecos-sera-mas-duro-que-en-arabia-saudi/"
   - title: "Moto1Pro · El Dakar 2027 se traslada a Portugal y Marruecos con un recorrido de 7.824 kilómetros"
@@ -45,7 +50,7 @@ Cada etapa tiene una parte cronometrada, la **especial**, y enlaces por carreter
 
 ## Cuándo empieza el Dakar 2027
 
-- **Verificaciones:** del 6 al 8 de enero en el Estadio do Algarve.
+- **Verificaciones:** del 6 al 8 de enero en el autódromo de Portimão.
 - **Prólogo:** sábado **9 de enero de 2027**, en el Algarve (Portugal).
 - **Etapa 1:** 10 de enero, también en Portugal.
 - **Barco a Marruecos:** 11 de enero, hasta Nador.

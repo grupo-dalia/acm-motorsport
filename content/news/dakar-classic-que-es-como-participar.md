@@ -4,6 +4,7 @@ summary: "La categoría de clásicos del Dakar no va de correr más, sino de ir 
 seoTitle: "Dakar Classic: qué es, qué coches entran y cómo participar"
 seoDescription: "Qué es el Dakar Classic, qué coches pueden correr, cómo funciona la regularidad en el desierto y qué hace falta para inscribirse. Explicado sin rodeos."
 date: 2026-10-29
+updated: 2026-12-21
 image: "/media/garrotxa-vadeo.jpg"
 imageAlt: "El Pajero de 1989 cruzando un vado en el Clàssic Raid La Garrotxa"
 category: rally-raid
@@ -51,3 +52,7 @@ Nuestro Mitsubishi Pajero MK1 es de **1989**: encaja de lleno en la época del C
 Si te preguntas qué es exactamente un rally de regularidad, aquí lo explicamos desde cero: [qué es un rally de regularidad](/noticias/que-es-un-rally-de-regularidad). Y si quieres ver cómo se prepara el coche, está todo en [Objetivo Dakar](/objetivo-dakar).
 
 {{video:QQJvq4OI-Iw}}
+
+La otra forma de subirse a este coche es la camiseta del equipo, de [nuestra tienda](/tienda):
+
+{{product:camiseta-racing-culture-acm}}

@@ -4,15 +4,17 @@ summary: "La Dakar 2027 si corre dal 9 al 23 gennaio tra Portogallo e Marocco. D
 seoTitle: "Dakar 2027: dove vederla, programma e tappe"
 seoDescription: "Dakar 2027, dal 9 al 23 gennaio tra Portogallo e Marocco: dove vederla in TV e online, le 12 tappe giorno per giorno, Alonso e come vederla dal vivo."
 date: 2026-11-16
-updated: 2026-12-12
+updated: 2026-12-21
 image: "/media/pajero-atardecer.jpg"
 imageAlt: "Il Mitsubishi Pajero MK1 di ACM Motorsport su una pista di montagna al tramonto"
 category: rally-raid
 translationOf: ver-el-dakar-2027-en-directo-desde-espana
 tags: [dakar, dakar 2027, vedere la dakar, marocco, portogallo, tv]
 faq:
+  - q: "Dove vedere la Dakar 2027 in Algarve?"
+    a: "Dal 6 all'8 gennaio ci sono sessioni di autografi all'autodromo di Portimão e il 9 gennaio podio e sfilata di partenza alla Marina di Vilamoura. Le zone per il pubblico sulle speciali vengono pubblicate il 5 gennaio."
   - q: "Quando inizia e finisce la Dakar 2027?"
-    a: "Il prologo è sabato 9 gennaio 2027 a Loulé (Algarve, Portogallo) e l'ultima tappa si corre sabato 23 gennaio a Marrakech. Il giorno di riposo è domenica 17 ad Agadir."
+    a: "Il prologo è sabato 9 gennaio 2027 a Portimão (Algarve, Portogallo) e l'ultima tappa si corre sabato 23 gennaio a Marrakech. Il giorno di riposo è domenica 17 ad Agadir."
   - q: "Dove vedere la Dakar 2027?"
     a: "Red Bull TV trasmette la copertura della Dakar sulla sua app e sul sito, e i canali ufficiali della Dakar pubblicano sintesi quotidiane. Gli orari TV del 2027 non sono ancora stati pubblicati."
   - q: "Dove si corre la Dakar 2027?"
@@ -20,6 +22,10 @@ faq:
   - q: "Fernando Alonso corre la Dakar 2027?"
     a: "Sì. Aston Martin lo ha confermato il 17 novembre 2026: guida la Dreadnought preparata da Prodrive con Marc Coma come copilota, insieme a Sébastien Loeb e Lucas Moraes."
 sources:
+  - title: "AutoSport · Organização do Dakar 2027 divulga guia para espectadores em Portugal e Marrocos (10/12/2026)"
+    url: "https://www.autosport.pt/todooterreno/organizacao-do-dakar-2027-divulga-guia-para-espectadores-em-portugal-e-marrocos/"
+  - title: "MotoSport · Dakar 2027: partida passa do Estádio Algarve para Portimão (6/12/2026)"
+    url: "https://www.motosport.com.pt/tt/dakar-2027-partida-passa-do-estadio-algarve-para-portimao/"
   - title: "AutoGuide · Dakar Relocates to Portugal and Morocco for 2027"
     url: "https://www.autoguide.com/auto/dakar-relocates-to-portugal-and-morocco-for-2027-44641459"
   - title: "Red Bull · Rallye Dakar 2027"
@@ -36,11 +42,11 @@ Corriamo con un Mitsubishi Pajero del 1989 con la Dakar come obiettivo, quindi s
 
 | Data | Tappa | Percorso | Km totali | Km cronometrati |
 |---|---|---|---|---|
-| 5 gen | — | Apre il parco assistenza a Loulé-Faro | — | — |
-| 6-8 gen | — | Verifiche all'Estádio Algarve | — | — |
-| 9 gen | Prologo | Loulé > Loulé | 129 | 29 |
-| 10 gen | 1 | Loulé > Loulé | 300 | 100 |
-| 11 gen | Trasferimento | Loulé > Bouârfa (traghetto per Nador) | — | — |
+| 5 gen | — | Apre il parco assistenza a Portimão | — | — |
+| 6-8 gen | — | Verifiche e autografi all'autodromo di Portimão | — | — |
+| 9 gen | Prologo | Portimão (Algarve) | — | 29 |
+| 10 gen | 1 | Portimão (Algarve) | — | 100 |
+| 11 gen | Trasferimento | Portimão > Bouârfa (traghetto per Nador) | — | — |
 | 12 gen | 2 | Bouârfa > Bouârfa | 490 | 390 |
 | 13 gen | 3 | Bouârfa > Bouârfa | 490 | 410 |
 | 14 gen | 4 | Bouârfa > Zagora | 750 | 490 |
@@ -54,6 +60,8 @@ Corriamo con un Mitsubishi Pajero del 1989 con la Dakar come obiettivo, quindi s
 | 22 gen | 11 | Smara > Marrakech | 1.035 | 455 |
 | 23 gen | 12 | Marrakech > Marrakech (arrivo) | 240 | 22 |
 
+*Portimão sostituisce Loulé-Faro come base. I chilometri cronometrati di prologo e tappa 1 sono quelli del percorso presentato; alcuni media citano già 24 e 110 km dal regolamento. Il totale con i trasferimenti da Portimão non è pubblicato.*
+
 Il percorso totale è di 7.824 km, 4.341 cronometrati. Le tappe 8 e 9 sono la maratona: gli equipaggi dormono in un rifugio senza assistenza. La tappa 11 è il mostro, oltre mille chilometri da Smara a Marrakech. Trovi tutto nel [percorso della Dakar 2027, tappa per tappa](/it/news/dakar-2027-percorso-tappe-date).
 
 ## Dove vederla in TV e online
@@ -64,19 +72,34 @@ Il percorso totale è di 7.824 km, 4.341 cronometrati. Le tappe 8 e 9 sono la ma
 
 Gli orari del 2027 non sono ancora pubblicati. Li aggiungeremo qui appena usciranno.
 
+Due settimane di sintesi a gennaio chiedono una coperta o una felpa. Questa è la nostra, e ognuna spinge il Pajero un po' più vicino alla Dakar. Il resto è [nel negozio](/it/shop):
+
+{{product:sudadera-racing-culture-acm}}
+
 ## I nomi da seguire
 
 Il nome di punta del 2027 è **Fernando Alonso**. Il due volte campione di F1 torna alla Dakar sette anni dopo il debutto, con l'Aston Martin Dreadnought preparata da Prodrive e **Marc Coma**, cinque volte vincitore della Dakar in moto, come copilota. I compagni di squadra sono **Sébastien Loeb** e **Lucas Moraes**.
 
 ## Dal vivo: l'Algarve
 
-Dal 5 al 10 gennaio tutta la carovana è in Portogallo, tra **Loulé e Faro**, con l'**Estádio Algarve** per la cerimonia di partenza. Prologo e tappa 1 si corrono tra Algarve e Baixo Alentejo. I giorni delle verifiche sono di solito i migliori per vedere le auto da vicino. L'accesso del pubblico non è ancora stato annunciato: controlla il sito ufficiale della Dakar prima di partire.
+**Attenzione, la base è cambiata.** L'organizzazione ha spostato paddock e verifiche dall'Estádio Algarve (Loulé-Faro) all'**Autódromo Internacional do Algarve, a Portimão**, per il numero di iscritti. Le date restano le stesse.
+
+Ecco cosa ha annunciato l'organizzazione per il pubblico, secondo AutoSport:
+
+- **6, 7 e 8 gennaio, sessioni di autografi** all'autodromo di Portimão, accanto alle verifiche. Il punto esatto e gli orari dei piloti sono ancora da annunciare.
+- **9 gennaio, podio e sfilata di partenza** alla **Marina di Vilamoura** (Loulé). Le prime squadre passano dalle 9:00 e i principali concorrenti tra le 12:30 e le 15:00, ora portoghese (un'ora in più in Italia).
+- **Zone per il pubblico in Portogallo:** pubblicate il **5 gennaio**.
+- **I bivacchi non si visitano:** nessuno sarà aperto agli spettatori, per motivi di sicurezza.
+
+Non è stata annunciata nessuna vendita di biglietti. Se qualcuno ti offre un "accesso alla Dakar" a pagamento, aspetta la conferma dell'organizzazione. E per l'hotel guarda Portimão o Vilamoura, non lo stadio.
 
 ![ACM Motorsport Pajero](/media/selva-control.jpg)
 
 ## Dal vivo: il Marocco
 
 È l'esperienza vera, e quella che richiede più preparazione. Le prime tappe girano intorno a **Bouârfa** e **Zagora**, poi la gara scende verso Agadir e Smara prima di arrivare a Marrakech. Se vai per conto tuo, ragiona come una squadra di assistenza: mezzo affidabile, autonomia di carburante e acqua, ruote di scorta e navigazione senza campo. E rispetta le zone di sicurezza.
+
+Le zone per il pubblico in Marocco vengono annunciate **48 ore prima di ogni tappa**, sul sito e sui social della Dakar.
 
 ## Perché ci interessa
 

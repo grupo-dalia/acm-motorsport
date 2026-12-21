@@ -4,7 +4,7 @@ summary: "A Santana leva dois carros e quatro espanhóis ao Dakar 2027: Cristina
 seoTitle: "Santana no Dakar 2027: Cristina Gutiérrez e as irmãs Plaza"
 seoDescription: "A Santana leva dois carros ao Dakar 2027: Cristina Gutiérrez e Marc Solà, com o número 211 num T1+, e as irmãs Plaza num híbrido plug-in. Calleja não corre."
 date: 2026-11-30
-updated: 2026-12-20
+updated: 2026-12-21
 image: "/media/jaen-mar-de-olivos-2024-salida.jpg"
 imageAlt: "O Mitsubishi Pajero da ACM Motorsport no pódio de partida do Rally Jaén Mar de Olivos, de noite, com uma bandeira de Espanha"
 category: rally-raid
@@ -65,7 +65,7 @@ Calleja não sai do projeto: continua ligado à Santana Racing Team, num novo pa
 
 ## Quando se corre
 
-O Dakar 2027 parte a **9 de janeiro de Loulé** (Algarve) e termina a **23 de janeiro em Marraquexe**, com **um prólogo e 12 etapas**. O percurso completo está em [o percurso do Dakar 2027](/pt/news/dakar-2027-percurso-etapas-datas), e se quiseres ir ver, aqui tens [como ver o Dakar 2027](/pt/news/como-ver-o-dakar-2027).
+O Dakar 2027 parte a **9 de janeiro de Portimão** (Algarve) e termina a **23 de janeiro em Marraquexe**, com **um prólogo e 12 etapas**. O percurso completo está em [o percurso do Dakar 2027](/pt/news/dakar-2027-percurso-etapas-datas), e se quiseres ir ver, aqui tens [como ver o Dakar 2027](/pt/news/como-ver-o-dakar-2027).
 
 Com a Santana, Alonso com a Aston Martin ([contámos aqui](/pt/news/fernando-alonso-dakar-2027)) e a corrida a começar em Portugal, este vai ser o Dakar mais ibérico em muito tempo.
 

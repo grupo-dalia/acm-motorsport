@@ -4,7 +4,7 @@ summary: "La gara più dura del mondo spiegata a chi non l'ha mai seguita: cos'�
 seoTitle: "Quando inizia la Dakar 2027 (9 gennaio) e cos'è la Dakar"
 seoDescription: "La Dakar 2027 parte il 9 gennaio dall'Algarve e arriva il 23 a Marrakech. Cos'è il Rally Dakar, come funziona, categorie, date e dove vederla."
 date: 2026-11-24
-updated: 2026-12-12
+updated: 2026-12-21
 image: "/media/pajero-polvo-garrotxa.jpg"
 imageAlt: "Il Mitsubishi Pajero MK1 di ACM Motorsport che alza polvere su una prova sterrata"
 category: rally-raid
@@ -27,7 +27,7 @@ Se hai mai visto in TV un camion volare sopra una duna chiedendoti cosa fosse, e
 
 ## Quando inizia la Dakar 2027
 
-- **Verifiche:** dal 6 all'8 gennaio all'Estádio Algarve.
+- **Verifiche:** dal 6 all'8 gennaio all'autodromo di Portimão.
 - **Prologo:** sabato **9 gennaio 2027**, in Algarve (Portogallo).
 - **Tappa 1:** 10 gennaio, in Portogallo.
 - **Traghetto per il Marocco:** 11 gennaio, fino a Nador.

@@ -2,14 +2,18 @@
 title: "Ver el Dakar 2027 en directo desde España: en el Algarve, en Marruecos o por la tele"
 summary: "El Dakar 2027 sale a tiro de coche desde España. Dónde y cuándo verlo en Portugal, qué pasa con el paso por Andalucía, cómo seguirlo en Marruecos y en qué canal."
 seoTitle: "Dónde ver el Dakar 2027: TV, horarios y etapas día a día"
-seoDescription: "Dónde ver el Dakar 2027 (9-23 enero): Teledeporte y RTVE Play, etapas día a día con kilómetros, Alonso con Aston Martin y cómo verlo en Portugal o Marruecos."
+seoDescription: "Dónde ver el Dakar 2027 (9-23 enero): Teledeporte y RTVE Play, autógrafos en Portimão, salida en Vilamoura, etapas día a día y Alonso con Aston Martin."
 date: 2026-11-16
-updated: 2026-12-11
+updated: 2026-12-21
 image: "/media/pajero-atardecer.jpg"
 imageAlt: "El Mitsubishi Pajero MK1 de ACM Motorsport aparcado en una pista de montaña al atardecer"
 category: rally-raid
 tags: [dakar, dakar 2027, ver el dakar, portugal, marruecos, televisión]
 sources:
+  - title: "AutoSport · Organização do Dakar 2027 divulga guia para espectadores em Portugal e Marrocos (10/12/2026)"
+    url: "https://www.autosport.pt/todooterreno/organizacao-do-dakar-2027-divulga-guia-para-espectadores-em-portugal-e-marrocos/"
+  - title: "MotoSport · Dakar 2027: partida passa do Estádio Algarve para Portimão (6/12/2026)"
+    url: "https://www.motosport.com.pt/tt/dakar-2027-partida-passa-do-estadio-algarve-para-portimao/"
   - title: "AutoSport · Dakar 2027 em Portugal: Estádio Algarve (Loulé-Faro) entre 5 e 10 de janeiro"
     url: "https://www.autosport.pt/todooterreno/dakar-2027-em-portugal-estadio-algarve-loule-faro-entre-5-e-10-de-janeiro/"
   - title: "Away (IOL) · 20 anos depois, Portugal volta a receber o Rally Dakar"
@@ -27,8 +31,10 @@ sources:
   - title: "Autosport · Alonso, Loeb join Aston Martin for 2027 Dakar Rally"
     url: "https://www.autosport.com/dakar/news/alonso-loeb-join-aston-martin-for-2027-dakar-rally/10875003/"
 faq:
+  - q: "¿Dónde se puede ver el Dakar 2027 en el Algarve?"
+    a: "Del 6 al 8 de enero hay firmas de autógrafos en el autódromo de Portimão, y el 9 de enero, podio y desfile de salida en la Marina de Vilamoura. Las zonas de público de los tramos se publican el 5 de enero."
   - q: "¿Cuándo empieza y acaba el Dakar 2027?"
-    a: "El prólogo es el sábado 9 de enero de 2027 en Loulé (Algarve, Portugal) y la última etapa se corre el sábado 23 de enero en Marrakech. El día de descanso es el domingo 17 en Agadir."
+    a: "El prólogo es el sábado 9 de enero de 2027 en Portimão (Algarve, Portugal) y la última etapa se corre el sábado 23 de enero en Marrakech. El día de descanso es el domingo 17 en Agadir."
   - q: "¿Dónde se puede ver el Dakar 2027 gratis en España?"
     a: "RTVE ha anunciado que lo emitirá en Teledeporte y RTVE Play, que son gratis. En ediciones anteriores había un resumen cada noche de cada etapa."
   - q: "¿El Dakar 2027 pasa por España?"
@@ -47,11 +53,11 @@ Si solo te quedas con una tabla, que sea esta:
 
 | Fecha | Etapa | Recorrido | Km totales | Km cronometrados |
 |---|---|---|---|---|
-| 5 ene | — | Abre el parque de asistencias en Loulé-Faro | — | — |
-| 6-8 ene | — | Verificaciones en el Estádio Algarve | — | — |
-| Sáb 9 ene | Prólogo | Loulé > Loulé | 129 | 29 |
-| Dom 10 ene | Etapa 1 | Loulé > Loulé | 300 | 100 |
-| Lun 11 ene | Enlace | Loulé > Bouârfa (barco a Nador) | — | — |
+| 5 ene | — | Abre el parque de asistencias en Portimão | — | — |
+| 6-8 ene | — | Verificaciones y autógrafos en el autódromo de Portimão | — | — |
+| Sáb 9 ene | Prólogo | Portimão (Algarve) | — | 29 |
+| Dom 10 ene | Etapa 1 | Portimão (Algarve) | — | 100 |
+| Lun 11 ene | Enlace | Portimão > Bouârfa (barco a Nador) | — | — |
 | Mar 12 ene | Etapa 2 | Bouârfa > Bouârfa | 490 | 390 |
 | Mié 13 ene | Etapa 3 | Bouârfa > Bouârfa | 490 | 410 |
 | Jue 14 ene | Etapa 4 | Bouârfa > Zagora | 750 | 490 |
@@ -65,15 +71,24 @@ Si solo te quedas con una tabla, que sea esta:
 | Vie 22 ene | Etapa 11 | Smara > Marrakech | 1.035 | 455 |
 | Sáb 23 ene | Etapa 12 | Marrakech > Marrakech (meta) | 240 | 22 |
 
+*Portimão sustituye a Loulé-Faro como base. Los kilómetros cronometrados del prólogo y la etapa 1 son los del recorrido presentado; hay medios que ya citan 24 y 110 km del reglamento. El total con enlaces desde Portimão no está publicado.*
+
 Las etapas 8 y 9 son la maratón: los coches duermen en un refugio sin su equipo de asistencia y se apañan con lo que llevan encima. Y la 11 es la más larga, más de mil kilómetros de Smara a Marrakech.
 
 El recorrido total son 7.824 km, de ellos 4.341 cronometrados. Las fechas aún dependen del visto bueno del Consejo Mundial de la FIA, así que conviene no cerrar hoteles sin margen para cambiar.
 
 ## Opción 1: el Algarve, lo más fácil
 
-Es la que menos complicaciones tiene. Del 5 al 10 de enero la caravana entera está en Portugal, con el centro de operaciones entre **Loulé y Faro** y el **Estádio Algarve** como escenario de la ceremonia de salida. El prólogo y la primera etapa se corren por el Algarve y el Baixo Alentejo.
+Es la que menos complicaciones tiene, pero **ojo si leíste esta guía en noviembre: la base ha cambiado**. La organización ha movido el parque y las verificaciones del Estádio Algarve (Loulé-Faro) al **Autódromo Internacional do Algarve, en Portimão**, por el número de inscritos. Las fechas son las mismas.
 
-Los días de verificaciones suelen ser los mejores para ver los coches parados, de cerca y sin prisas. Lo que todavía no hay publicado es cómo será el acceso del público, si habrá zona de aficionados o si la entrada será libre. Antes de ir, toca mirar la web oficial y la del Automóvel Club de Portugal.
+Esto es lo que la organización ha contado para el público, según AutoSport:
+
+- **6, 7 y 8 de enero, firmas de autógrafos** en el autódromo de Portimão, junto a las verificaciones. El sitio exacto y las horas de cada piloto están por anunciar.
+- **9 de enero, podio y desfile de salida** en la **Marina de Vilamoura** (Loulé). Los primeros equipos pasan desde las 9:00 y los principales, entre las 12:30 y las 15:00, hora portuguesa (una más en la España peninsular).
+- **Zonas de público de Portugal:** se publican el **5 de enero**.
+- **El campamento no se visita:** ninguno estará abierto a espectadores, por seguridad.
+
+No hay venta de entradas anunciada. Si alguien te ofrece un "acceso al Dakar" de pago, espera a que lo confirme la organización. Y si buscas hotel, mira Portimão o Vilamoura, no el estadio.
 
 ![El Pajero entrando en un control de un rally con un comisario dándole paso](/media/selva-control.jpg)
 
@@ -93,6 +108,8 @@ Hay agencias españolas que ya venden viajes para seguir las primeras etapas en 
 
 Si vas por libre, piensa como un equipo de asistencia: coche fiable, autonomía de combustible y agua, ruedas de repuesto y algo con lo que navegar sin cobertura. Y respeta las zonas de seguridad. Ver un prototipo lanzado por una pista está muy bien, pero desde lejos.
 
+Las zonas de público de Marruecos las anuncia la organización **48 horas antes de cada etapa**, en su web y en sus redes.
+
 ![Arco de salida de un rally con el Pajero de ACM Motorsport en la carpa de verificaciones](/media/garrotxa-arco-salida.jpg)
 
 *Verificaciones en La Garrotxa. Si vas al Algarve, estos son los días para ver los coches de cerca.*
@@ -100,6 +117,10 @@ Si vas por libre, piensa como un equipo de asistencia: coche fiable, autonomía 
 ## Opción 4: desde el sofá
 
 **RTVE** ha anunciado que lo emitirá por **Teledeporte** y **RTVE Play**, gratis. En ediciones anteriores había un resumen largo de cada etapa todas las noches, normalmente entre las 20:30 y las 22:00, y luego se podía ver bajo demanda en RTVE Play. Los horarios de 2027 todavía no están publicados; cuando salgan, los ponemos aquí.
+
+Quince noches de resúmenes en enero piden manta o sudadera. La nuestra es esta, y cada una empuja el Pajero un poco más hacia el Dakar. Hay más en [la tienda](/tienda):
+
+{{product:sudadera-racing-culture-acm}}
 
 ## Los españoles a los que seguir
 

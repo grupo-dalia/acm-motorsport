@@ -4,7 +4,7 @@ summary: "João Ferreira leva o 240, Maria Gameiro o 254 e Alonso o 214. A lista
 seoTitle: "Dakar 2027: lista de inscritos e números dos carros"
 seoDescription: "Lista de inscritos do Dakar 2027: os 64 carros Ultimate com número, piloto, copiloto e marca, e todos os portugueses e brasileiros da categoria."
 date: 2026-12-07
-updated: 2026-12-17
+updated: 2026-12-21
 image: "/media/garrotxa-dorsal-16.jpg"
 imageAlt: "Andrés Cubero a colar o número 16 na porta do Mitsubishi Pajero preto da ACM Motorsport"
 category: rally-raid
@@ -42,7 +42,7 @@ Nós colamos números de papel na porta de um Pajero de 1989, com fita e à pres
 | 245 | Pedro Gonçalves | Nuno Sousa | Toyota Hilux IMT Evo |
 | 254 | Maria Gameiro | Rosa Romero | Mini JCW Rally 3.0D |
 
-São **quatro pilotos portugueses** na categoria, e começam a correr em casa: o prólogo e a primeira etapa são em Loulé.
+São **quatro pilotos portugueses** na categoria, e começam a correr em casa: o prólogo e a primeira etapa são no Algarve, com base em Portimão.
 
 ## Os favoritos
 

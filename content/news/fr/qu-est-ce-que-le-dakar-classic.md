@@ -4,7 +4,7 @@ summary: "Depuis 2021, un autre Dakar se court à côté des prototypes : le Dak
 seoTitle: "Le Dakar Classic : règles, voitures et inscription"
 seoDescription: "Le Dakar Classic expliqué : régularité et navigation pour autos et camions d'avant 2000, sur son parcours. Quelles voitures et pourquoi il convient aux privés."
 date: 2026-10-29
-updated: 2026-12-20
+updated: 2026-12-21
 image: "/media/garrotxa-vadeo.jpg"
 imageAlt: "Le Pajero d'ACM Motorsport traversant une rivière au Rally de La Garrotxa"
 category: rally-raid
@@ -39,3 +39,7 @@ Notre Pajero MK1 date de **1989**, en plein dans l'époque du Classic, et la ré
 {{video:QQJvq4OI-Iw}}
 
 Envie d'en faire partie ? [Sponsorise la route du Dakar](/en/sponsorship).
+
+L'autre façon de monter à bord, c'est le t-shirt de l'équipe, dans [notre boutique](/fr/shop) :
+
+{{product:camiseta-racing-culture-acm}}
