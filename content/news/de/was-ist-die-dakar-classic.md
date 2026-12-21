@@ -4,7 +4,7 @@ summary: "Seit 2021 läuft neben den Prototypen eine zweite Dakar: die Dakar Cla
 seoTitle: "Was ist die Dakar Classic? Regeln, Autos und Nennung"
 seoDescription: "Die Dakar Classic erklärt: Gleichmäßigkeit und Navigation für Autos und Lkw vor 2000 auf eigener Strecke. Welche Autos dürfen und warum sie Privatfahrern passt."
 date: 2026-10-29
-updated: 2026-12-20
+updated: 2026-12-21
 image: "/media/garrotxa-vadeo.jpg"
 imageAlt: "Der Pajero von ACM Motorsport durchquert einen Fluss bei der Rallye La Garrotxa"
 category: rally-raid
@@ -39,3 +39,7 @@ Unser Pajero MK1 ist von **1989**, mitten in der Classic-Epoche, und Gleichmäß
 {{video:QQJvq4OI-Iw}}
 
 Du willst dabei sein? [Unterstütze den Weg zur Dakar](/en/sponsorship).
+
+Der andere Weg an Bord ist das Team-T-Shirt aus [unserem Shop](/de/shop):
+
+{{product:camiseta-racing-culture-acm}}

@@ -4,7 +4,7 @@ summary: "Er gewann 1985 die Dakar und ist heute ein günstiger, robuster Klassi
 seoTitle: "Mitsubishi Pajero MK1 (1982-1991): Kaufberatung"
 seoDescription: "Der Mitsubishi Pajero der ersten Generation (L040): Motoren, Versionen, Schwachstellen und worauf du beim Kauf achten solltest. Von einem Team, das ihn fährt."
 date: 2026-10-30
-updated: 2026-12-12
+updated: 2026-12-21
 image: "/media/garrotxa-pajero-tramo.jpg"
 imageAlt: "Der Mitsubishi Pajero MK1 von 1989 von ACM Motorsport auf einer Rallye-Prüfung"
 category: taller
@@ -42,6 +42,10 @@ Alle haben **zuschaltbaren Allradantrieb** (Part-Time). Super Select kam erst mi
 | 4D56 | 2.5 turbodiesel |
 
 Der **4D56** hat einen **Zahnriemen**: Ohne Rechnung über den letzten Wechsel gleich nach dem Kauf tauschen.
+
+Wenn du schon einen hast oder kurz davor bist: Dieses T-Shirt trägt die technische Zeichnung eines klassischen fünftürigen 4x4. Es kommt aus [unserem Shop](/de/shop):
+
+{{product:camiseta-ficha-tecnica-4x4}}
 
 ## Worauf man beim Kauf achten sollte
 

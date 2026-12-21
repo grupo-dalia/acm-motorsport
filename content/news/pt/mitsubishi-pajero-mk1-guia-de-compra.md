@@ -4,7 +4,7 @@ summary: "Ganhou o Dakar em 1985 e hoje é um 4x4 clássico barato e duro. Os mo
 seoTitle: "Mitsubishi Pajero MK1 (1982-1991): guia de compra"
 seoDescription: "O Mitsubishi Pajero de primeira geração (L040): motores, versões, pontos fracos e o que verificar antes de comprar um. Por quem corre com ele."
 date: 2026-10-30
-updated: 2026-12-12
+updated: 2026-12-21
 image: "/media/garrotxa-pajero-tramo.jpg"
 imageAlt: "O Mitsubishi Pajero MK1 de 1989 da ACM Motorsport num troço de rali"
 category: taller
@@ -42,6 +42,10 @@ Todos têm **tração 4x4 engatável** (part-time). O Super Select chegou na seg
 | 4D56 | 2.5 turbodiesel |
 
 O **4D56** tem **correia de distribuição**: se não há fatura da última troca, troca-a ao comprar.
+
+Se já tens um, ou falta pouco, esta t-shirt leva o desenho técnico de um 4x4 clássico de cinco portas. É da [nossa loja](/pt/shop):
+
+{{product:camiseta-ficha-tecnica-4x4}}
 
 ## O que ver antes de comprar
 

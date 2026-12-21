@@ -4,7 +4,7 @@ summary: "Desde 2021 há outro Dakar a correr ao lado dos protótipos: o Dakar C
 seoTitle: "O que é o Dakar Classic? Regras, carros e inscrição"
 seoDescription: "O Dakar Classic explicado: regularidade e navegação para carros e camiões anteriores a 2000, com percurso próprio. Que carros entram e porque serve a privados."
 date: 2026-10-29
-updated: 2026-12-20
+updated: 2026-12-21
 image: "/media/garrotxa-vadeo.jpg"
 imageAlt: "O Pajero da ACM Motorsport a atravessar um rio no Rally de La Garrotxa"
 category: rally-raid
@@ -39,3 +39,7 @@ O nosso Pajero MK1 é de **1989**, em cheio na época do Classic, e a regularida
 {{video:QQJvq4OI-Iw}}
 
 Queres fazer parte? [Patrocina o caminho para o Dakar](/en/sponsorship).
+
+A outra forma de subir a bordo é a t-shirt da equipa, da [nossa loja](/pt/shop):
+
+{{product:camiseta-racing-culture-acm}}

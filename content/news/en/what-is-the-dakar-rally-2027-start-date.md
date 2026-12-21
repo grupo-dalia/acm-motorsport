@@ -4,7 +4,7 @@ summary: "The world's toughest rally explained for people who've never followed 
 seoTitle: "When does the Dakar 2027 start (9 January)? What is the Dakar"
 seoDescription: "The Dakar 2027 starts on 9 January in the Algarve and ends on the 23rd in Marrakech. What the Dakar Rally is, how it works, categories and dates."
 date: 2026-11-24
-updated: 2026-12-12
+updated: 2026-12-21
 image: "/media/pajero-polvo-garrotxa.jpg"
 imageAlt: "ACM Motorsport's Mitsubishi Pajero MK1 kicking up dust on a gravel stage"
 category: rally-raid
@@ -31,7 +31,7 @@ Each stage has a timed section, the **special**, plus road liaisons. All the tim
 
 ## When the Dakar 2027 starts
 
-- **Scrutineering:** 6 to 8 January at the Estádio Algarve.
+- **Scrutineering:** 6 to 8 January at the Portimão circuit.
 - **Prologue:** Saturday **9 January 2027**, in the Algarve (Portugal).
 - **Stage 1:** 10 January, also in Portugal.
 - **Ferry to Morocco:** 11 January, to Nador.

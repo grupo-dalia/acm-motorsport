@@ -4,7 +4,7 @@ summary: "It won the Dakar in 1985 and today it's a cheap, tough classic 4x4. Th
 seoTitle: "Pajero / Montero / Shogun MK1 (1982-91): buying guide"
 seoDescription: "First-generation Mitsubishi Pajero, Montero or Shogun (L040): engines, versions, weak points and what to check before buying one, from a team that races one."
 date: 2026-10-30
-updated: 2026-12-12
+updated: 2026-12-21
 image: "/media/garrotxa-pajero-tramo.jpg"
 imageAlt: "ACM Motorsport's 1989 Mitsubishi Pajero MK1 on a rally stage"
 category: taller
@@ -48,6 +48,10 @@ Every MK1 has **part-time 4WD**: you drive in rear-wheel drive and engage the fr
 | 4D56 | 2.5 turbodiesel |
 
 The **4D56** has a **timing belt**: if there's no invoice for the last change, plan to replace it right after buying. Exact engine availability depended on country and year, so always check the chassis number. Our free [4D56 workshop data](/en/manuals) has the torque settings and clearances.
+
+If you already own one, or nearly do, this T-shirt carries the technical drawing of a classic five-door 4x4. It's from [our shop](/en/shop):
+
+{{product:camiseta-ficha-tecnica-4x4}}
 
 ## What to check before buying
 

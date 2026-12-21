@@ -4,7 +4,7 @@ summary: "Das härteste Rennen der Welt erklärt für alle, die es noch nie verf
 seoTitle: "Wann startet die Dakar 2027 (9. Januar)? Was ist die Dakar"
 seoDescription: "Die Dakar 2027 startet am 9. Januar an der Algarve und endet am 23. in Marrakesch. Was die Rallye Dakar ist, wie sie funktioniert, Klassen und Termine."
 date: 2026-11-24
-updated: 2026-12-12
+updated: 2026-12-21
 image: "/media/pajero-polvo-garrotxa.jpg"
 imageAlt: "Der Mitsubishi Pajero MK1 von ACM Motorsport wirbelt auf einer Schotterprüfung Staub auf"
 category: rally-raid
@@ -27,7 +27,7 @@ Sie ist ein **Rallye-Raid**: ein Rennen von etwa zwei Wochen, bei dem man jeden 
 
 ## Wann die Dakar 2027 startet
 
-- **Abnahme:** 6. bis 8. Januar im Estádio Algarve.
+- **Abnahme:** 6. bis 8. Januar an der Rennstrecke in Portimão.
 - **Prolog:** Samstag, **9. Januar 2027**, an der Algarve (Portugal).
 - **Etappe 1:** 10. Januar, ebenfalls in Portugal.
 - **Fähre nach Marokko:** 11. Januar, bis Nador.

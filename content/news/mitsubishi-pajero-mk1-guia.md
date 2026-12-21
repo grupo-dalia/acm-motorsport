@@ -4,7 +4,7 @@ summary: "Ganó el Dakar en 1985 y hoy es un 4x4 clásico barato y duro. Los mot
 seoTitle: "Pajero MK1 / Montero (1982-1991): motores y guía de compra"
 seoDescription: "El Pajero de primera generación (Montero, L040): motores, versiones, puntos débiles y qué revisar antes de comprar uno. Contado por quien corre con él."
 date: 2026-10-30
-updated: 2026-11-24
+updated: 2026-12-21
 image: "/media/garrotxa-pajero-tramo.jpg"
 imageAlt: "El Mitsubishi Pajero MK1 de batalla larga de ACM Motorsport en tramo de tierra"
 category: taller
@@ -55,6 +55,10 @@ En España lo más habitual es encontrar los turbodiésel. El **4D56** es un mot
 ![Liberador de rueda AVM montado en el Pajero](/media/liberador-avm.jpg)
 
 *Los liberadores nos dieron un susto en carrera. Acabamos montando unos AVM.*
+
+Si ya tienes uno (o te falta poco), esta camiseta lleva el plano técnico de un 4x4 clásico de cinco puertas. Es de [nuestra tienda](/tienda):
+
+{{product:camiseta-ficha-tecnica-4x4}}
 
 ## Qué mirar antes de comprar
 

@@ -4,7 +4,7 @@ summary: "We fitted one to the roof of a rally Pajero: where to put it, how to m
 seoTitle: "How to install Starlink Mini in a car: step-by-step guide"
 seoDescription: "How to install Starlink Mini on a car, truck or 4x4 roof: where to mount it, routing the cable without leaks and 12V power. Tested on a Pajero: 290 Mbps."
 date: 2026-11-13
-updated: 2026-12-12
+updated: 2026-12-21
 youtubeId: "3aBYyv4A7fs"
 image: "/media/starlink-mini-pajero-instalacion.jpg"
 imageAlt: "Andrés holding the Starlink Mini dish and a drill next to the Mitsubishi Pajero"
@@ -96,7 +96,7 @@ With the dish on the roof and the car parked, before it had fully calibrated:
 | Ping | ~20 ms |
 | Power draw | 16 W |
 
-Running off the 12 V system of a 1989 car. It also works on the move: see our [Starlink Mini in-motion test](/noticias/starlink-mini-en-movimiento-prueba-real) (in Spanish).
+Running off the 12 V system of a 1989 car. It also works on the move: see our [Starlink Mini in-motion test](/en/news/starlink-mini-in-motion-test).
 
 ## Common mistakes
 
