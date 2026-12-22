@@ -6,7 +6,45 @@ dakar 2027 fechas · starlink mini coche · regalo para piloto de rally · camis
 camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en movimiento · ropa offroad camisetas · t-shirt 4x4 rallye ·
 4x4 T-Shirt Geschenk · camiseta sin plomo 98 · camiseta rally regalo · camiseta rally todoterreno · cómo leer un roadbook ·
 Starlink Mini 12V Auto · dorsales dakar 2027 · dakar 2027 entry list · Dakar 2027 Startnummern · liste engagés dakar 2027 · cómo leer un roadbook dakar · how to read a rally roadbook · qué es un rally de regularidad · rali de regularidade ·
-rallye de régularité · rally di regolarità · Gleichmäßigkeitsrallye · dakar 2027 portimão · dónde ver el dakar 2027 algarve.
+rallye de régularité · rally di regolarità · Gleichmäßigkeitsrallye · dakar 2027 portimão · dónde ver el dakar 2027 algarve · dakar 2027 almería puerto · requisitos para correr el dakar ·
+camiseta rally todoterreno.
+
+---
+
+## 2026-12-22 (martes) · el Dakar pasa por Andalucía y ya lo contamos; y los requisitos acaban en la tienda
+
+### Cómo vamos
+- **⚠️ Vercel sigue bloqueado** (noveno día): el último estado de main (21/12) es "Account is blocked". Nada de lo fusionado
+  desde el 14/12 está en la calle. Ningún correo de Vercel en 48 h.
+- **⚠️ Ventas (Stripe): sin datos por tercer día.** El conector sigue pidiendo reconexión. Gmail (48 h) sin avisos de pedido ni de
+  Printful: lo probable es 0.
+- **Gmail (48 h):** ni contactos de la web ni de la tienda. Patrocinio: HAZET contesta a Andrés (22/12) que ya tiene colaboraciones
+  cerradas; Andrés ha escrito al Hotel Encinar de Sotogrande (21/12). Metricool: aviso de límite del plan gratuito (21/12).
+- **Instagram (Metricool):** 21.451 (20/12) → **21.453** (21/12). Sin tocar nada (orden de Andrés).
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en camiseta rally todoterreno, t-shirt 4x4 rallye, requisitos para correr
+  el Dakar, Dakar 2027 Almería puerto, Dakar 2027 Startnummern ni rali de regularidade.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **[PR #97](https://github.com/grupo-dalia/acm-motorsport/pull/97) · "Dakar 2027 en Almería y Algeciras", fusionado, en 6 idiomas.**
+   Estaba aparcado desde ayer a la espera de Vercel. No tenía sentido seguir esperando: main ya lleva 8 días sin desplegar y la noticia
+   caduca el 10 de enero. La he puesto al día (fecha de hoy y "a 22 de diciembre" sin zona de público en Almería, que sigue sin
+   anunciarse) y he cambiado la camiseta por la **sudadera**: es un embarque de noche, en enero y junto al mar. Las versiones
+   extranjeras mandaban a /en/sponsorship para "ver el plan"; ahora van a la hoja de ruta de su idioma.
+2. **"Requisitos para correr el Dakar", con producto dentro y bien cosida** (este PR). Era la única guía del Dakar sin tienda. Le meto
+   la camiseta **Ficha técnica 4x4** (la de quien se prepara su propio coche) en los 6 idiomas. La española gana FAQ (datos
+   estructurados de preguntas, como las demás guías). Las extranjeras terminaban en seco con un enlace a patrocinio: ahora enlazan a
+   su hoja de ruta, a la guía de regularidad y al recorrido del Dakar 2027 de su idioma.
+
+### Qué espero
+- Nada visible hasta que vuelva Vercel. Cuando vuelva, la noticia de Almería es la que más rápido puede traer gente (búsquedas
+  locales del 5 al 10 de enero), y cada lectura acaba en la sudadera.
+
+### Mañana (miércoles 23)
+- Estado de Vercel y de Stripe.
+- Revisar si la Autoridad Portuaria de Almería anuncia la zona de público y añadirla a la noticia en los 6 idiomas.
+- Ampliar "Starlink en el techo del Pajero" con algo propio antes de traducirla.
+- **5 de enero: zonas de público de Portugal** en "ver el Dakar" (6 idiomas).
 
 ---
 

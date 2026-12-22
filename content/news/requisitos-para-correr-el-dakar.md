@@ -4,6 +4,7 @@ summary: "Edad, licencia FIA o FIM, la carrera previa que te piden, el reconocim
 seoTitle: "Requisitos para correr el Dakar: licencia, médico y precio"
 seoDescription: "Qué hace falta para correr el Dakar: edad, licencia FIA o FIM, carrera previa, reconocimiento médico y cuánto cuesta. También para el Dakar Classic."
 date: 2026-11-20
+updated: 2026-12-22
 image: "/media/andres-dorsal-21-salou.jpg"
 imageAlt: "Andrés Cubero con el dorsal 21 junto al Pajero de ACM Motorsport en Salou"
 category: rally-raid
@@ -22,6 +23,13 @@ sources:
 kind: guide
 collection: empezar-rally
 order: 3
+faq:
+  - q: "¿Qué hace falta para correr el Dakar?"
+    a: "Tener 18 años, una licencia internacional de rally cross-country (FIA para coches, SSV y camiones; FIM para motos y quads), experiencia en otra carrera de nivel, un certificado médico y pasar las verificaciones. Se entra por invitación, tras un cuestionario de selección."
+  - q: "¿Cuánto cuesta correr el Dakar?"
+    a: "Para el Dakar Classic 2027 se publicó una inscripción de 18.700 € para coches, antes de que la carrera se mudara a Portugal y Marruecos. Hay que sumar el coche, la asistencia, los recambios y los viajes. Un equipo privado de coches suele comprometer entre 250.000 y 500.000 €."
+  - q: "¿Hace falta licencia internacional para el Dakar Classic?"
+    a: "No. Basta con una licencia nacional de regularidad que permita pruebas con participación extranjera, más la autorización de tu federación para correr fuera."
 ---
 
 "¿Qué hace falta para correr el Dakar?" Nos lo preguntan casi en cada carrera, y la respuesta corta es: **18 años, una licencia internacional, haber terminado antes otra carrera gorda y mucho, mucho dinero**. La larga es esta, separando el Dakar de siempre del **Dakar Classic**, que es por donde vamos nosotros.
@@ -53,6 +61,10 @@ Y eso es solo la entrada. Hay que sumar el coche y su preparación, la asistenci
 ## Cómo lo estamos haciendo nosotros
 
 Nuestro plan va por pasos: primero aprender regularidad en carreras nacionales con el Pajero de 1989, luego dar el salto fuera y llegar al Dakar Classic. Está todo por escrito en la [hoja de ruta de Objetivo Dakar](/noticias/objetivo-dakar-hoja-de-ruta).
+
+Mientras tanto, el Pajero se prepara en casa, llave a llave. Si tú también te sabes de memoria las cotas de tu 4x4, esta es la camiseta de [nuestra tienda](/tienda) que va contigo:
+
+{{product:camiseta-ficha-tecnica-4x4}}
 
 Si estás empezando, lo primero es entender la regularidad: [qué es un rally de regularidad y cómo empezar](/noticias/que-es-un-rally-de-regularidad). Y si quieres ver la carrera de cerca este año, sale muy cerca de España: [el Dakar 2027 en Portugal y Marruecos](/noticias/dakar-2027-portugal-marruecos).
 

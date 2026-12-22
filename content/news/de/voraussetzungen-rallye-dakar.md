@@ -4,7 +4,7 @@ summary: "Was man für die Dakar braucht: Alter, internationale Lizenz, ein Qual
 seoTitle: "Rallye Dakar fahren: Lizenz, Medizincheck und Kosten"
 seoDescription: "Was du für die Rallye Dakar brauchst: Alter, FIA- oder FIM-Lizenz, Qualifikationsrennen, Medizincheck, Nenngeld und Budget, plus der Weg über die Dakar Classic."
 date: 2026-11-20
-updated: 2026-12-12
+updated: 2026-12-22
 image: "/media/andres-dorsal-21-salou.jpg"
 imageAlt: "Andrés Cubero Moreno mit Startnummer 21 bei einer Rallye in Salou"
 category: rally-raid
@@ -40,6 +40,12 @@ Für die Dakar Classic 2027 veröffentlichten die Veranstalter **18.700 € für
 
 ## Wie wir es angehen
 
-Gleichmäßigkeit in nationalen Rallyes mit unserem Pajero von 1989 lernen, dann ins Ausland und schließlich zur Dakar Classic. Du willst helfen? [Werde Sponsor](/en/sponsorship).
+Gleichmäßigkeit in nationalen Rallyes mit unserem Pajero von 1989 lernen, dann ins Ausland und schließlich zur Dakar Classic. Alles steht in unserem [Fahrplan zur Dakar 2028](/de/news/weg-zur-dakar-2028-fahrplan). Du willst helfen? [Werde Sponsor](/en/sponsorship) (auf Englisch).
+
+Wenn du gerade anfängst, verstehe zuerst die Gleichmäßigkeit: [Gleichmäßigkeitsrallye erklärt](/de/news/gleichmaessigkeitsrallye-erklaert). Und wenn du das Rennen dieses Jahr aus der Nähe sehen willst: [die Route der Dakar 2027 durch Portugal und Marokko](/de/news/dakar-2027-route-etappen-termine).
+
+Bis dahin wird der Pajero zu Hause aufgebaut, Schraube für Schraube. Wenn du die Maße deines 4x4 auch auswendig kennst, ist das hier das T-Shirt aus [unserem Shop](/de/shop) für dich:
+
+{{product:camiseta-ficha-tecnica-4x4}}
 
 *Die Regeln ändern sich jedes Jahr: Lies immer das offizielle Reglement auf dakar.com.*

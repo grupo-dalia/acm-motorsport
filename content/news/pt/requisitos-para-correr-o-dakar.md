@@ -4,7 +4,7 @@ summary: "O que é preciso para correr o Dakar: idade, licença internacional, u
 seoTitle: "Requisitos para correr o Dakar: licença, médico e preço"
 seoDescription: "O que precisas para correr o Dakar: idade, licença FIA ou FIM, prova de qualificação, exame médico, inscrição e orçamento, e o caminho do Dakar Classic."
 date: 2026-11-20
-updated: 2026-12-12
+updated: 2026-12-22
 image: "/media/andres-dorsal-21-salou.jpg"
 imageAlt: "Andrés Cubero Moreno com o dorsal 21 num rali em Salou"
 category: rally-raid
@@ -40,6 +40,12 @@ Para o Dakar Classic 2027 a organização publicou **18.700 € para carros** e 
 
 ## Como o estamos a fazer
 
-Aprender regularidade em provas nacionais com o nosso Pajero de 1989, saltar para fora e chegar ao Dakar Classic. Se nos queres ajudar, [patrocina o projeto](/en/sponsorship).
+Aprender regularidade em provas nacionais com o nosso Pajero de 1989, saltar para fora e chegar ao Dakar Classic. Está tudo escrito no nosso [caminho para o Dakar 2028](/pt/news/caminho-para-o-dakar-2028) e, se nos queres ajudar, [patrocina o projeto](/en/sponsorship) (em inglês).
+
+Se estás a começar, o primeiro passo é perceber a regularidade: [o que é um rali de regularidade](/pt/news/o-que-e-um-rali-de-regularidade). E se queres ver a corrida de perto este ano, aqui tens [o percurso do Dakar 2027 por Portugal e Marrocos](/pt/news/dakar-2027-percurso-etapas-datas).
+
+Entretanto, o Pajero prepara-se em casa, chave a chave. Se também sabes de cor as cotas do teu 4x4, esta é a t-shirt da [nossa loja](/pt/shop) para ti:
+
+{{product:camiseta-ficha-tecnica-4x4}}
 
 *Os requisitos mudam todos os anos: lê sempre o regulamento oficial em dakar.com.*
