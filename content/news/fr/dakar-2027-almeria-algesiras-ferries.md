@@ -3,7 +3,7 @@ title: "Dakar 2027 à Almería et Algésiras : qui embarque dans chaque port le 
 summary: "Le Dakar 2027 traverse l'Andalousie le dimanche 10 janvier. Motos et Dakar Classic embarquent à Almería ; autos et camions, selon la presse, à Algésiras. Horaires, ferries et trajet."
 seoTitle: "Dakar 2027 à Almería et Algésiras : horaires et ferries"
 seoDescription: "Le Dakar 2027 traverse l'Andalousie le 10 janvier : motos et Dakar Classic par Almería, autos et camions par Algésiras. Horaires, ferries et trajet."
-date: 2026-12-21
+date: 2026-12-22
 image: "/media/salou-dorsal-21.jpg"
 imageAlt: "Le Mitsubishi Pajero MK1 d'ACM Motorsport avec le numéro 21 sur une piste caillouteuse"
 category: rally-raid
@@ -32,7 +32,7 @@ faq:
   - q: "Alonso et Sainz passent-ils par Almería ou par Algésiras ?"
     a: "Selon la presse locale, les autos embarquent en principe à Algésiras. Aucun horaire ni confirmation officielle de cette répartition n'a été publié."
   - q: "Peut-on voir l'embarquement du Dakar à Almería ?"
-    a: "L'Autorité portuaire étudie l'ouverture d'espaces pour le public, mais au 21 décembre elle n'a précisé ni le lieu, ni l'heure, ni l'accès."
+    a: "L'Autorité portuaire étudie l'ouverture d'espaces pour le public, mais au 22 décembre elle n'a précisé ni le lieu, ni l'heure, ni l'accès."
 ---
 
 Le **Dakar 2027 passe par Almería et par Algésiras**, dans le sud de l'Espagne, le dimanche **10 janvier**. Il y a un mois, les ports n'étaient qu'une rumeur. Maintenant, il y a des ferries avec un nom, des heures de départ et un chiffre : environ **560 véhicules** et **800 personnes** rien qu'à Almería.
@@ -101,6 +101,6 @@ Parce que c'est là que passent les équipages du [Dakar Classic](/fr/news/qu-es
 
 {{video:kDuNnQM2epY}}
 
-Le plan complet est sur la [page Objective Dakar](/en/sponsorship) (en anglais). Et si vous allez au port, mettez [le t-shirt de l'équipe](/fr/shop).
+Le plan complet, étape par étape, est dans notre [route vers le Dakar 2028](/fr/news/route-vers-le-dakar-2028). Et si vous allez au port, à 22 h en janvier au bord de la mer il fait frais : prenez [le sweat de l'équipe](/fr/shop) :
 
-{{product:camiseta-racing-culture-acm}}
+{{product:sudadera-racing-culture-acm}}

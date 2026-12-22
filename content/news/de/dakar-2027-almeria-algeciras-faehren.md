@@ -3,7 +3,7 @@ title: "Dakar 2027 in Almería und Algeciras: wer am 10. Januar in welchem Hafen
 summary: "Die Dakar 2027 quert am Sonntag, 10. Januar, Andalusien. Motorräder und Dakar Classic legen in Almería ab, Autos und Trucks laut Presse in Algeciras. Zeiten, Fähren, Strecke."
 seoTitle: "Dakar 2027 in Almería und Algeciras: Zeiten und Fähren"
 seoDescription: "Die Dakar 2027 quert am 10. Januar Andalusien: Motorräder und Dakar Classic über Almería, Autos und Trucks über Algeciras. Zeiten, Fähren und Strecke."
-date: 2026-12-21
+date: 2026-12-22
 image: "/media/salou-dorsal-21.jpg"
 imageAlt: "Der Mitsubishi Pajero MK1 von ACM Motorsport mit der Startnummer 21 auf einer steinigen Piste"
 category: rally-raid
@@ -32,7 +32,7 @@ faq:
   - q: "Fahren Alonso und Sainz über Almería oder Algeciras?"
     a: "Laut Lokalpresse gehen die Autos im Prinzip in Algeciras an Bord. Ein Zeitplan oder eine offizielle Bestätigung dieser Aufteilung wurde nicht veröffentlicht."
   - q: "Kann man die Verladung der Dakar in Almería sehen?"
-    a: "Die Hafenbehörde prüft Bereiche für Zuschauer, hat aber bis zum 21. Dezember nicht gesagt, wo, wann und wie man hineinkommt."
+    a: "Die Hafenbehörde prüft Bereiche für Zuschauer, hat aber bis zum 22. Dezember nicht gesagt, wo, wann und wie man hineinkommt."
 ---
 
 Die **Dakar 2027 kommt durch Almería und Algeciras** in Südspanien, und zwar am Sonntag, dem **10. Januar**. Vor einem Monat waren die Häfen nur ein Gerücht. Jetzt gibt es Fähren mit Namen, Abfahrtszeiten und eine Zahl: rund **560 Fahrzeuge** und **800 Personen** allein in Almería.
@@ -101,6 +101,6 @@ Weil dort die Teams der [Dakar Classic](/de/news/was-ist-die-dakar-classic) durc
 
 {{video:kDuNnQM2epY}}
 
-Den ganzen Plan gibt es auf der [Seite Objective Dakar](/en/sponsorship) (auf Englisch). Und wenn du zum Hafen fährst, dann im [Team-T-Shirt](/de/shop).
+Den ganzen Plan gibt es Schritt für Schritt in unserem [Fahrplan zur Dakar 2028](/de/news/weg-zur-dakar-2028-fahrplan). Und wenn du zum Hafen fährst: Um zehn Uhr abends im Januar am Meer wird es frisch, also am besten im [Team-Hoodie](/de/shop):
 
-{{product:camiseta-racing-culture-acm}}
+{{product:sudadera-racing-culture-acm}}

@@ -3,7 +3,7 @@ title: "Dakar 2027 ad Almería e Algeciras: chi si imbarca in ogni porto il 10 g
 summary: "La Dakar 2027 attraversa l'Andalusia domenica 10 gennaio. Moto e Dakar Classic si imbarcano ad Almería; auto e camion, secondo la stampa, ad Algeciras. Orari, traghetti e strada."
 seoTitle: "Dakar 2027 ad Almería e Algeciras: orari e traghetti"
 seoDescription: "La Dakar 2027 attraversa l'Andalusia il 10 gennaio: moto e Dakar Classic da Almería, auto e camion da Algeciras. Orari, traghetti, strada e dove vederla."
-date: 2026-12-21
+date: 2026-12-22
 image: "/media/salou-dorsal-21.jpg"
 imageAlt: "Il Mitsubishi Pajero MK1 di ACM Motorsport con il numero 21 su una pista di pietre"
 category: rally-raid
@@ -32,7 +32,7 @@ faq:
   - q: "Alonso e Sainz passano da Almería o da Algeciras?"
     a: "Secondo la stampa locale, le auto si imbarcano in linea di massima ad Algeciras. Non ci sono orari pubblicati né una conferma ufficiale di questa divisione."
   - q: "Si può vedere l'imbarco della Dakar ad Almería?"
-    a: "L'Autorità Portuale sta valutando spazi per il pubblico, ma al 21 dicembre non ha detto dove, a che ora né come si entra."
+    a: "L'Autorità Portuale sta valutando spazi per il pubblico, ma al 22 dicembre non ha detto dove, a che ora né come si entra."
 ---
 
 La **Dakar 2027 passa da Almería e da Algeciras**, nel sud della Spagna, domenica **10 gennaio**. Un mese fa i porti erano solo una voce. Ora ci sono traghetti con un nome, orari di partenza e una cifra: circa **560 mezzi** e **800 persone** solo ad Almería.
@@ -101,6 +101,6 @@ Perché da lì passano quelli della [Dakar Classic](/it/news/cos-e-la-dakar-clas
 
 {{video:kDuNnQM2epY}}
 
-Il piano completo è nella [pagina Objective Dakar](/en/sponsorship) (in inglese). E se vai al porto, mettiti [la maglietta del team](/it/shop).
+Il piano completo, passo dopo passo, è nella nostra [strada verso la Dakar 2028](/it/news/verso-la-dakar-2028). E se vai al porto, alle 22 di gennaio in riva al mare fa fresco: mettiti [la felpa del team](/it/shop):
 
-{{product:camiseta-racing-culture-acm}}
+{{product:sudadera-racing-culture-acm}}

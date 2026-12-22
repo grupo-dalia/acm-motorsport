@@ -3,7 +3,7 @@ title: "Dakar 2027 in Almería and Algeciras: who sails from each port on 10 Jan
 summary: "The 2027 Dakar crosses southern Spain on Sunday 10 January. Bikes and Dakar Classic sail from Almería; cars and trucks, local press says, from Algeciras. Times, ferries and route."
 seoTitle: "Dakar 2027 in Almería and Algeciras: times and ferries"
 seoDescription: "The 2027 Dakar crosses southern Spain on 10 January: bikes and Dakar Classic via Almería, cars and trucks via Algeciras. Times, ferries, route and viewing."
-date: 2026-12-21
+date: 2026-12-22
 image: "/media/salou-dorsal-21.jpg"
 imageAlt: "ACM Motorsport's Mitsubishi Pajero MK1 with number 21 on a rocky track"
 category: rally-raid
@@ -32,7 +32,7 @@ faq:
   - q: "Will Alonso and Sainz go through Almería or Algeciras?"
     a: "According to local press, the cars will in principle sail from Algeciras. No timetable or official confirmation of that split has been published."
   - q: "Can you watch the Dakar boarding in Almería?"
-    a: "The Port Authority is looking at opening areas for the public, but as of 21 December it hasn't said where, when or how to get in."
+    a: "The Port Authority is looking at opening areas for the public, but as of 22 December it hasn't said where, when or how to get in."
 ---
 
 The **2027 Dakar goes through Almería and Algeciras**, in southern Spain, on Sunday **10 January**. A month ago the ports were only a rumour. Now there are named ferries, departure times and a figure: around **560 vehicles** and **800 people** in Almería alone.
@@ -101,6 +101,6 @@ Because that's where the [Dakar Classic](/en/news/what-is-the-dakar-classic) cre
 
 {{video:kDuNnQM2epY}}
 
-The whole plan is on the [Objective Dakar page](/en/sponsorship). And if you go to the port, wear [the team T-shirt](/en/shop).
+The whole plan, step by step, is in our [road to Dakar 2028](/en/news/road-to-dakar-2028-roadmap). And if you go to the port, it gets chilly by the sea at 10 pm in January, so wear [the team hoodie](/en/shop):
 
-{{product:camiseta-racing-culture-acm}}
+{{product:sudadera-racing-culture-acm}}
