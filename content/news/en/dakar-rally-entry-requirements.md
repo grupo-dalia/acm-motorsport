@@ -4,7 +4,7 @@ summary: "What it takes to race the Dakar: age, international licence, a qualify
 seoTitle: "Dakar Rally requirements: licence, medical and cost"
 seoDescription: "What you need to race the Dakar: age, FIA or FIM licence, a qualifying race, medical checks, entry fees and budget, plus the Dakar Classic route for privateers."
 date: 2026-11-20
-updated: 2026-12-12
+updated: 2026-12-22
 image: "/media/andres-dorsal-21-salou.jpg"
 imageAlt: "Andrés Cubero Moreno with race number 21 at a rally in Salou"
 category: rally-raid
@@ -48,6 +48,12 @@ And that's only the entry. Add the car and its preparation, support (mechanics a
 
 ## How we're doing it
 
-Our plan goes step by step: learn regularity in national events with our 1989 Pajero, then race abroad and reach the Dakar Classic. If you want to help us get there, you can [sponsor the project](/en/sponsorship).
+Our plan goes step by step: learn regularity in national events with our 1989 Pajero, then race abroad and reach the Dakar Classic. It's all written down in our [road to Dakar 2028](/en/news/road-to-dakar-2028-roadmap), and if you want to help us get there, you can [sponsor the project](/en/sponsorship).
+
+If you're starting out, the first thing is to understand regularity: [what a regularity rally is and how to start](/en/news/what-is-a-regularity-rally). And if you want to see the race up close this year, here's [the Dakar 2027 route through Portugal and Morocco](/en/news/dakar-2027-route-stages-dates).
+
+Meanwhile, the Pajero gets built at home, one spanner at a time. If you also know your 4x4's dimensions by heart, this is the T-shirt from [our shop](/en/shop) for you:
+
+{{product:camiseta-ficha-tecnica-4x4}}
 
 *Requirements change every edition: before spending a cent, read the official regulations for the year on dakar.com.*
