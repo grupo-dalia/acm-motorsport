@@ -35,6 +35,8 @@ export type Campaign = {
   reyesCountdown?: boolean;
   /** Imagen 1200×630 para las vistas previas (WhatsApp, Instagram…) de la portada y la tienda mientras dure. */
   ogImage?: string;
+  /** Barra superior en los otros idiomas (sin envío gratis: ese es solo de España). Sin traducción, no sale. */
+  bannerIntl?: Partial<Record<"en" | "pt" | "fr" | "it" | "de", string>>;
 };
 
 export const campaigns: Campaign[] = [
@@ -61,7 +63,33 @@ export const campaigns: Campaign[] = [
     cardText: "Hasta el miércoles 16, y llega para Reyes. Envío gratis.",
     reyesCountdown: true,
   },
+  {
+    // Las dos semanas del año en que más gente busca el Dakar (9-23/1, del prólogo en Portugal a Marrakech).
+    // Las guías del Dakar son lo que más lectores trae: durante la carrera, cada lectura acaba en una rebaja.
+    id: "dakar-2027",
+    label: "−10 %",
+    banner: "Dakar 2027 en marcha: −10 % en toda la tienda hasta el sábado 23 de enero, día de la llegada a Marrakech",
+    percent: 10,
+    from: "2027-01-09T00:00:00+01:00",
+    to: "2027-01-23T23:59:59+01:00",
+    cardPill: "Dakar · −10 %",
+    cardText: "Mientras dure el Dakar: del 9 al 23 de enero.",
+    bannerIntl: {
+      en: "The Dakar 2027 is on: −10% on the whole shop until Saturday 23 January, finish day in Marrakech",
+      pt: "O Dakar 2027 está a decorrer: −10 % em toda a loja até sábado, 23 de janeiro, dia da chegada a Marraquexe",
+      fr: "Le Dakar 2027 est lancé : −10 % sur toute la boutique jusqu’au samedi 23 janvier, jour de l’arrivée à Marrakech",
+      it: "Il Dakar 2027 è in corso: −10% su tutto il negozio fino a sabato 23 gennaio, giorno dell’arrivo a Marrakech",
+      de: "Die Dakar 2027 läuft: −10 % auf den ganzen Shop bis Samstag, 23. Januar, dem Zieltag in Marrakesch",
+    },
+  },
 ];
+
+/** Barra de campaña para los idiomas que no son el español (null si no hay campaña o no está traducida). */
+export function campaignBannerIntl(locale: string, now = new Date()): string | null {
+  const c = activeCampaign(now);
+  if (!c || locale === "es") return null;
+  return c.bannerIntl?.[locale as keyof NonNullable<Campaign["bannerIntl"]>] ?? null;
+}
 
 /**
  * Plazos de Navidad y Reyes (España peninsular y Baleares).

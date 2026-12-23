@@ -11,6 +11,45 @@ camiseta rally todoterreno.
 
 ---
 
+## 2026-12-23 (miércoles) · el Dakar trae la rebaja de enero, y esta vez también en portugués
+
+### Cómo vamos
+- **⚠️ Vercel sigue bloqueado** (décimo día): el último estado de main (22/12) es "Account is blocked". Nada de lo fusionado desde el
+  14/12 está en la calle. Ningún correo de Vercel en 48 h.
+- **⚠️ Ventas (Stripe): sin datos por cuarto día.** El conector sigue pidiendo reconexión. Gmail (48 h) sin avisos de pedido ni de
+  Printful: lo probable es 0.
+- **Gmail (48 h):** ni contactos de la web ni de la tienda. El podcast "Los cuñados motorizados" le recuerda a Andrés (22/12) un correo
+  pendiente para grabar el monográfico del Pajero. PBG Management confirma la inscripción de Andrés en su red de creadores (23/12).
+  Metricool repite el aviso de límite del plan gratuito (22/12). Almería: sigue sin anunciarse zona de público.
+- **Instagram (Metricool):** 21.453 (21/12) → **21.452** (22/12). Sin tocar nada (orden de Andrés).
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en camiseta rally regalo, dakar 2027 entry list, liste engagés dakar 2027,
+  dónde ver el dakar 2027 algarve, maglietta 4x4 ni "Dakar 2027 Almería zona público". Con la web parada, lo esperable.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **Campaña "Dakar 2027": −10 % en toda la tienda del 9 al 23 de enero** (este PR). Las guías del Dakar son casi todo lo que hemos
+   publicado este mes, y su tráfico llega justo en esas dos semanas. El 7 de enero se acaban el envío gratis y el mensaje de Reyes y la
+   tienda se quedaba sin nada que decir durante la carrera. Es la única campaña de enero; −10 %, por encima de los mínimos. La dejo
+   programada desde hoy porque, con Vercel como está, mejor que esté en main el día que vuelva: se enciende y se apaga sola.
+2. **La barra de campaña sale por fin en los otros 5 idiomas** cuando la campaña está traducida. Hasta ahora un portugués veía el
+   "−10 %" en la ficha sin saber por qué ni hasta cuándo. La salida del Dakar es en Portimão: los lectores de Portugal son los que más
+   cerca lo tienen. Sin envío gratis en el texto (eso es solo de España). Probado en local con la fecha simulada al 12/1: ES, PT y DE.
+3. **La franja de arriba de las guías en español** también anuncia la campaña activa (antes solo hablaba de Reyes).
+   Test nuevo que vigila las reglas: −15 % como mucho desde diciembre, nunca dos a la vez y como mucho 2 al mes.
+
+### Qué espero
+- Si Vercel vuelve antes del 9 de enero: la rebaja coincide con el pico de búsquedas del Dakar y cada lectura de una guía tiene un
+  motivo para pasar por la tienda. Medir checkouts del 9 al 23/1 frente a los de Reyes.
+
+### Mañana (jueves 24)
+- Estado de Vercel y de Stripe.
+- Imagen 1200×630 para compartir la campaña del Dakar (ogImage), con la skill de marca.
+- "Starlink en el techo del Pajero": sigue sin traducir. Para ampliarla con algo propio hacen falta datos de Andrés (cómo lo lleva él
+  montado); sin eso no la toco.
+- **5 de enero: zonas de público de Portugal** en "ver el Dakar" (6 idiomas).
+
+---
+
 ## 2026-12-22 (martes) · el Dakar pasa por Andalucía y ya lo contamos; y los requisitos acaban en la tienda
 
 ### Cómo vamos

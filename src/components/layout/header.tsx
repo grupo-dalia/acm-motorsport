@@ -14,7 +14,7 @@ import { localeFromPath, localeNames, locales } from "@/i18n/config";
 import { Flag, LanguagePicker, goToLocale } from "./language-picker";
 import { useCart } from "@/components/shop/cart-provider";
 import { cn } from "@/lib/utils";
-import { announcement as bannerFor, announcementHref as bannerHrefFor } from "@/content/pricing";
+import { announcement as bannerFor, announcementHref as bannerHrefFor, campaignBannerIntl } from "@/content/pricing";
 
 const noSubscribe = () => () => {};
 
@@ -32,6 +32,8 @@ export function Header({ announcement: initialBanner, announcementHref: initialB
   const { count, hydrated, setOpen } = useCart();
   const locale = localeFromPath(pathname);
   const st = siteT(locale);
+  // En los otros idiomas solo sale la barra de una campaña traducida (Reyes y el envío gratis son de España).
+  const intlBanner = useSyncExternalStore(noSubscribe, () => campaignBannerIntl(locale), () => null);
   const nav = locale === "es" ? mainNav : [
     { label: st.nav.shop, href: href(locale, "shop"), description: st.navDesc.shop },
     { label: st.nav.news, href: href(locale, "news"), description: st.navDesc.news },
@@ -76,6 +78,11 @@ export function Header({ announcement: initialBanner, announcementHref: initialB
       {announcement && !scrolled && !menuOpen && locale === "es" ? (
         <Link href={announcementHref} className="block bg-racing px-4 py-1.5 text-center text-xs font-semibold text-paper hover:bg-racing-dark sm:text-sm">
           {announcement} <span aria-hidden>→</span>
+        </Link>
+      ) : null}
+      {intlBanner && !scrolled && !menuOpen ? (
+        <Link href={href(locale, "shop")} className="block bg-racing px-4 py-1.5 text-center text-xs font-semibold text-paper hover:bg-racing-dark sm:text-sm">
+          {intlBanner} <span aria-hidden>→</span>
         </Link>
       ) : null}
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-[76px] lg:px-12">

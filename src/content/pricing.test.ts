@@ -1,4 +1,4 @@
-import { applyPricing, announcement, announcementHref, reyesDaysLeft, secondsUntilPricingChange } from "@/content/pricing";
+import { applyPricing, announcement, announcementHref, campaignBannerIntl, campaigns, reyesDaysLeft, secondsUntilPricingChange } from "@/content/pricing";
 import { test, expect } from "vitest";
 test("pricing", () => {
   const bf = new Date("2026-11-25T12:00:00+01:00");
@@ -34,4 +34,25 @@ test("la caché de las páginas nunca pasa de un cambio de precio o de plazo", (
   // Empieza una campaña dentro de 10 minutos.
   expect(secondsUntilPricingChange(h6, new Date("2026-12-13T23:50:00+01:00"))).toBe(600);
   expect(secondsUntilPricingChange(h6, new Date("2027-03-01T12:00:00+01:00"))).toBe(h6);
+});
+
+test("Dakar 2027: −10 % del 9 al 23 de enero, con barra en los 6 idiomas", () => {
+  const dakar = new Date("2027-01-15T12:00:00+01:00");
+  expect(applyPricing("camisetas", 2495, dakar)).toEqual({ priceCents: 2195, compareAtCents: 2495 });
+  expect(announcement(dakar)).toMatch(/Dakar 2027.*23 de enero/);
+  expect(announcementHref(dakar)).toBe("/tienda");
+  for (const l of ["en", "pt", "fr", "it", "de"]) expect(campaignBannerIntl(l, dakar)).toMatch(/Dakar 2027.*23/);
+  expect(campaignBannerIntl("es", dakar)).toBeNull();
+  expect(campaignBannerIntl("pt", new Date("2027-01-08T23:59:00+01:00"))).toBeNull();
+  expect(applyPricing("camisetas", 2495, new Date("2027-01-24T00:00:01+01:00")).compareAtCents).toBeNull();
+});
+
+test("reglas de campañas: como mucho −15 %, nunca dos a la vez y como mucho 2 al mes", () => {
+  // El Black Friday (−20 %) es de antes de la regla; desde diciembre, −15 % como mucho.
+  for (const c of campaigns.filter((x) => x.from >= "2026-12")) expect(c.percent).toBeLessThanOrEqual(15);
+  const sorted = [...campaigns].sort((a, b) => Date.parse(a.from) - Date.parse(b.from));
+  for (let i = 1; i < sorted.length; i++) expect(Date.parse(sorted[i]!.from)).toBeGreaterThan(Date.parse(sorted[i - 1]!.to));
+  const perMonth = new Map<string, number>();
+  for (const c of campaigns) perMonth.set(c.from.slice(0, 7), (perMonth.get(c.from.slice(0, 7)) ?? 0) + 1);
+  for (const n of perMonth.values()) expect(n).toBeLessThanOrEqual(2);
 });

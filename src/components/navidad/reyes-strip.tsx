@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
-import { activeShippingPromo, christmas, giftCardPath, isLastMinute, reyesDaysLeft } from "@/content/pricing";
+import { activeCampaign, activeShippingPromo, christmas, giftCardPath, isLastMinute, reyesDaysLeft } from "@/content/pricing";
 import { cn } from "@/lib/utils";
 
 type Strip = { kicker: string; text: string; cta: string; href: string } | null;
@@ -18,6 +18,8 @@ function stripFor(now = new Date()): Strip {
   if (isLastMinute(now)) {
     return { kicker: "Regalo de última hora", text: `¿Ya no llega para Reyes? Pide la camiseta e imprime nuestra tarjeta regalo para el día 6.${free}`, cta: "Hacer la tarjeta", href: giftCardPath };
   }
+  const c = activeCampaign(now);
+  if (c) return { kicker: c.cardPill ?? c.label, text: c.banner, cta: "Ver la tienda", href: "/tienda" };
   return null;
 }
 
@@ -26,7 +28,7 @@ const noSubscribe = () => () => {};
 const snapshot = () => JSON.stringify(stripFor());
 const serverSnapshot = () => "null";
 
-/** Franja de campaña de Reyes al principio de las guías en español. Fuera de fechas no pinta nada. */
+/** Franja de campaña (Reyes, última hora o rebaja activa) al principio de las guías en español. Fuera de fechas no pinta nada. */
 export function ReyesStrip({ className }: { className?: string }) {
   const s = JSON.parse(useSyncExternalStore(noSubscribe, snapshot, serverSnapshot)) as Strip;
   if (!s) return null;
