@@ -74,6 +74,8 @@ export const campaigns: Campaign[] = [
     to: "2027-01-23T23:59:59+01:00",
     cardPill: "Dakar · −10 %",
     cardText: "Mientras dure el Dakar: del 9 al 23 de enero.",
+    // Vista previa al compartir la portada o la tienda; en otros idiomas se pide con ?lang=xx (ver campaignShareMetadata).
+    ogImage: "/og/dakar",
     bannerIntl: {
       en: "The Dakar 2027 is on: −10% on the whole shop until Saturday 23 January, finish day in Marrakech",
       pt: "O Dakar 2027 está a decorrer: −10 % em toda a loja até sábado, 23 de janeiro, dia da chegada a Marraquexe",

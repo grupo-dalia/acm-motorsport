@@ -5,6 +5,7 @@ import type { Product } from "@/domain/catalog";
 import { SHIPPING_RULES } from "@/domain/cart";
 import { activeCountries } from "@/domain/shipping";
 import { activeCampaign, activeShippingPromo, announcement } from "@/content/pricing";
+import { ogLocale, type Locale } from "@/i18n/config";
 
 /** Países con zona de envío activa (src/content/shipping.ts). */
 const activeShippingCountries = () => activeCountries().map((c) => c.code);
@@ -30,9 +31,21 @@ export function pageMetadata({ title, description, path, image, languages, local
 /**
  * Vista previa al compartir la portada o la tienda: durante una campaña con imagen propia, usa esa imagen
  * (y vuelve sola a la normal al terminar). Devuelve solo openGraph/twitter para mezclar con el resto.
+ * En otros idiomas solo si la campaña trae `bannerIntl` en ese idioma; la imagen se pide con ?lang=xx.
  */
-export function campaignShareMetadata(base: { title: string; description: string; url: string }): Pick<Metadata, "openGraph" | "twitter"> | null {
+export function campaignShareMetadata(base: { title: string; description: string; url: string }, locale: Locale = "es"): Pick<Metadata, "openGraph" | "twitter"> | null {
   const c = activeCampaign();
+  if (locale !== "es") {
+    const banner = c?.ogImage ? c.bannerIntl?.[locale] : undefined;
+    if (!c?.ogImage || !banner) return null;
+    const img = `${c.ogImage}?lang=${locale}`;
+    const title = `${c.label} · ${site.name}`;
+    const description = `${banner}. ${base.description}`;
+    return {
+      openGraph: { title, description, url: base.url, siteName: site.name, locale: ogLocale[locale], type: "website", images: [{ url: img, width: 1200, height: 630, alt: banner }] },
+      twitter: { card: "summary_large_image", title, description, images: [img] },
+    };
+  }
   const xmas = !c && activeShippingPromo() ? announcement() : null;
   const og = c?.ogImage ?? (xmas ? "/og/navidad" : null);
   if (!og) return null;
