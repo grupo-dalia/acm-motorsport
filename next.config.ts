@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "*.supabase.co" },
     ],
   },
+  // PPC: juego familiar estático (public/ppc). La tele y los móviles entran por la misma dirección corta.
+  async rewrites() {
+    return [{ source: "/ppc", destination: "/ppc/index.html" }];
+  },
   async redirects() {
     return [
       // El recorrido saudí del Dakar 2027 se canceló el 30/10/2026: la noticia vieja apunta a la buena.
