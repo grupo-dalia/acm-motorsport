@@ -11,6 +11,38 @@ camiseta rally todoterreno.
 
 ---
 
+## 2026-12-24 (jueves) · la rebaja del Dakar ya tiene cara cuando se comparte, en los 6 idiomas
+
+### Cómo vamos
+- **⚠️ Vercel sigue bloqueado** (undécimo día): el último estado de main (23/12) es "Account is blocked". Nada de lo fusionado desde
+  el 14/12 está en la calle, y ya se han perdido el plazo de Reyes y la Nochebuena. Ningún correo de Vercel en 48 h.
+- **⚠️ Ventas (Stripe): sin datos por quinto día.** El conector sigue pidiendo reconexión. Gmail (48 h) sin avisos de pedido ni de
+  Printful: lo probable es 0.
+- **Gmail (48 h):** ni contactos de la web ni de la tienda. Merpara (cámaras/móvil) contesta a Andrés (23/12) sobre grabar la
+  restauración del Santana. El podcast "Los cuñados motorizados" sigue esperando respuesta (recordatorio del 22/12).
+- **Instagram (Metricool):** 21.452 (22/12) → **21.460** (23/12); 7 publicaciones contadas el 23/12. Sin tocar nada (orden de Andrés).
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en camiseta rally todoterreno, pajero mk1, dakar 2027 portimão, starlink
+  mini coche, 4x4 t-shirt ni cómo leer un roadbook dakar. Con la web parada, lo esperable.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **Imagen para compartir la campaña del Dakar (1200×630) en los 6 idiomas** (este PR). Nueva ruta `/og/dakar?lang=xx`, con el
+   estilo de marca (azul, rojo, Barlow cursiva, marco de cámara) y foto propia del Pajero en La Garrotxa. Del 9 al 23 de enero,
+   quien comparta la portada o la tienda por WhatsApp o Telegram verá "−10 % en toda la tienda · del 9 al 23 de enero" en su idioma,
+   en vez de la tarjeta genérica. Sin logos de la carrera: el nombre solo en texto.
+2. **Las portadas y tiendas de EN/PT/FR/IT/DE ya usan la vista previa de campaña** cuando la campaña está traducida (antes, solo el
+   español). Fuera de campaña vuelven solas a la normal. Dos tests nuevos lo vigilan.
+
+### Qué espero
+- Nada visible hasta que vuelva Vercel. Si vuelve antes del 9/1, cada enlace compartido durante el Dakar vende la rebaja solo.
+
+### Mañana (viernes 25)
+- Estado de Vercel y de Stripe.
+- "Starlink en el techo del Pajero": sigue sin traducir; hacen falta datos de Andrés para ampliarla.
+- **5 de enero: zonas de público de Portugal** en "ver el Dakar" (6 idiomas).
+
+---
+
 ## 2026-12-23 (miércoles) · el Dakar trae la rebaja de enero, y esta vez también en portugués
 
 ### Cómo vamos

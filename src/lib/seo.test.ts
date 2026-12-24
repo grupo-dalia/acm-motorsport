@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { productLd } from "./seo";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { campaignShareMetadata, productLd } from "./seo";
 import type { Product } from "@/domain/catalog";
 
 const product = (over: Partial<Product> = {}): Product =>
@@ -21,5 +21,21 @@ describe("productLd", () => {
     const ld = productLd(product({ images: null })) as Record<string, unknown>;
     expect(ld.image).toBeUndefined();
     expect(ld.offers).toBeUndefined();
+  });
+});
+
+describe("campaignShareMetadata", () => {
+  const base = { title: "Tienda", description: "Camisetas.", url: "https://acmmotorsport.com/pt/shop" };
+  afterEach(() => vi.useRealTimers());
+  it("durante el Dakar usa la imagen de la campaña en el idioma de la página", () => {
+    vi.useFakeTimers({ now: new Date("2027-01-12T12:00:00+01:00") });
+    const pt = campaignShareMetadata(base, "pt");
+    expect(JSON.stringify(pt?.openGraph)).toContain("/og/dakar?lang=pt");
+    expect(JSON.stringify(pt?.openGraph)).toContain("pt_PT");
+    expect(JSON.stringify(campaignShareMetadata(base, "es")?.openGraph)).toContain('"/og/dakar"');
+  });
+  it("fuera de campaña, los otros idiomas se quedan con su vista previa normal", () => {
+    vi.useFakeTimers({ now: new Date("2027-01-30T12:00:00+01:00") });
+    expect(campaignShareMetadata(base, "de")).toBeNull();
   });
 });

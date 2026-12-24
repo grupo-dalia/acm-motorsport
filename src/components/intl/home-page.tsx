@@ -5,13 +5,16 @@ import { Container } from "@/components/ui/container";
 import { ProductCard } from "@/components/shop/product-card";
 import { catalog } from "@/integrations/commerce";
 import { localizeProduct } from "@/i18n/product";
-import { pageMetadata } from "@/lib/seo";
+import { campaignShareMetadata, pageMetadata } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
 import { href, languagesFor, ogLocale, sponsorshipHref, type Locale } from "@/i18n/config";
 import { siteT } from "@/i18n/site";
 
 export function homeMetadata(locale: Locale): Metadata {
   const t = siteT(locale);
-  return pageMetadata({ title: t.homeTitle, description: t.homeDesc, path: href(locale, "home"), languages: languagesFor("home"), locale: ogLocale[locale] });
+  const base = pageMetadata({ title: t.homeTitle, description: t.homeDesc, path: href(locale, "home"), languages: languagesFor("home"), locale: ogLocale[locale] });
+  const share = campaignShareMetadata({ title: t.homeTitle, description: t.homeDesc, url: absoluteUrl(href(locale, "home")) }, locale);
+  return share ? { ...base, ...share } : base;
 }
 
 /** Portada de los idiomas distintos del español. */

@@ -20,8 +20,7 @@ export function shopMetadata(locale: Locale = "es"): Metadata {
   const t = shopT(locale);
   const shopMeta = { title: t.shopTitle, description: t.shopDescription, path: lhref(locale, "shop"), languages: languagesFor("shop"), locale: ogLocale[locale] };
   const base = pageMetadata(shopMeta);
-  if (locale !== "es") return base;
-  const share = campaignShareMetadata({ title: shopMeta.title, description: shopMeta.description, url: absoluteUrl(shopMeta.path) });
+  const share = campaignShareMetadata({ title: shopMeta.title, description: shopMeta.description, url: absoluteUrl(shopMeta.path) }, locale);
   return share ? { ...base, ...share } : base;
 }
 
