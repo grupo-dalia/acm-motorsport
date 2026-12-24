@@ -2415,7 +2415,7 @@ mil:['Milan','MIL','#c40d1e','#111111','v','c'],juv:['Juventus','JUV','#ffffff',
 ben:['Benfica','BEN','#e30613','#ffffff','p','cm'],fla:['Flamengo','FLA','#c8102e','#111111','h','m'],pal:['Palmeiras','PAL','#0a6b3b','#ffffff','p','m'],
 riv:['River Plate','RIV','#ffffff','#e2001a','d','m'],boc:['Boca','BOC','#10306f','#f7c600','c1','m']};
 var CUP={c:'Champions PPC',m:'Mundial de Clubes PPC'};
-var BROKERS=window.PPC_BROKERS||['wss://mqtt.eclipseprojects.io/mqtt','wss://public:public@public.cloud.shiftr.io','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+var BROKERS=window.PPC_BROKERS||['wss://public:public@public.cloud.shiftr.io','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io/mqtt'];
 var AZ='ABCDEFGHJKLMNPQRSTUVWXYZ',app=document.getElementById('app'),off=document.getElementById('off');
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
 function now(){return performance.now()}
@@ -2599,7 +2599,7 @@ function Host(){
    h+='<div class="top"><span></span><span>'+esc(CUP[S.cup])+', '+S.size+' equipos</span></div><div class="lob"><div class="l"><h1 class="big">PPC</h1><p class="sub">Penalty Pro Competition</p><div class="pl">'+
    S.players.map(function(p){return'<div>'+shirt(p.team)+esc(p.name)+'</div>'}).join('')+'</div>'+
    (S.players.length?'<p class="sub">'+who+' empieza el torneo desde su móvil</p>':'<p class="sub">Para el reloj en ,00 y son dos goles.<br>En cualquier otro 0, uno.<br>Del ,97 al ,03, penalti: repites.</p>')+
-   '</div><div class="r">'+(joined?'<div class="qr">'+qr()+'</div><p style="font-size:3.6vh;margin-top:2vh">Escanea o entra en<br>'+esc(url)+'</p><p class="big code">'+S.code+'</p>':'<p class="sub">Abriendo la sala…</p>')+'</div></div>'}
+   '</div><div class="r">'+(joined?'<div class="qr">'+qr()+'</div><p style="font-size:3.6vh;margin-top:2vh">'+(url.length>45?'Escanea con la cámara del móvil':'Escanea o entra en<br>'+esc(url))+'</p><p class="big code">'+S.code+'</p>':'<p class="sub">Abriendo la sala…</p>')+'</div></div>'}
   if(S.phase=='bracket'||S.phase=='champion'&&0){
    var f=find(),n=S.size/2,c='';
    for(var r=0;n>=1;r++,n/=2){c+='<div class="col"><h3>'+RN[n]+'</h3><div class="ms">';
