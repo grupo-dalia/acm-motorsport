@@ -7,7 +7,44 @@ camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en 
 4x4 T-Shirt Geschenk · camiseta sin plomo 98 · camiseta rally regalo · camiseta rally todoterreno · cómo leer un roadbook ·
 Starlink Mini 12V Auto · dorsales dakar 2027 · dakar 2027 entry list · Dakar 2027 Startnummern · liste engagés dakar 2027 · cómo leer un roadbook dakar · how to read a rally roadbook · qué es un rally de regularidad · rali de regularidade ·
 rallye de régularité · rally di regolarità · Gleichmäßigkeitsrallye · dakar 2027 portimão · dónde ver el dakar 2027 algarve · dakar 2027 almería puerto · requisitos para correr el dakar ·
-camiseta rally todoterreno.
+camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfehlungslink · Starlink Mini carro Portugal.
+
+---
+
+## 2026-12-25 (viernes, Navidad) · Starlink ya habla seis idiomas, y el que llega por una guía extranjera encuentra la página
+
+### Cómo vamos
+- **⚠️ Vercel sigue bloqueado** (duodécimo día): el último estado de main (24/12) es "Account is blocked". Nada de lo fusionado desde
+  el 14/12 está en la calle. Ningún correo de Vercel en 48 h.
+- **⚠️ Ventas (Stripe): sin datos por sexto día.** El conector de Stripe no está en la sesión (pide reconexión). Gmail (48 h) sin avisos
+  de pedido ni de Printful: lo probable es 0.
+- **Gmail (48 h):** ni contactos de la web ni de la tienda. PDE Agency contesta a Andrés (24/12): lo meten en su roster y le piden el
+  media kit. Merpara ya contestó el 23/12 (Santana). Lo demás, publicidad.
+- **Instagram (Metricool):** 21.460 (23/12) → **21.464** (24/12); 3 publicaciones contadas el 24/12. Sin tocar nada (orden de Andrés).
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en camisetas 4x4, camiseta rally regalo, ropa offroad, Starlink Mini voiture,
+  Starlink Mini Auto Empfehlungslink ni Starlink Mini carro Portugal. Con la web parada, lo esperable.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+- PR #103 (juego PPC en /ppc) abierto el 24/12 desde la cuenta del grupo: no es mío, no lo toco.
+
+### Qué he hecho y por qué
+1. **Página del referido de Starlink en los 6 idiomas** (este PR): `/en/starlink`, `/pt/starlink`, `/fr/starlink`, `/it/starlink` y
+   `/de/starlink`, con hreflang entre todas y en el sitemap. Era lo último pendiente de la lista de idiomas aparte del artículo del techo.
+   Tenemos 7 guías de Starlink por idioma en el extranjero y todas mandaban al referido sin explicar nada; ahora el bloque del referido de
+   cada guía lleva "Cómo funciona el referido" a la página de su idioma. Regla de Andrés del 12/12 cumplida: **fuera de España no hay
+   ni una cifra** (ni precio ni recompensa): "depende de tu país, míralo en la web de Starlink antes de pagar". Un test lo vigila
+   (sin €, $ ni importes en EN/PT/FR/IT/DE) y también los límites de seoTitle/seoDescription.
+2. **La página de Starlink (también la española) cierra con dos camisetas de la tienda** (Overland Division y Beyond the Road, las que
+   ya salen en las guías de Starlink). Antes era un callejón sin salida hacia la tienda.
+3. Las guías traducidas no llevan `collection: starlink`; la página las reconoce por su original en español, así salen las 7 en cada idioma.
+
+### Qué espero
+- Nada visible hasta que vuelva Vercel. Después, que "starlink mini voiture/auto/carro" + referido traigan visitas de PT/FR/DE y que
+  parte pase a la tienda por el bloque de camisetas.
+
+### Mañana (sábado 26)
+- Estado de Vercel y de Stripe.
+- "Starlink en el techo del Pajero": sigue sin traducir; hacen falta datos de Andrés para ampliarla.
+- **5 de enero: zonas de público de Portugal** en "ver el Dakar" (6 idiomas).
 
 ---
 
