@@ -33,6 +33,7 @@ const routes = {
   sponsorship: { es: "/patrocinio", x: "/sponsorship" },
   news: { es: "/noticias", x: "/news" },
   giftCard: { es: "/tarjeta-regalo", x: "/gift-card" },
+  starlink: { es: "/starlink", x: "/starlink" },
 } as const;
 export type RouteKey = keyof typeof routes;
 

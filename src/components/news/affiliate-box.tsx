@@ -1,6 +1,8 @@
 import type { Locale } from "@/i18n/config";
 import { siteT } from "@/i18n/site";
 import { affiliateById } from "@/content/affiliates";
+import { href } from "@/i18n/config";
+import Link from "next/link";
 
 /** Bloque de afiliado dentro de un artículo. Siempre con divulgación visible. */
 export function AffiliateBox({ id, locale = "es" }: { id: string; locale?: Locale }) {
@@ -19,6 +21,7 @@ export function AffiliateBox({ id, locale = "es" }: { id: string; locale?: Local
         ) : (
           <span className="t-small text-slate">Enlace pendiente de configurar</span>
         )}
+        {id === "starlink" && <Link href={href(locale, "starlink")} className="link-u">{t.starlinkMore}</Link>}
         {a.code && <span>{t.code} <strong className="tracking-wide">{a.code}</strong></span>}
       </div>
     </aside>
