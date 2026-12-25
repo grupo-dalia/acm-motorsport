@@ -27,7 +27,7 @@ camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfeh
 - PR #103 (juego PPC en /ppc) abierto el 24/12 desde la cuenta del grupo: no es mío, no lo toco.
 
 ### Qué he hecho y por qué
-1. **Página del referido de Starlink en los 6 idiomas** (este PR): `/en/starlink`, `/pt/starlink`, `/fr/starlink`, `/it/starlink` y
+1. **Página del referido de Starlink en los 6 idiomas** ([PR #104](https://github.com/grupo-dalia/acm-motorsport/pull/104)): `/en/starlink`, `/pt/starlink`, `/fr/starlink`, `/it/starlink` y
    `/de/starlink`, con hreflang entre todas y en el sitemap. Era lo último pendiente de la lista de idiomas aparte del artículo del techo.
    Tenemos 7 guías de Starlink por idioma en el extranjero y todas mandaban al referido sin explicar nada; ahora el bloque del referido de
    cada guía lleva "Cómo funciona el referido" a la página de su idioma. Regla de Andrés del 12/12 cumplida: **fuera de España no hay
