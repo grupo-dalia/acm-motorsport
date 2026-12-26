@@ -17,6 +17,7 @@ import { workshopProjects } from "@/content/media";
 import { vehicleSpecs } from "@/content/motorsport";
 import type { Product } from "@/domain/catalog";
 import type { Article } from "@/lib/news";
+import { GameCard } from "@/components/juego/game-card";
 import { ArticleCard } from "@/components/news/article-card";
 import { effectiveCommerceMode } from "@/lib/env";
 
@@ -120,6 +121,7 @@ export function DakarSection({ episodes: all }: { episodes: YtVideo[] }) {
       <Container>
         {heroVideo && <RouteMap className="mt-16 aspect-[16/9] w-full" align="xMidYMid" />}
         <Seasons className="mt-8" />
+        <GameCard className="mt-16 min-h-[300px]" />
         {episodes.length > 0 && (
           <div className="mt-20 grid gap-12 md:grid-cols-2 md:gap-8">
             {episodes.map((v) => <VideoCard key={v.id} video={v} />)}

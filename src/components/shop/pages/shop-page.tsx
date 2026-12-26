@@ -5,6 +5,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { PromoBanner } from "@/components/promo/promo-banner";
 import { ClubSignup } from "@/components/forms/club-signup";
 import { Container } from "@/components/ui/container";
+import { GameCard } from "@/components/juego/game-card";
 import { ProductCard } from "@/components/shop/product-card";
 import { catalog } from "@/integrations/commerce";
 import { ShopBrowser } from "@/components/shop/shop-browser";
@@ -74,6 +75,8 @@ export async function ShopPage({ locale = "es" }: { locale?: Locale }) {
               card: <ProductCard product={p} headingLevel={2} locale={locale} />,
             }))}
           />
+
+          <GameCard locale={locale} className="mt-24" />
 
           <dl className="mt-28 grid gap-10 border-t border-line-dark pt-10 md:grid-cols-3">
             {(Object.keys(fulfillmentLabels) as FulfillmentType[]).map((ft) => (
