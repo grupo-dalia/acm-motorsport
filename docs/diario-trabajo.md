@@ -27,7 +27,7 @@ camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfeh
 - **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
 
 ### Qué he hecho y por qué
-1. **Colección "Camisetas 4x4" en los 6 idiomas** (este PR): `/tienda/camisetas-4x4`, `/en|pt|fr|it|de/shop/4x4-t-shirts`.
+1. **Colección "Camisetas 4x4" en los 6 idiomas** ([PR #105](https://github.com/grupo-dalia/acm-motorsport/pull/105)): `/tienda/camisetas-4x4`, `/en|pt|fr|it|de/shop/4x4-t-shirts`.
    Llevamos semanas vigilando "camisetas 4x4", "4x4 t-shirt", "t-shirt 4x4", "maglietta 4x4" y "4x4 T-Shirt" y no teníamos ninguna
    página que se llamara así: la tienda se titula "Tienda oficial" y cada ficha compite sola. Ahora hay una página por idioma con la
    palabra en el título (seoTitle ≤62, descripción ≤160), texto propio, todas las camisetas de todoterreno (y las sudaderas a juego)
