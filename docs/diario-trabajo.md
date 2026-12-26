@@ -14,9 +14,9 @@ camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfeh
 ## 2026-12-26 (sábado) · "camisetas 4x4" ya tiene una página que responda, en los 6 idiomas
 
 ### Cómo vamos
-- **⚠️ Vercel sigue bloqueado** (decimotercer día): el último estado de main (25/12) es "Account is blocked". Nada de lo fusionado
-  desde el 14/12 está en la calle. Ningún correo de Vercel en 48 h. Recordatorio: una cuenta gratuita pausada no vuelve sola, y el
-  Dakar (y nuestra rebaja) empieza el 9 de enero.
+- **Vercel: Andrés ha pasado la cuenta a Pro hoy a media mañana** (por la mañana seguía "Account is blocked"). Según su captura de Uso,
+  lo que la llenó fueron las **ISR Writes: 201K de 200K** (CPU 3 h 7 min de 4 h); sin pagar, volvía sola hacia el 13/1. Este commit
+  sirve también para lanzar el despliegue de todo lo fusionado desde el 14/12. Vigilar en Uso que las ISR Writes crezcan despacio.
 - **⚠️ Ventas (Stripe): sin datos por séptimo día.** El conector de Stripe pide reconexión (también Notion). Gmail (48 h) sin avisos de
   pedido ni de Printful: lo probable es 0.
 - **Gmail (48 h):** ni contactos de la web ni de la tienda. Solo lo ya visto (PDE Agency, 24/12) y avisos de Google.
