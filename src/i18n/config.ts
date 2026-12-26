@@ -34,6 +34,7 @@ const routes = {
   news: { es: "/noticias", x: "/news" },
   giftCard: { es: "/tarjeta-regalo", x: "/gift-card" },
   starlink: { es: "/starlink", x: "/starlink" },
+  tees4x4: { es: "/tienda/camisetas-4x4", x: "/shop/4x4-t-shirts" },
 } as const;
 export type RouteKey = keyof typeof routes;
 
