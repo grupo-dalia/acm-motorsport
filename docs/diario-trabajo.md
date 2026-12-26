@@ -39,6 +39,11 @@ camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfeh
 - En local no hay Printful (catálogo de demo), así que la rejilla sale vacía con un enlace a la tienda. **Comprobar con el catálogo
   real cuando vuelva Vercel** que salen las ~20 camisetas 4x4.
 
+3. **Catálogo: revisión diaria en vez de regenerar cada 6 horas** (decidido con Andrés). La copia del catálogo dura una semana; cada
+   día a las 05:41 (hora de Madrid) un cron pregunta a Printful y compara: si no ha cambiado nada, no se rehace ninguna página; si
+   hay prenda nueva, precio o foto distinta, se rehacen según se visitan. Campañas y plazos siguen entrando a su hora. Objetivo: que
+   las ISR Writes de Vercel (lo que bloqueó la cuenta) crezcan muy despacio.
+
 ### Qué espero
 - Nada visible hasta que vuelva Vercel. Después, que esta página sea la que Google enseñe para "camisetas 4x4" y sus versiones,
   en vez de no salir. Pedir indexación de las seis en Search Console en cuanto despliegue.
