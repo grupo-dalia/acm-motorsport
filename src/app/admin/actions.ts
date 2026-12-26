@@ -35,7 +35,7 @@ export async function toggleLeadHandled(form: FormData) {
   revalidatePath("/admin");
 }
 
-/** Trae ya los productos, precios y fotos de Printful, sin esperar a que caduque la caché de 6 horas. */
+/** Trae ya los productos, precios y fotos de Printful, sin esperar a la revisión diaria. */
 export async function refreshCatalog() {
   if (!(await currentAdmin())) throw new Error("No autorizado");
   updateTag("printful");

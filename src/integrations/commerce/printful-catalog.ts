@@ -6,9 +6,11 @@ import type { CategorySlug, ColorOption, Product, ProductArtKind, Variant } from
 /**
  * Catálogo desde la tienda "Manual order platform / API" de Printful (API v1, Products API).
  * Lo que Andrés crea en Printful aparece en la web con fotos, tallas, colores y precio de venta.
- * Se cachea 6 horas (o hasta el próximo cambio de campaña o de plazo). El catálogo lo usa el layout, así que este
- * tiempo es el de TODAS las páginas: con 10 minutos se agotó la CPU del plan de Vercel y la web se paró (14/12/2026).
- * Para ver antes un cambio hecho en Printful: botón «Actualizar catálogo» en /admin. Si Printful falla, la tienda sigue con el último catálogo bueno o el demo.
+ * El catálogo lo usa el layout, así que su caché manda sobre TODAS las páginas: con 10 minutos se agotó el plan de Vercel
+ * (14/12/2026: 201K de 200K "ISR Writes"). Desde el 26/12 la caché dura una semana (o hasta el próximo cambio de campaña
+ * o de plazo) y una revisión diaria (/api/catalogo/revisar, cron de vercel.json) pregunta a Printful si algo ha cambiado:
+ * solo entonces se vuelven a montar las páginas. Para verlo al momento: botón «Actualizar catálogo» en /admin.
+ * Si Printful falla, la tienda sigue con el último catálogo bueno o el demo.
  */
 type PfSyncProduct = { id: number; external_id: string; name: string; thumbnail_url: string | null; is_ignored: boolean };
 type PfFile = { type: string; preview_url: string | null; thumbnail_url: string | null };
@@ -28,29 +30,39 @@ type PfSyncVariant = {
 };
 
 const API = "https://api.printful.com";
-const REVALIDATE = 6 * 3600;
+const REVALIDATE = 7 * 24 * 3600;
 export const PRINTFUL_TAG = "printful";
 
-async function pf<T>(path: string, key: string, storeId?: string): Promise<T> {
+async function pf<T>(path: string, key: string, storeId?: string, fresh = false): Promise<T> {
   const res = await fetch(`${API}${path}`, {
     headers: { Authorization: `Bearer ${key}`, ...(storeId ? { "X-PF-Store-Id": storeId } : {}) },
-    next: { revalidate: secondsUntilPricingChange(REVALIDATE), tags: [PRINTFUL_TAG] },
+    ...(fresh ? { cache: "no-store" as const } : { next: { revalidate: secondsUntilPricingChange(REVALIDATE), tags: [PRINTFUL_TAG] } }),
   });
   if (!res.ok) throw new Error(`Printful ${res.status} ${path}: ${(await res.text()).slice(0, 200)}`);
   return ((await res.json()) as { result: T }).result;
 }
 
-export async function fetchPrintfulCatalog(key: string, storeId?: string): Promise<Product[]> {
+/** `fresh`: salta la caché y pregunta a Printful ahora (solo para la revisión diaria). */
+export async function fetchPrintfulCatalog(key: string, storeId?: string, { fresh = false } = {}): Promise<Product[]> {
   const list: PfSyncProduct[] = [];
   for (let offset = 0; offset < 500; offset += 100) {
-    const page = await pf<PfSyncProduct[]>(`/store/products?limit=100&offset=${offset}`, key, storeId);
+    const page = await pf<PfSyncProduct[]>(`/store/products?limit=100&offset=${offset}`, key, storeId, fresh);
     list.push(...page);
     if (page.length < 100) break;
   }
   const details = await Promise.all(
-    list.filter((p) => !p.is_ignored).map((p) => pf<{ sync_product: PfSyncProduct; sync_variants: PfSyncVariant[] }>(`/store/products/${p.id}`, key, storeId)),
+    list.filter((p) => !p.is_ignored).map((p) => pf<{ sync_product: PfSyncProduct; sync_variants: PfSyncVariant[] }>(`/store/products/${p.id}`, key, storeId, fresh)),
   );
   return details.map(({ sync_product, sync_variants }, i) => toProduct(sync_product, sync_variants.filter((v) => !v.is_ignored), i)).filter((p): p is Product => p !== null);
+}
+
+/** Huella de lo que se ve en la web (productos, variantes, precios, disponibilidad y fotos). Igual huella = nada que actualizar. */
+export function catalogFingerprint(products: Product[]): string {
+  return JSON.stringify(
+    products
+      .map((p) => [p.id, p.name, p.category, p.variants.map((v) => [v.id, v.priceCents, v.available, v.colorId, v.size]), p.images ?? {}] as const)
+      .sort((a, b) => a[0].localeCompare(b[0])),
+  );
 }
 
 export function toProduct(sp: PfSyncProduct, vs: PfSyncVariant[], index: number): Product | null {

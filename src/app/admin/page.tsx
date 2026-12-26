@@ -78,7 +78,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[8px] border border-line-dark p-6">
         <div>
           <h2 className="t-title">Catálogo de Printful</h2>
-          <p className="mt-2 text-slate">La web lo revisa cada 6 horas. Si acabas de cambiar un producto o un precio, tráelo ya.</p>
+          <p className="mt-2 text-slate">La web pregunta a Printful una vez al día si hay cambios. Si acabas de cambiar un producto o un precio, tráelo ya.</p>
           {catalogo === "ok" && <p role="status" className="mt-2 font-medium">Listo: la próxima visita ya carga el catálogo nuevo.</p>}
         </div>
         <form action={refreshCatalog}><Button variant="outline" size="sm">Actualizar catálogo</Button></form>
