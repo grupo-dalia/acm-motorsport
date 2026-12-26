@@ -9,6 +9,7 @@ import { AffiliateBox } from "@/components/news/affiliate-box";
 import { ProductInline } from "@/components/news/product-inline";
 import { ShopPick } from "@/components/news/shop-pick";
 import { ReyesStrip } from "@/components/navidad/reyes-strip";
+import { GameCard } from "@/components/juego/game-card";
 import { ArticleCard } from "@/components/news/article-card";
 import { articleLanguages, coverOf, getArticle, getArticles, type NewsLocale } from "@/lib/news";
 import { categoryLabel } from "@/lib/news-categories";
@@ -161,6 +162,8 @@ export async function ArticlePage({ params, locale = "es" }: { params: Params; l
             </ul>
           </section>
         )}
+
+        {a.category === "rally-raid" && <GameCard locale={locale} className="mt-16 max-w-[920px]" />}
 
         <ShopPick article={a} locale={locale} className="mt-20 max-w-[920px]" />
 

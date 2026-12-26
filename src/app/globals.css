@@ -30,6 +30,9 @@
   --radius-btn: 4px;
 }
 
+/* Móvil tumbado: poca altura */
+@custom-variant short (@media (max-height: 480px));
+
 @layer base {
   :root { color-scheme: dark; }
   html { -webkit-text-size-adjust: 100%; overflow-x: clip; }

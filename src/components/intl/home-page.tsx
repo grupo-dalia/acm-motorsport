@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
+import { GameCard } from "@/components/juego/game-card";
 import { ProductCard } from "@/components/shop/product-card";
 import { catalog } from "@/integrations/commerce";
 import { localizeProduct } from "@/i18n/product";
@@ -53,6 +54,7 @@ export async function HomeIntl({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
+          <GameCard locale={locale} className="mt-4 min-h-[280px]" />
           {products.length > 0 && (
             <div className="mt-20">
               <h2 className="t-display">{t.bestSellers}</h2>
