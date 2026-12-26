@@ -152,12 +152,12 @@ export class GameView {
   private camYaw: number; private camPos = new THREE.Vector3(); private shake = 0; private first = true;
   private spin = 0; private bob = 0; private bobV = 0; private lastVy = 0;
   private dpr: number; private slow = 0; private frames = 0;
+  private dirty = true; private sizeW = 0; private sizeH = 0; private sizeDpr = 0;
 
   constructor(private canvas: HTMLCanvasElement, private course: Course) {
     const look = (this.look = looks[course.stage.theme]);
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     this.dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-    this.renderer.setPixelRatio(this.dpr);
     this.camYaw = course.path.h[0]!;
     const alt = (look.sunAlt * Math.PI) / 180, az = (look.sunAz * Math.PI) / 180;
     const sunDir = new THREE.Vector3(Math.sin(az) * Math.cos(alt), Math.sin(alt), -Math.cos(az) * Math.cos(alt));
@@ -403,8 +403,19 @@ export class GameView {
     for (const [k, m] of this.chunks) { const [a, b] = k.split(",").map(Number); m.visible = Math.hypot(a! - cx, b! - cz) <= VIEW + 1; }
   }
 
-  resize() {
+  /**
+   * Cambiar el tamaño del lienzo borra lo pintado. Si se hace después de pintar (ResizeObserver, o al bajar la resolución
+   * en un móvil lento), ese fotograma sale en negro: es el parpadeo que veían en iPhone. Por eso solo se marca aquí y se
+   * aplica al principio del siguiente render, justo antes de pintar.
+   */
+  resize() { this.dirty = true; }
+
+  private applySize() {
     const w = this.canvas.clientWidth || 1, h = this.canvas.clientHeight || 1;
+    this.dirty = false;
+    if (w === this.sizeW && h === this.sizeH && this.dpr === this.sizeDpr) return;
+    this.sizeW = w; this.sizeH = h; this.sizeDpr = this.dpr;
+    this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     (this.dust.material as THREE.ShaderMaterial).uniforms.uH!.value = h * this.dpr * 0.9;
@@ -415,6 +426,7 @@ export class GameView {
 
   /** `orbit`: cámara de presentación, para la salida y la llegada. `shift` descentra el coche (se usa para sacar la portada) y `drop` lo sube en pantalla. */
   render(s: Sim, dt: number, braking: boolean, orbit?: { angle: number; dist: number; height: number; shift?: number; drop?: number }) {
+    if (this.dirty) this.applySize();
     const portrait = this.camera.aspect < 1;
     this.refreshProps(s.x, s.z);
     const v = Math.abs(s.speed), car = this.car;
@@ -475,7 +487,7 @@ export class GameView {
     // Si el móvil no llega, se baja la resolución en vez de dar tirones
     if (++this.frames > 40 && !orbit) {
       this.slow = dt > 0.027 ? this.slow + 1 : Math.max(0, this.slow - 0.5);
-      if (this.slow > 45 && this.dpr > 0.75) { this.dpr = Math.max(0.75, this.dpr * 0.8); this.renderer.setPixelRatio(this.dpr); this.resize(); this.slow = 0; }
+      if (this.slow > 45 && this.dpr > 0.75) { this.dpr = Math.max(0.75, this.dpr * 0.8); this.resize(); this.slow = 0; }
     }
   }
 
@@ -483,9 +495,10 @@ export class GameView {
   photo(s: Sim, w: number, h: number): HTMLCanvasElement {
     const out = document.createElement("canvas"); out.width = w; out.height = h;
     this.renderer.setPixelRatio(1); this.renderer.setSize(w, h, false); this.camera.aspect = w / h;
+    this.dirty = false; this.sizeW = 0; // que este render use el tamaño de la foto y el siguiente vuelva al de pantalla
     this.render(s, 0.0001, false, { angle: 0.75, dist: 9.8, height: 1.35, drop: -0.7 });
     out.getContext("2d")!.drawImage(this.canvas, 0, 0);
-    this.renderer.setPixelRatio(this.dpr); this.resize();
+    this.resize();
     return out;
   }
 
