@@ -21,7 +21,7 @@ const GUIDE = "como-leer-un-roadbook-dakar";
 
 export function gameMetadata(locale: Locale): Metadata {
   const t = gameT(locale);
-  return pageMetadata({ title: t.seoTitle, description: t.seoDescription, path: href(locale, "game"), image: "/juego/compartir.jpg", languages: languagesFor("game"), locale: ogLocale[locale] });
+  return pageMetadata({ title: t.seoTitle, description: t.seoDescription, path: href(locale, "game"), image: `/juego/compartir-${locale}.jpg`, languages: languagesFor("game"), locale: ogLocale[locale] });
 }
 
 /** Página del juego en los seis idiomas. Estática: la etapa de hoy la decide el navegador con la fecha de Madrid. */
@@ -46,7 +46,7 @@ export async function GamePage({ locale }: { locale: Locale }) {
       <JsonLd data={{ ...faqLd(t.faqs), inLanguage: locale }} />
       <JsonLd
         data={{
-          "@context": "https://schema.org", "@type": "VideoGame", name: t.crumb, description: t.seoDescription, url: absoluteUrl(path), image: absoluteUrl("/juego/compartir.jpg"),
+          "@context": "https://schema.org", "@type": "VideoGame", name: t.crumb, description: t.seoDescription, url: absoluteUrl(path), image: absoluteUrl(`/juego/compartir-${locale}.jpg`),
           inLanguage: locale, genre: "Rally raid", gamePlatform: "Web browser", applicationCategory: "Game", operatingSystem: "Any", isAccessibleForFree: true,
           offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
         }}

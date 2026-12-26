@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils";
 import { GameAudio } from "./audio";
 import { clock, saveBest, stageName, stageRoute, type StageResult } from "./shared";
 import { GameView } from "./view";
+import { ArcadeEntry } from "./ranking";
+import { drawStory } from "./story";
 import { Vignette } from "./vignette";
 
 type Phase = "loading" | "ready" | "count" | "run" | "paused" | "finishing" | "done" | "error";
@@ -34,6 +36,7 @@ export default function Play({ stage, t, path, shopHref, guideHref, product, onE
   const [lost, setLost] = useState(false);
   const [touch] = useState(() => window.matchMedia("(pointer: coarse)").matches);
   const [result, setResult] = useState<(StageResult & { medal: Medal; record: boolean }) | null>(null);
+  const [photo, setPhoto] = useState<HTMLCanvasElement | null>(null);
   const keys = useRef(new Set<string>()), pad = useRef({ steer: 0, gas: 0, brake: 0 }), kSteer = useRef(0);
 
   const say = useCallback((text: string, bad = false) => setToast({ text, bad, id: performance.now() }), []);
@@ -98,7 +101,11 @@ export default function Play({ stage, t, path, shopHref, guideHref, product, onE
       const portrait = canvas.clientHeight > canvas.clientWidth;
       v.render(s, dt, inp.brake > 0 && s.speed > 0.5, p === "ready" || p === "done" ? { angle, dist: portrait ? 9.5 : 7, height: 1.7, drop: p === "done" && portrait ? 3.2 : 0 } : undefined);
       if (p === "run") snd.update(s.speed, inp.gas, !s.air); else if (p === "count") snd.update(0, 0.3, true);
-      if (p === "finishing" && now - doneAt > 1500) { snd.silence(); setPhase("done"); }
+      if (p === "finishing" && now - doneAt > 1500) {
+        snd.silence();
+        try { setPhoto(v.photo(s, 1080, 1920)); } catch { /* sin foto no hay historia, pero el resultado sale igual */ }
+        setPhase("done");
+      }
 
       const nd = course.nodes[Math.max(s.node, 1)]!, remain = Math.max(0, nd.s - s.trip);
       set("speed", String(Math.round(Math.abs(s.speed) * 3.6))); set("trip", (s.trip / 1000).toFixed(2)); set("cap", `${heading(s)}°`);
@@ -125,7 +132,7 @@ export default function Play({ stage, t, path, shopHref, guideHref, product, onE
     const s = sim.current!;
     Object.assign(s, createSim(course));
     pad.current = { steer: 0, gas: 0, brake: 0 }; keys.current.clear();
-    setResult(null); setNode(1); setLost(false); setCount(3); setPhase("count");
+    setResult(null); setPhoto(null); setNode(1); setLost(false); setCount(3); setPhase("count");
   }, [course, setPhase]);
 
   const begin = useCallback(() => { audio.current?.start(); restart(); }, [restart]);
@@ -274,7 +281,7 @@ export default function Play({ stage, t, path, shopHref, guideHref, product, onE
         </div>
       )}
 
-      {phase === "done" && result && <Result {...{ stage, t, path, shopHref, guideHref, product, onExit, course, result }} onAgain={begin} />}
+      {phase === "done" && result && <Result {...{ stage, t, path, shopHref, guideHref, product, onExit, course, result, photo }} onAgain={begin} />}
     </div>
   );
 }
@@ -303,7 +310,7 @@ function Pedal({ label, onChange, className }: { label: string; onChange: (v: nu
 const SQUARE = { ok: "🟩", missed: "🟥", pending: "🟥" } as const;
 const MEDAL = { gold: "🥇", silver: "🥈", bronze: "🥉" } as const;
 
-function Result({ stage, t, path, shopHref, guideHref, product, onExit, onAgain, course, result: r }: Props & { course: Course; onAgain: () => void; result: StageResult & { medal: Medal; record: boolean } }) {
+function Result({ stage, t, path, shopHref, guideHref, product, onExit, onAgain, course, result: r, photo }: Props & { course: Course; photo: HTMLCanvasElement | null; onAgain: () => void; result: StageResult & { medal: Medal; record: boolean } }) {
   const x = t.result, [copied, setCopied] = useState(false);
   const missed = r.wps.filter((w) => w !== "ok").length, goal = targets(course);
   const nextMedal = r.medal === "gold" ? null : r.medal === "silver" ? "gold" : r.medal === "bronze" ? "silver" : "bronze";
@@ -315,6 +322,24 @@ function Result({ stage, t, path, shopHref, guideHref, product, onExit, onAgain,
       await navigator.clipboard.writeText(`${text}\n${url}`);
       setCopied(true); setTimeout(() => setCopied(false), 1800);
     } catch { /* cancelado */ }
+  };
+  // La historia se prepara al llegar: así, al pulsar, el móvil abre el menú de compartir al momento.
+  const [story, setStory] = useState<File | null>(null), [storyDone, setStoryDone] = useState(false);
+  const site = `${window.location.host.replace(/^www\./, "")}${path}`, link = `https://${window.location.host}${path}?e=${stage.id}`;
+  const stageLabel = stageName(stage, t), routeLabel = stageRoute(stage, t), squares = r.wps.map((w) => SQUARE[w]).join(""), medal = r.medal ? MEDAL[r.medal] : "", timeLabel = clock(r.total);
+  useEffect(() => {
+    if (!photo) return;
+    let alive = true;
+    void drawStory(photo, { kicker: `ACM · ${t.crumb}`.toUpperCase(), stage: stageLabel.toUpperCase(), route: routeLabel.toUpperCase(), time: timeLabel, wps: squares, medal, challenge: x.challenge.toUpperCase(), link: site.toUpperCase() })
+      .then((cv) => cv.toBlob((b) => { if (alive && b) setStory(new File([b], "etapa-del-dia.jpg", { type: "image/jpeg" })); }, "image/jpeg", 0.9));
+    return () => { alive = false; };
+  }, [photo, t.crumb, stageLabel, routeLabel, timeLabel, squares, medal, x.challenge, site]);
+  const toStory = async () => {
+    if (!story) return;
+    navigator.clipboard?.writeText(link).catch(() => {});
+    setStoryDone(true);
+    if (navigator.canShare?.({ files: [story] })) { try { await navigator.share({ files: [story] }); } catch { /* cancelado */ } return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(story); a.download = story.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   };
   const row = "flex items-baseline justify-between gap-4 border-t border-line-dark py-2.5";
   const btn = "inline-flex h-12 items-center justify-center rounded-[var(--radius-btn)] px-6 font-semibold";
@@ -337,9 +362,12 @@ function Result({ stage, t, path, shopHref, guideHref, product, onExit, onAgain,
               </dl>
               {missed === 0 && <p className="text-slate">{x.clean}</p>}
               {nextMedal && <p className="mt-1 text-slate">{fill(x.nextMedal, { medal: x[nextMedal], time: clock(goal[nextMedal]) })}</p>}
+              <ArcadeEntry stage={stage.id} total={r.total} t={t.ranking} />
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <a href={`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`} target="_blank" rel="noopener noreferrer" className={cn(btn, "bg-[#1a7f4b] text-paper hover:bg-[#146a3d]")}>{x.whatsapp}</a>
                 <button type="button" onClick={share} className={cn(btn, "bg-ink text-paper hover:bg-ink/85")}>{copied ? x.copied : x.share}</button>
+                {story && <button type="button" onClick={toStory} className={cn(btn, "bg-racing text-paper hover:bg-racing-dark sm:col-span-2")}>{x.story}</button>}
+                {storyDone && <p role="status" className="rounded-[6px] bg-mist px-4 py-3 sm:col-span-2">{x.storyHint}</p>}
                 <button type="button" onClick={onAgain} className={cn(btn, "border border-ink/30 hover:bg-mist")}>{x.again}</button>
                 <button type="button" onClick={onExit} className={cn(btn, "border border-ink/30 hover:bg-mist")}>{x.close}</button>
               </div>

@@ -7,6 +7,7 @@ import { intlLocale, type Locale } from "@/i18n/config";
 import { fill, type GameT } from "@/i18n/juego";
 import { isOpen, madridDate, raceStages, stageById, stageOfDay, type Stage } from "@/domain/juego/stages";
 import { cn } from "@/lib/utils";
+import { TodayBoard } from "./ranking";
 import { clock, onBest, parseBest, readBestRaw, stageName, stageRoute } from "./shared";
 
 // Three.js no se descarga hasta que alguien pulsa "Correr".
@@ -27,7 +28,7 @@ function useGame(p: LobbyProps) {
   const product = playing?.products.map((s) => p.products[s]).find(Boolean) ?? Object.values(p.products)[0] ?? null;
   // En un portal: así tapa la cabecera y el aviso de cookies, que viven fuera de esta sección.
   const overlay = playing && createPortal(<Play key={playing.id} stage={playing} t={p.t} path={p.path} shopHref={p.shopHref} guideHref={p.guideHref} product={product} onExit={exit} />, document.body);
-  return { today, testing, best, setPlaying, overlay };
+  return { today, testing, best, playing, setPlaying, overlay };
 }
 
 /** Botón de la etapa de hoy (o la que venga en el enlace compartido, si ya está abierta). */
@@ -53,7 +54,7 @@ function Today(props: LobbyProps) {
 }
 
 function StageList(props: LobbyProps) {
-  const { t, locale } = props, { today, testing, best, setPlaying, overlay } = useGame(props);
+  const { t, locale } = props, { today, testing, best, playing, setPlaying, overlay } = useGame(props);
   const day = new Intl.DateTimeFormat(intlLocale[locale], { day: "numeric", month: "long", timeZone: "UTC" });
   return (
     <>
@@ -72,6 +73,7 @@ function StageList(props: LobbyProps) {
           );
         })}
       </ol>
+      {!playing && today && <TodayBoard stage={stageOfDay(today).id} t={t.ranking} />}
       {overlay}
     </>
   );

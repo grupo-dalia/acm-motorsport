@@ -26,6 +26,16 @@ Three.js solo se descarga al pulsar "Correr la etapa".
 - El nombre de la carrera solo aparece en esa explicación y en la primera pregunta frecuente (lo vigila `src/i18n/juego.test.ts`). Nada de logos ni marcas de terceros.
 - Prohibido usar imágenes de satélite de Google/Esri o el seguimiento en directo de la organización.
 
+## Ranking (como una recreativa)
+- Tres iniciales, sin registro. Tabla `juego_tiempos` y función `juego_guardar` en `supabase/migrations/0010_juego_ranking.sql`; API en `src/app/api/juego/route.ts`.
+- **Hay que ejecutar esa migración una vez** (Supabase → SQL Editor → pegar → Run). Mientras no esté, el juego funciona igual y la tabla no se enseña.
+- Ocupa muy poco: 100 tiempos por etapa y los entrenamientos se borran a los 8 días. La CDN responde las lecturas (20 s de caché).
+- El servidor rechaza etapas cerradas y tiempos imposibles. No es a prueba de tramposos con ganas.
+- Las vistas previas guardan con el prefijo `prueba:` y no tocan la tabla de verdad.
+
+## Historias de Instagram
+- "Subir a historias" crea una imagen 1080×1920 con tu coche y tu tiempo, copia el enlace y abre el menú de compartir del móvil.
+- Instagram **no** deja que una web meta el enlace pulsable: lo pone el jugador con el sticker "Enlace" (ya lo lleva copiado). La dirección va también escrita en la imagen.
+
 ## Pendiente
 - **Relieve real** (Copernicus DEM GLO-30 / SRTM + pistas de OpenStreetMap, citando las fuentes): hace falta permitir `overpass-api.de` y `copernicus-dem-30m.s3.amazonaws.com` en claude.ai → Configuración → Capacidades. Entraría sustituyendo `rawHeight` en `course.ts` por un mapa de alturas estático por etapa.
-- **Clasificación con nombres** (Supabase): segunda fase.

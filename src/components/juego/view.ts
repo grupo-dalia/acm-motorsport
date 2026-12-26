@@ -479,6 +479,16 @@ export class GameView {
     }
   }
 
+  /** Foto vertical del coche para las historias. */
+  photo(s: Sim, w: number, h: number): HTMLCanvasElement {
+    const out = document.createElement("canvas"); out.width = w; out.height = h;
+    this.renderer.setPixelRatio(1); this.renderer.setSize(w, h, false); this.camera.aspect = w / h;
+    this.render(s, 0.0001, false, { angle: 0.75, dist: 9.8, height: 1.35, drop: -0.7 });
+    out.getContext("2d")!.drawImage(this.canvas, 0, 0);
+    this.renderer.setPixelRatio(this.dpr); this.resize();
+    return out;
+  }
+
   dispose() {
     this.car.dispose();
     this.scene.traverse((o) => {
