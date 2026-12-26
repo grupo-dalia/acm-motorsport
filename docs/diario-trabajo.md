@@ -11,6 +11,45 @@ camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfeh
 
 ---
 
+## 2026-12-26 (sábado) · "camisetas 4x4" ya tiene una página que responda, en los 6 idiomas
+
+### Cómo vamos
+- **⚠️ Vercel sigue bloqueado** (decimotercer día): el último estado de main (25/12) es "Account is blocked". Nada de lo fusionado
+  desde el 14/12 está en la calle. Ningún correo de Vercel en 48 h. Recordatorio: una cuenta gratuita pausada no vuelve sola, y el
+  Dakar (y nuestra rebaja) empieza el 9 de enero.
+- **⚠️ Ventas (Stripe): sin datos por séptimo día.** El conector de Stripe pide reconexión (también Notion). Gmail (48 h) sin avisos de
+  pedido ni de Printful: lo probable es 0.
+- **Gmail (48 h):** ni contactos de la web ni de la tienda. Solo lo ya visto (PDE Agency, 24/12) y avisos de Google.
+- **Instagram (Metricool):** 21.464 (24/12) → **21.470** (25/12); 4 publicaciones contadas el 25/12. Sin tocar nada (orden de Andrés).
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en camiseta rally, dakar 2027 fechas, t-shirt 4x4, 4x4 T-Shirt Geschenk,
+  qué es un rally de regularidad ni dorsales dakar 2027. Con la web parada, lo esperable. Lo que sí se ve: en "camiseta rally",
+  "t-shirt 4x4" y "4x4 T-Shirt Geschenk" Google enseña **páginas de categoría** de tiendas (Walmart, Decathlon, eBay, Kaufland), no fichas sueltas.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **Colección "Camisetas 4x4" en los 6 idiomas** ([PR #105](https://github.com/grupo-dalia/acm-motorsport/pull/105)): `/tienda/camisetas-4x4`, `/en|pt|fr|it|de/shop/4x4-t-shirts`.
+   Llevamos semanas vigilando "camisetas 4x4", "4x4 t-shirt", "t-shirt 4x4", "maglietta 4x4" y "4x4 T-Shirt" y no teníamos ninguna
+   página que se llamara así: la tienda se titula "Tienda oficial" y cada ficha compite sola. Ahora hay una página por idioma con la
+   palabra en el título (seoTitle ≤62, descripción ≤160), texto propio, todas las camisetas de todoterreno (y las sudaderas a juego)
+   sacadas del catálogo de Printful por su slug, qué te llevas (Bella+Canvas 3001, DTG, envío, garantía), FAQ con datos estructurados,
+   ItemList, migas, hreflang entre las seis y en el sitemap. Envío con cifras solo en español (4,95 €, gratis desde 60 €); fuera, "lo
+   ves antes de pagar". Nada inventado: ni opiniones, ni stock, ni marcas.
+2. **La tienda de cada idioma enlaza a la colección** con una tarjeta roja arriba del todo (en ES, encima de recambios y descuentos,
+   que pasan a negro). Tests nuevos: rutas, cambio de idioma, límites SEO, palabra clave en el título y sin € fuera del español.
+- En local no hay Printful (catálogo de demo), así que la rejilla sale vacía con un enlace a la tienda. **Comprobar con el catálogo
+  real cuando vuelva Vercel** que salen las ~20 camisetas 4x4.
+
+### Qué espero
+- Nada visible hasta que vuelva Vercel. Después, que esta página sea la que Google enseñe para "camisetas 4x4" y sus versiones,
+  en vez de no salir. Pedir indexación de las seis en Search Console en cuanto despliegue.
+
+### Mañana (domingo 27)
+- Estado de Vercel y de Stripe.
+- Si hay hueco: colección gemela de sudaderas, o meter la colección 4x4 en los enlaces de las guías del Pajero MK1 y de regularidad.
+- **5 de enero: zonas de público de Portugal** en "ver el Dakar" (6 idiomas).
+
+---
+
 ## 2026-12-25 (viernes, Navidad) · Starlink ya habla seis idiomas, y el que llega por una guía extranjera encuentra la página
 
 ### Cómo vamos

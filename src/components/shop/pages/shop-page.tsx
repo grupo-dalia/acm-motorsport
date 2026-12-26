@@ -15,6 +15,7 @@ import { effectiveCommerceMode } from "@/lib/env";
 import { href as lhref, languagesFor, ogLocale, type Locale } from "@/i18n/config";
 import { shopT } from "@/i18n/shop";
 import { localizeProduct } from "@/i18n/product";
+import { tees4x4T } from "@/i18n/tees-4x4";
 
 export function shopMetadata(locale: Locale = "es"): Metadata {
   const t = shopT(locale);
@@ -30,20 +31,28 @@ export async function ShopPage({ locale = "es" }: { locale?: Locale }) {
   const root = lhref(locale, "shop");
   const products = (await catalog.listProducts()).map((p) => localizeProduct(p, locale));
   const es = locale === "es";
+  const tees = tees4x4T(locale);
 
   return (
     <>
       <PageHero tone="paper" title={t.shop} lead={t.shopLead} crumbs={[{ label: t.shop, href: root }]} home={es ? undefined : { label: siteT(locale).home, href: lhref(locale, "home") }}>
         {effectiveCommerceMode() !== "live" && <p className="mt-8 inline-block rounded-[6px] bg-mist px-4 py-3 t-small">{t.testMode}</p>}
+        <Link href={lhref(locale, "tees4x4")} className="mt-6 flex max-w-xl items-center gap-4 rounded-[6px] bg-racing p-5 text-paper no-underline hover:bg-racing-dark">
+          <span className="flex-1">
+            <span className="block t-sub">{tees.shopCardTitle}</span>
+            <span className="block t-small opacity-85">{tees.shopCardText}</span>
+          </span>
+          <span aria-hidden className="text-2xl">→</span>
+        </Link>
         {es && <>
-        <Link href="/tienda/recambios" prefetch={false} className="mt-6 flex max-w-xl items-center gap-4 rounded-[6px] bg-ink p-5 text-paper no-underline hover:bg-ink/90">
+        <Link href="/tienda/recambios" prefetch={false} className="mt-3 flex max-w-xl items-center gap-4 rounded-[6px] bg-ink p-5 text-paper no-underline hover:bg-ink/90">
           <span className="flex-1">
             <span className="block t-sub">Recambios 4x4</span>
             <span className="block t-small opacity-75">Mitsubishi Pajero y Lada Niva, por marca y modelo, con Euro4x4parts.</span>
           </span>
           <span aria-hidden className="text-2xl">→</span>
         </Link>
-        <Link href="/descuentos" className="mt-3 flex max-w-xl items-center gap-4 rounded-[6px] bg-racing p-5 text-paper no-underline hover:bg-racing-dark">
+        <Link href="/descuentos" className="mt-3 flex max-w-xl items-center gap-4 rounded-[6px] bg-ink p-5 text-paper no-underline hover:bg-ink/90">
           <span className="flex-1">
             <span className="block t-sub">Códigos de descuento</span>
             <span className="block t-small opacity-85">Euro4x4parts, Full Carx, Starlink y más, con enlace directo.</span>
