@@ -162,7 +162,15 @@ export default function Play({ stage, t, path, shopHref, guideHref, product, onE
     window.addEventListener("keydown", down); window.addEventListener("keyup", up); window.addEventListener("blur", blur);
     const html = document.documentElement, old = html.style.overflow;
     html.style.overflow = "hidden"; root.current?.focus();
-    return () => { window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); window.removeEventListener("blur", blur); html.style.overflow = old; };
+    // iPhone: al machacar el freno o el gas, Safari seleccionaba texto y sacaba el menú de copiar y pegar (y la lupa).
+    // Cancelar el toque nativo en los mandos lo evita; los eventos pointer, que son los que usa el juego, siguen llegando.
+    const el = root.current;
+    const noSelect = (e: TouchEvent) => { if ((e.target as Element | null)?.closest?.("[data-ctl]")) e.preventDefault(); };
+    el?.addEventListener("touchstart", noSelect, { passive: false });
+    el?.addEventListener("touchend", noSelect, { passive: false });
+    const noMenu = () => { if (phaseRef.current === "run" || phaseRef.current === "count") window.getSelection()?.removeAllRanges(); };
+    document.addEventListener("selectionchange", noMenu);
+    return () => { window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); window.removeEventListener("blur", blur); html.style.overflow = old; el?.removeEventListener("touchstart", noSelect); el?.removeEventListener("touchend", noSelect); document.removeEventListener("selectionchange", noMenu); };
   }, [back, onExit, pauseGame]);
 
   const onSteer = useCallback((v: number) => { pad.current.steer = v; }, []);
@@ -178,7 +186,7 @@ export default function Play({ stage, t, path, shopHref, guideHref, product, onE
   const icon = "pointer-events-auto grid size-11 place-items-center rounded-full bg-ink/55 text-paper backdrop-blur-sm";
 
   return (
-    <div ref={root} tabIndex={-1} role="dialog" aria-modal="true" aria-label={`${t.crumb}: ${stageName(stage, t)}`} data-lenis-prevent className="fixed inset-0 z-[90] select-none overflow-hidden bg-midnight text-paper outline-none [-webkit-touch-callout:none]">
+    <div ref={root} tabIndex={-1} role="dialog" aria-modal="true" aria-label={`${t.crumb}: ${stageName(stage, t)}`} data-lenis-prevent className="fixed inset-0 z-[90] select-none overflow-hidden bg-midnight text-paper outline-none [-webkit-touch-callout:none] [-webkit-user-select:none]">
       <div ref={stageBox} className="absolute inset-0" />
 
       {playing && (
@@ -295,7 +303,7 @@ function SteerPad({ label, onChange }: { label: string; onChange: (v: number) =>
   };
   const end = () => { setX(0); onChange(0); };
   return (
-    <div role="slider" aria-label={label} aria-valuemin={-100} aria-valuemax={100} aria-valuenow={Math.round(x * 100)} onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); at(e); }} onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) at(e); }} onPointerUp={end} onPointerCancel={end} onContextMenu={(e) => e.preventDefault()} className="pointer-events-auto relative flex h-[92px] w-[46%] max-w-[260px] items-center justify-between rounded-[14px] short:max-w-[210px] border border-paper/30 bg-ink/45 px-3 [touch-action:none]">
+    <div role="slider" aria-label={label} aria-valuemin={-100} aria-valuemax={100} aria-valuenow={Math.round(x * 100)} onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); at(e); }} onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) at(e); }} onPointerUp={end} onPointerCancel={end} onContextMenu={(e) => e.preventDefault()} data-ctl className="pointer-events-auto relative flex h-[92px] w-[46%] max-w-[260px] items-center justify-between rounded-[14px] short:max-w-[210px] border border-paper/30 bg-ink/45 px-3 [touch-action:none]">
       <ChevronLeft aria-hidden className="size-8" /><ChevronRight aria-hidden className="size-8" />
       <span className="absolute left-1/2 top-1/2 -ml-7 -mt-7 size-14 rounded-full bg-paper/85" style={{ transform: `translateX(${x * 58}px)` }} />
     </div>
@@ -304,7 +312,7 @@ function SteerPad({ label, onChange }: { label: string; onChange: (v: number) =>
 
 function Pedal({ label, onChange, className }: { label: string; onChange: (v: number) => void; className: string }) {
   const off = () => onChange(0);
-  return <button type="button" onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); onChange(1); }} onPointerUp={off} onPointerCancel={off} onLostPointerCapture={off} onContextMenu={(e) => e.preventDefault()} className={cn("pointer-events-auto rounded-[14px] text-xs font-semibold [touch-action:none]", className)}>{label}</button>;
+  return <button type="button" onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); onChange(1); }} onPointerUp={off} onPointerCancel={off} onLostPointerCapture={off} onContextMenu={(e) => e.preventDefault()} data-ctl className={cn("pointer-events-auto select-none rounded-[14px] text-xs font-semibold [-webkit-touch-callout:none] [-webkit-user-select:none] [touch-action:none]", className)}>{label}</button>;
 }
 
 const SQUARE = { ok: "🟩", missed: "🟥", pending: "🟥" } as const;
