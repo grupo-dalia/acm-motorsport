@@ -5,10 +5,20 @@ import { useLocale } from "@/i18n/use-locale";
 import { Logo } from "./logo";
 import { legalNav, mainNav, site } from "@/content/site";
 import { siteT } from "@/i18n/site";
-import { href, manualsHref, sponsorshipHref } from "@/i18n/config";
+import { href, manualsHref, sponsorshipHref, type Locale } from "@/i18n/config";
 import { Container } from "@/components/ui/container";
 import { CookiePrefsButton } from "@/components/consent/cookie-consent";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
+
+/** Enlaces del pie a las colecciones (enlazado interno en todas las páginas). Nombres como en src/i18n/tees-4x4.ts y hoodies.ts. */
+const collections: Record<Locale, { tees: string; hoodies: string }> = {
+  es: { tees: "Camisetas 4x4", hoodies: "Sudaderas" },
+  en: { tees: "4x4 T-shirts", hoodies: "Hoodies" },
+  pt: { tees: "T-shirts 4x4", hoodies: "Sweatshirts" },
+  fr: { tees: "T-shirts 4x4", hoodies: "Sweats" },
+  it: { tees: "Magliette 4x4", hoodies: "Felpe" },
+  de: { tees: "4x4 T-Shirts", hoodies: "Hoodies" },
+};
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -27,6 +37,8 @@ export function Footer() {
         <nav aria-label="Secciones" className="lg:col-span-2 lg:col-start-8">
           <ul className="space-y-3">
             {nav.map((i) => <li key={i.href}><Link href={i.href} className="hover:underline">{i.label}</Link></li>)}
+            <li><Link href={href(locale, "tees4x4")} className="hover:underline">{collections[locale].tees}</Link></li>
+            <li><Link href={href(locale, "hoodies")} className="hover:underline">{collections[locale].hoodies}</Link></li>
             <li><Link href="/contacto" className="hover:underline">{st.contact}</Link></li>
           </ul>
         </nav>

@@ -7,7 +7,48 @@ camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en 
 4x4 T-Shirt Geschenk · camiseta sin plomo 98 · camiseta rally regalo · camiseta rally todoterreno · cómo leer un roadbook ·
 Starlink Mini 12V Auto · dorsales dakar 2027 · dakar 2027 entry list · Dakar 2027 Startnummern · liste engagés dakar 2027 · cómo leer un roadbook dakar · how to read a rally roadbook · qué es un rally de regularidad · rali de regularidade ·
 rallye de régularité · rally di regolarità · Gleichmäßigkeitsrallye · dakar 2027 portimão · dónde ver el dakar 2027 algarve · dakar 2027 almería puerto · requisitos para correr el dakar ·
-camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfehlungslink · Starlink Mini carro Portugal.
+camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfehlungslink · Starlink Mini carro Portugal · sudaderas 4x4 · sweat 4x4 homme · 4x4 hoodie · felpa 4x4 · acmmotorsport camisetas.
+
+---
+
+## 2026-12-27 (domingo) · la web vuelve a estar en la calle; sudaderas con página propia y el club deja de hablar solo español
+
+### Cómo vamos
+- **✅ Vercel funciona otra vez.** El despliegue de main del 26/12 (13:13) terminó bien y la web responde: comprobado `/tienda`,
+  la portada y la colección `/tienda/camisetas-4x4` con el catálogo real de Printful: **19 prendas** (17 camisetas y 2 sudaderas),
+  también en `/en/shop/4x4-t-shirts`. La tienda enseña 38 productos y el aviso de "última hora" para Reyes.
+- **Ventas (Stripe, vuelve a funcionar):** 9 sesiones de pago en total en la cuenta y **todas son pruebas internas**
+  (hola@ / la cuenta de Andrés; la última, el 7/12). **0 ventas y 0 carritos abandonados de clientes reales**, también desde que la
+  web volvió ayer. Nadie ha llegado al pago todavía.
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos. Solo el recibo de Vercel Pro (26/12) y el aviso de inicio de sesión.
+- **Instagram (Metricool):** 21.470 (25/12) → **21.477** (26/12); 3 publicaciones contadas el 26/12. Sin tocar nada (orden de Andrés).
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en camisetas 4x4, sudaderas 4x4, pajero mk1, camisola 4x4, sweat 4x4 homme,
+  dónde ver el dakar 2027 portimão ni "acmmotorsport camisetas" (tampoco por marca: Google aún no ha vuelto a pasar tras 12 días caída).
+  En "sudaderas 4x4" y "sweat 4x4 homme" vuelven a salir solo páginas de categoría (Decathlon, Zalando, Redbubble, Polaris).
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **Colección "Sudaderas" en los 6 idiomas** ([PR #110](https://github.com/grupo-dalia/acm-motorsport/pull/110)): `/tienda/sudaderas`, `/en|pt|fr|it|de/shop/hoodies`. Es enero y lo que
+   se compra para el frío es sudadera, pero las 5 que tenemos solo salían mezcladas en la tienda. Ahora tienen su página por idioma,
+   con la búsqueda en el título ("sudaderas 4x4", "4x4 hoodies", "sweatshirts 4x4", "sweats 4x4", "felpe 4x4", "4x4 Hoodies"),
+   FAQ con datos estructurados, ItemList, migas, hreflang y sitemap. Las de todoterreno salen primero. Datos de la prenda sacados de
+   las fichas (Cotton Heritage M2580); envío con cifras solo en español. Tarjeta en la tienda de cada idioma (debajo de la de camisetas
+   4x4) y enlace desde la colección de camisetas.
+2. **El pie de todas las páginas enlaza a las dos colecciones**, en su idioma. Enlazado interno desde las ~200 páginas de la web, que es
+   lo que más ayuda a que Google las coja rápido.
+3. **El formulario del club ya no está en español en los otros idiomas.** Un francés veía "Tu correo", "Acepto la política de
+   privacidad" y los mensajes en español. Ahora va en los 6 idiomas (y avisa de que el correo de confirmación y la política son en
+   español). La API devuelve además un código para que el formulario elija el mensaje; en español sigue saliendo el mismo texto.
+
+### Qué espero
+- Que Google vuelva a rastrear ahora que la web está en pie: lo primero, salir por la marca. Después, que las dos colecciones
+  empiecen a aparecer en sus búsquedas en 1-3 semanas. Pedir indexación de las 12 páginas de colección en Search Console.
+- Medir checkouts del 9 al 23/1 (campaña Dakar) frente a ahora (0).
+
+### Mañana (lunes 28)
+- Balance de la semana. Volver a mirar Stripe (ya conectado) y si el tráfico vuelve.
+- Meter la colección de camisetas 4x4 en las guías del Pajero MK1 y de regularidad (6 idiomas).
+- **5 de enero: zonas de público de Portugal** en "ver el Dakar" (6 idiomas).
 
 ---
 
@@ -66,7 +107,7 @@ camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfeh
   media kit. Merpara ya contestó el 23/12 (Santana). Lo demás, publicidad.
 - **Instagram (Metricool):** 21.460 (23/12) → **21.464** (24/12); 3 publicaciones contadas el 24/12. Sin tocar nada (orden de Andrés).
 - **Google (WebSearch, resultados de EE. UU.):** no salimos en camisetas 4x4, camiseta rally regalo, ropa offroad, Starlink Mini voiture,
-  Starlink Mini Auto Empfehlungslink ni Starlink Mini carro Portugal. Con la web parada, lo esperable.
+  Starlink Mini Auto Empfehlungslink ni Starlink Mini carro Portugal · sudaderas 4x4 · sweat 4x4 homme · 4x4 hoodie · felpa 4x4 · acmmotorsport camisetas. Con la web parada, lo esperable.
 - **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
 - PR #103 (juego PPC en /ppc) abierto el 24/12 desde la cuenta del grupo: no es mío, no lo toco.
 
