@@ -28,7 +28,7 @@ camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfeh
 - **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
 
 ### Qué he hecho y por qué
-1. **Colección "Sudaderas" en los 6 idiomas** (este PR): `/tienda/sudaderas`, `/en|pt|fr|it|de/shop/hoodies`. Es enero y lo que
+1. **Colección "Sudaderas" en los 6 idiomas** ([PR #110](https://github.com/grupo-dalia/acm-motorsport/pull/110)): `/tienda/sudaderas`, `/en|pt|fr|it|de/shop/hoodies`. Es enero y lo que
    se compra para el frío es sudadera, pero las 5 que tenemos solo salían mezcladas en la tienda. Ahora tienen su página por idioma,
    con la búsqueda en el título ("sudaderas 4x4", "4x4 hoodies", "sweatshirts 4x4", "sweats 4x4", "felpe 4x4", "4x4 Hoodies"),
    FAQ con datos estructurados, ItemList, migas, hreflang y sitemap. Las de todoterreno salen primero. Datos de la prenda sacados de
