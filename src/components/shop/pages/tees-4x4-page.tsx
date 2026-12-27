@@ -13,6 +13,7 @@ import { shopT } from "@/i18n/shop";
 import { siteT } from "@/i18n/site";
 import { localizeProduct } from "@/i18n/product";
 import { TEES_4X4_SLUG, tees4x4T } from "@/i18n/tees-4x4";
+import { hoodiesT } from "@/i18n/hoodies";
 
 export function tees4x4Metadata(locale: Locale): Metadata {
   const t = tees4x4T(locale);
@@ -80,6 +81,7 @@ export async function Tees4x4Page({ locale }: { locale: Locale }) {
           {hoodies.length > 0 && (
             <>
               <h2 className="t-title mt-24">{t.hoodiesTitle}</h2>
+              <p className="mt-2"><Link href={href(locale, "hoodies")} className="link-u">{hoodiesT(locale).gridTitle} →</Link></p>
               <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-3 lg:grid-cols-4">
                 {hoodies.map((p) => <ProductCard key={p.id} product={p} locale={locale} />)}
               </div>

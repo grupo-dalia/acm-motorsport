@@ -7,15 +7,16 @@ import { emailConfigured, layout, newsletterLink, sendEmail } from "@/lib/email"
 
 const schema = z.object({ email: z.email().max(160), consent: z.literal(true), website: z.string().max(0).optional().nullable() });
 
-/** Guarda la suscripción y, si hay proveedor de email, pide confirmarla (doble opt-in). */
+/** `code` deja al formulario dar el mensaje en el idioma de la página (`message` es el texto en español).
+ * Guarda la suscripción y, si hay proveedor de email, pide confirmarla (doble opt-in). */
 export async function POST(req: Request) {
-  if (!rateLimit(clientKey(req, "newsletter"), 5).ok) return NextResponse.json({ ok: false, message: "Demasiados intentos." }, { status: 429 });
+  if (!rateLimit(clientKey(req, "newsletter"), 5).ok) return NextResponse.json({ ok: false, code: "error", message: "Demasiados intentos." }, { status: 429 });
   const parsed = schema.safeParse(await req.json().catch(() => null));
-  if (!parsed.success) return NextResponse.json({ ok: false, message: "Revisa el email y acepta la política de privacidad." }, { status: 422 });
-  if (parsed.data.website) return NextResponse.json({ ok: true, message: "¡Dentro!" }); // honeypot
+  if (!parsed.success) return NextResponse.json({ ok: false, code: "invalid", message: "Revisa el email y acepta la política de privacidad." }, { status: 422 });
+  if (parsed.data.website) return NextResponse.json({ ok: true, code: "in", message: "¡Dentro!" }); // honeypot
 
   const supa = db();
-  if (!supa) return NextResponse.json({ ok: true, message: "¡Dentro! (Modo demo: la suscripción aún no se almacena.)" });
+  if (!supa) return NextResponse.json({ ok: true, code: "in", message: "¡Dentro! (Modo demo: la suscripción aún no se almacena.)" });
 
   const email = parsed.data.email.toLowerCase();
   const source = safePath(req.headers.get("referer"));
@@ -26,10 +27,10 @@ export async function POST(req: Request) {
     .single();
   if (error) {
     console.error("[newsletter]", error.message, (error as { details?: string }).details ?? "");
-    return NextResponse.json({ ok: false, message: "No hemos podido guardarte. Prueba en un rato." }, { status: 500 });
+    return NextResponse.json({ ok: false, code: "error", message: "No hemos podido guardarte. Prueba en un rato." }, { status: 500 });
   }
-  if (data?.confirmed_at) return NextResponse.json({ ok: true, message: "Ya estabas dentro. ¡Gracias!" });
-  if (!emailConfigured()) return NextResponse.json({ ok: true, message: "¡Dentro! Te escribiremos cuando haya algo que contar." });
+  if (data?.confirmed_at) return NextResponse.json({ ok: true, code: "already", message: "Ya estabas dentro. ¡Gracias!" });
+  if (!emailConfigured()) return NextResponse.json({ ok: true, code: "in", message: "¡Dentro! Te escribiremos cuando haya algo que contar." });
 
   after(() =>
     sendEmail({
@@ -44,7 +45,7 @@ export async function POST(req: Request) {
       text: `Confirma tu suscripción a ACM Motorsport: ${newsletterLink(email, "confirm")}\n\nSi no te has apuntado tú, ignora este correo.`,
     }),
   );
-  return NextResponse.json({ ok: true, message: "¡Casi! Mira tu correo: confirma y te llega el código del 10 %." });
+  return NextResponse.json({ ok: true, code: "confirm", message: "¡Casi! Mira tu correo: confirma y te llega el código del 10 %." });
 }
 
 function safePath(ref: string | null) {
