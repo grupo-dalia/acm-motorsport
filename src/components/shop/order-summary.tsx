@@ -41,6 +41,7 @@ export function OrderSummary({ editableCoupon = true }: { editableCoupon?: boole
         </form>
       )}
       {invalidCoupon && <p role="alert" className="mt-2 t-small text-racing">{t.invalidCode(cart.coupon ?? "")}</p>}
+      {totals.couponCoveredByCampaign && <p role="status" className="mt-2 t-small text-slate">{t.codeCovered(totals.coupon?.code ?? "")}</p>}
     </div>
   );
 }

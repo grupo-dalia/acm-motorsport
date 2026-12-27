@@ -74,6 +74,7 @@ const es = {
   total: "Total",
   discountCode: "Código de descuento",
   invalidCode: (c: string) => `El código ${c} no es válido.`,
+  codeCovered: (c: string) => `Ya tienes la rebaja de la campaña en los precios: el código ${c} no se suma. Te sirve cuando acabe.`,
   // Pago
   contact: "Contacto",
   email: "Email",
@@ -176,6 +177,7 @@ const en: ShopDict = {
   total: "Total",
   discountCode: "Discount code",
   invalidCode: (c) => `The code ${c} is not valid.`,
+  codeCovered: (c) => `The sale discount is already in the prices: the code ${c} doesn't stack. You can use it once the sale ends.`,
   contact: "Contact",
   email: "Email",
   phone: "Phone (optional, for the courier)",

@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { Product } from "./catalog";
 import type { ShippingZone } from "@/content/shipping";
 import { flatShippingCents, homeZone } from "./shipping";
-import { activeShippingPromo } from "@/content/pricing";
+import { activeCampaign, activeShippingPromo } from "@/content/pricing";
 
 /**
  * Carrito: estado mínimo en cliente (solo IDs y cantidades).
@@ -69,10 +69,33 @@ export function shippingRules(now = new Date()): { flatCents: number; freeFromCe
 export const CLUB_COUPON = "CLUB10";
 /** Código del correo de Navidad a clientes. */
 export const XMAS_COUPON = "REYES10";
-export const DEMO_COUPONS: Record<string, { percent: number; label: string; until?: string }> = {
+/** Código que Andrés dice en los vídeos de YouTube (decidido el 27/12/2026): −10 %, sin caducidad, en todos los idiomas. Este sí es público. */
+export const VIDEO_COUPON = "ACMTV10";
+export type CouponDef = {
+  percent: number;
+  label: string;
+  until?: string;
+  /** No se suma a una campaña activa: se queda la mejor de las dos rebajas, nunca las dos. */
+  noStack?: boolean;
+};
+export const DEMO_COUPONS: Record<string, CouponDef> = {
   [CLUB_COUPON]: { percent: 0.1, label: "Club ACM −10 %" },
   [XMAS_COUPON]: { percent: 0.1, label: "Navidad −10 %", until: "2027-01-06T23:59:59+01:00" },
+  // La etiqueta sale en el carrito de todos los idiomas y como nombre del cupón en Stripe: así se cuentan las ventas de YouTube.
+  [VIDEO_COUPON]: { percent: 0.1, label: "ACMTV10 −10 %", noStack: true },
 };
+
+/**
+ * Parte del código que se aplica sobre precios ya rebajados por la campaña.
+ * Sin campaña, o si el código se suma, el porcentaje tal cual. Si no se suma: lo que le falte a la campaña para llegar
+ * al código (campaña −10 % y código −10 % → 0; campaña −5 % y código −10 % → ~5,3 % sobre el precio rebajado).
+ */
+export function couponPercent(c: CouponDef, now = new Date()): number {
+  const camp = c.noStack ? activeCampaign(now) : null;
+  if (!camp) return c.percent;
+  const cp = camp.percent / 100;
+  return Math.max(0, (c.percent - cp) / (1 - cp));
+}
 
 /** Código válido en una fecha (los de campaña caducan). */
 export function couponFor(code: string | null | undefined, now = new Date()) {
@@ -98,6 +121,8 @@ export type CartTotals = {
   shippingCents: number;
   totalCents: number;
   coupon: { code: string; label: string } | null;
+  /** El código es válido pero no rebaja más porque ya hay una campaña igual o mejor. */
+  couponCoveredByCampaign: boolean;
 };
 
 /** Precio autoritativo del carrito a partir del catálogo. Las líneas no válidas se separan. */
@@ -124,7 +149,8 @@ export function priceCart(cart: Cart, catalog: Product[], zone: ShippingZone = h
   }
   const subtotalCents = lines.reduce((s, l) => s + l.totalCents, 0);
   const couponDef = couponFor(cart.coupon, now);
-  const discountCents = couponDef ? Math.round(subtotalCents * couponDef.percent) : 0;
+  const pct = couponDef ? couponPercent(couponDef, now) : 0;
+  const discountCents = Math.round(subtotalCents * pct);
   const afterDiscount = subtotalCents - discountCents;
   // Zonas con tarifa de Printful: aquí 0; el importe real se pide a Printful al crear el pedido.
   const shippingCents = flatShippingCents(zone, afterDiscount, lines.length > 0, now) ?? 0;
@@ -136,6 +162,7 @@ export function priceCart(cart: Cart, catalog: Product[], zone: ShippingZone = h
     shippingCents,
     totalCents: afterDiscount + shippingCents,
     coupon: couponDef && cart.coupon ? { code: cart.coupon.toUpperCase(), label: couponDef.label } : null,
+    couponCoveredByCampaign: !!couponDef && pct === 0,
   };
 }
 
