@@ -56,7 +56,7 @@ En España lo más habitual es encontrar los turbodiésel. El **4D56** es un mot
 
 *Los liberadores nos dieron un susto en carrera. Acabamos montando unos AVM.*
 
-Si ya tienes uno (o te falta poco), esta camiseta lleva el plano técnico de un 4x4 clásico de cinco puertas. Es de [nuestra tienda](/tienda):
+Si ya tienes uno (o te falta poco), esta camiseta lleva el plano técnico de un 4x4 clásico de cinco puertas. Es de [nuestra tienda](/tienda), y tienes el resto de diseños de todoterreno en [camisetas 4x4](/tienda/camisetas-4x4):
 
 {{product:camiseta-ficha-tecnica-4x4}}
 

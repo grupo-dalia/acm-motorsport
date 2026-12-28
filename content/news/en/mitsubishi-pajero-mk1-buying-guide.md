@@ -49,7 +49,7 @@ Every MK1 has **part-time 4WD**: you drive in rear-wheel drive and engage the fr
 
 The **4D56** has a **timing belt**: if there's no invoice for the last change, plan to replace it right after buying. Exact engine availability depended on country and year, so always check the chassis number. Our free [4D56 workshop data](/en/manuals) has the torque settings and clearances.
 
-If you already own one, or nearly do, this T-shirt carries the technical drawing of a classic five-door 4x4. It's from [our shop](/en/shop):
+If you already own one, or nearly do, this T-shirt carries the technical drawing of a classic five-door 4x4. It's from [our shop](/en/shop), and the rest of our off-road designs are in [4x4 T-shirts](/en/shop/4x4-t-shirts):
 
 {{product:camiseta-ficha-tecnica-4x4}}
 

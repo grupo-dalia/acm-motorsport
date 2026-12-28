@@ -43,7 +43,7 @@ Alle haben **zuschaltbaren Allradantrieb** (Part-Time). Super Select kam erst mi
 
 Der **4D56** hat einen **Zahnriemen**: Ohne Rechnung über den letzten Wechsel gleich nach dem Kauf tauschen.
 
-Wenn du schon einen hast oder kurz davor bist: Dieses T-Shirt trägt die technische Zeichnung eines klassischen fünftürigen 4x4. Es kommt aus [unserem Shop](/de/shop):
+Wenn du schon einen hast oder kurz davor bist: Dieses T-Shirt trägt die technische Zeichnung eines klassischen fünftürigen 4x4. Es kommt aus [unserem Shop](/de/shop), die übrigen Offroad-Motive findest du unter [4x4 T-Shirts](/de/shop/4x4-t-shirts):
 
 {{product:camiseta-ficha-tecnica-4x4}}
 

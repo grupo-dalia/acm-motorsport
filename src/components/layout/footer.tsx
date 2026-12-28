@@ -9,16 +9,10 @@ import { href, manualsHref, sponsorshipHref, type Locale } from "@/i18n/config";
 import { Container } from "@/components/ui/container";
 import { CookiePrefsButton } from "@/components/consent/cookie-consent";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
+import { collectionNames } from "@/i18n/collections";
 
-/** Enlaces del pie a las colecciones (enlazado interno en todas las páginas). Nombres como en src/i18n/tees-4x4.ts y hoodies.ts. */
-const collections: Record<Locale, { tees: string; hoodies: string }> = {
-  es: { tees: "Camisetas 4x4", hoodies: "Sudaderas" },
-  en: { tees: "4x4 T-shirts", hoodies: "Hoodies" },
-  pt: { tees: "T-shirts 4x4", hoodies: "Sweatshirts" },
-  fr: { tees: "T-shirts 4x4", hoodies: "Sweats" },
-  it: { tees: "Magliette 4x4", hoodies: "Felpe" },
-  de: { tees: "4x4 T-Shirts", hoodies: "Hoodies" },
-};
+/** Enlaces del pie a las colecciones (enlazado interno en todas las páginas). */
+const collections = collectionNames;
 
 export function Footer() {
   const year = new Date().getFullYear();
