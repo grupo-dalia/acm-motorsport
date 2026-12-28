@@ -43,7 +43,7 @@ Todos têm **tração 4x4 engatável** (part-time). O Super Select chegou na seg
 
 O **4D56** tem **correia de distribuição**: se não há fatura da última troca, troca-a ao comprar.
 
-Se já tens um, ou falta pouco, esta t-shirt leva o desenho técnico de um 4x4 clássico de cinco portas. É da [nossa loja](/pt/shop):
+Se já tens um, ou falta pouco, esta t-shirt leva o desenho técnico de um 4x4 clássico de cinco portas. É da [nossa loja](/pt/shop), e tens o resto dos desenhos todo-o-terreno em [t-shirts 4x4](/pt/shop/4x4-t-shirts):
 
 {{product:camiseta-ficha-tecnica-4x4}}
 

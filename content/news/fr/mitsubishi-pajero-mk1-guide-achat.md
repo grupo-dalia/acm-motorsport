@@ -43,7 +43,7 @@ Tous ont une **transmission 4x4 enclenchable** (part-time). Le Super Select est 
 
 Le **4D56** a une **courroie de distribution** : sans facture du dernier remplacement, change-la à l'achat.
 
-Si tu en as déjà un, ou presque, ce t-shirt porte le plan technique d'un 4x4 classique cinq portes. Il vient de [notre boutique](/fr/shop) :
+Si tu en as déjà un, ou presque, ce t-shirt porte le plan technique d'un 4x4 classique cinq portes. Il vient de [notre boutique](/fr/shop), et tu trouveras nos autres dessins tout-terrain dans [t-shirts 4x4](/fr/shop/4x4-t-shirts) :
 
 {{product:camiseta-ficha-tecnica-4x4}}
 

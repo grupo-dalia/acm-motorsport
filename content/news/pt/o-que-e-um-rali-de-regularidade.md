@@ -144,6 +144,6 @@ No episódio 6 fizemos 770 km até Salou para treinar regularidade e roadbook (v
 
 A regularidade obriga a conhecer o carro ao milímetro e a trabalhar em equipa sob pressão. É a melhor escola antes de saltar para o rali raid, onde a navegação é tudo. Por isso o plano do Objetivo Dakar começa aqui: **2026 Offroad Classic Cup, 2027 CERTT (campeonato espanhol de todo-o-terreno) e Rallye du Maroc, 2028 Dakar**. O plano completo está no [nosso caminho para o Dakar 2028](/pt/news/caminho-para-o-dakar-2028).
 
-Se gostas do projeto, [a t-shirt da equipa](/pt/shop) é a melhor maneira de vires connosco.
+Se gostas do projeto, [a t-shirt da equipa](/pt/shop) é a melhor maneira de vires connosco. Para as manhãs frias de parque fechado, espreita as [sweatshirts](/pt/shop/hoodies) ou o resto das [t-shirts 4x4](/pt/shop/4x4-t-shirts).
 
 {{product:camiseta-racing-culture-acm}}

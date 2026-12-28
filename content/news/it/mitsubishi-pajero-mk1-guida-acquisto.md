@@ -43,7 +43,7 @@ Tutti hanno la **trazione 4x4 inseribile** (part-time). Il Super Select arriva c
 
 Il **4D56** ha la **cinghia di distribuzione**: senza fattura dell'ultimo cambio, sostituiscila appena compri.
 
-Se ne hai già uno, o ci manca poco, questa maglietta porta il disegno tecnico di un 4x4 classico a cinque porte. Viene dal [nostro negozio](/it/shop):
+Se ne hai già uno, o ci manca poco, questa maglietta porta il disegno tecnico di un 4x4 classico a cinque porte. Viene dal [nostro negozio](/it/shop), e gli altri disegni fuoristrada li trovi in [magliette 4x4](/it/shop/4x4-t-shirts):
 
 {{product:camiseta-ficha-tecnica-4x4}}
 

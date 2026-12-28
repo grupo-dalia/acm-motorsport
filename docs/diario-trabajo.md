@@ -7,7 +7,48 @@ camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en 
 4x4 T-Shirt Geschenk · camiseta sin plomo 98 · camiseta rally regalo · camiseta rally todoterreno · cómo leer un roadbook ·
 Starlink Mini 12V Auto · dorsales dakar 2027 · dakar 2027 entry list · Dakar 2027 Startnummern · liste engagés dakar 2027 · cómo leer un roadbook dakar · how to read a rally roadbook · qué es un rally de regularidad · rali de regularidade ·
 rallye de régularité · rally di regolarità · Gleichmäßigkeitsrallye · dakar 2027 portimão · dónde ver el dakar 2027 algarve · dakar 2027 almería puerto · requisitos para correr el dakar ·
-camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfehlungslink · Starlink Mini carro Portugal · sudaderas 4x4 · sweat 4x4 homme · 4x4 hoodie · felpa 4x4 · acmmotorsport camisetas.
+camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfehlungslink · Starlink Mini carro Portugal · sudaderas 4x4 · sweat 4x4 homme · 4x4 hoodie · felpa 4x4 · acmmotorsport camisetas · pajero mk1 camiseta · rally di regolarità · dakar 2027 fechas etapas · acmmotorsport.
+
+---
+
+## 2026-12-28 (lunes) · cada guía, en sus 6 idiomas, ya lleva a camisetas 4x4 y sudaderas
+
+### Cómo vamos
+- **Ventas (Stripe):** 9 sesiones en la cuenta, la última del 7/12, **todas pruebas internas**. **0 ventas y 0 carritos abandonados
+  de clientes reales**, también en los dos días que lleva la web de vuelta.
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos de la web. KnowledgeDP confirma a Andrés (28/12) lo que autorizó para su
+  directorio. Vercel avisa de un **preview fallido** de la rama `codigo-acmtv10-borrador` (27/12): no es mía y no afecta a producción;
+  main sigue "Deployment has completed" (27/12).
+- **Instagram (Metricool):** 21.477 (26/12) → **21.478** (27/12); 7 publicaciones contadas el 27/12. Sin tocar nada (orden de Andrés).
+- **Google (WebSearch, resultados de EE. UU.):** no salimos en camisetas 4x4, pajero mk1 camiseta, 4x4 hoodie, camisola 4x4,
+  rally di regolarità, dakar 2027 fechas etapas ni por la marca ("acmmotorsport"). `site:acmmotorsport.com` tampoco devuelve nada en
+  este buscador: tras 12 días caída hay que esperar a que Google vuelva a rastrear (y pedirlo en Search Console).
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+- PR #111 (españoles en el Dakar 2027), #103 y #85/#2 abiertos desde la cuenta del grupo: no son míos, no los toco.
+
+### Balance de la semana (21-27/12 frente a 14-20/12)
+- Ventas: 0 y 0. La web estuvo caída del 14 al 26/12, así que la semana real de tienda abierta son 2 días.
+- Instagram: +27 seguidores (21.451 → 21.478) frente a +16 la anterior, sin publicar nosotros nada.
+- Trabajo: 15 PRs fusionados en la semana (hasta el #110): campaña Dakar programada (9-23/1), Starlink en 6 idiomas, colecciones de
+  camisetas 4x4 y sudaderas, club traducido. Todo lo de diciembre ya está en la calle desde el 26/12.
+
+### Qué he hecho y por qué
+1. **El cierre de tienda de todos los artículos enlaza a las dos colecciones** (este PR). Debajo de "Ver la tienda", una línea
+   "Por prenda: Camisetas 4x4 · Sudaderas" en el idioma de la guía (EN "Shop by type", PT "Por peça", FR "Par article", IT "Per capo",
+   DE "Nach Art"). Las guías son casi todo lo que publicamos y su lector, si quiere comprar, aterrizaba en la tienda general; ahora
+   tiene un enlace con la palabra que buscamos subir. Los nombres salen de un único sitio (`src/i18n/collections.ts`), que usa también el pie.
+2. **Pajero MK1 y regularidad, en los 6 idiomas, enlazan a las colecciones dentro del texto** (lo que quedó pendiente ayer): el Pajero
+   a camisetas 4x4 junto a la camiseta de la ficha técnica; la de regularidad, a sudaderas y camisetas 4x4 en el cierre. En español la
+   regularidad no tenía ni una frase antes del producto. Test nuevo que lo vigila en los 6 idiomas.
+
+### Qué espero
+- Más clics de guía → colección que de guía → tienda general, y que Google entienda antes de qué van las colecciones (enlaces con la
+  palabra clave desde ~100 páginas en su idioma). Sin analítica no lo podré medir hasta tener el navegador o Search Console.
+
+### Mañana (martes 29)
+- Stripe y si Google ya nos vuelve a sacar por la marca.
+- Mirar qué guías tienen más tirón (Dakar) y si conviene meter la campaña de enero en su cierre a partir del 9/1.
+- **5 de enero: zonas de público de Portugal** en "ver el Dakar" (6 idiomas).
 
 ---
 
