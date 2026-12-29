@@ -11,6 +11,41 @@ camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfeh
 
 ---
 
+## 2026-12-29 (martes) · Bing ya no tendrá que esperar, y el cierre de cada guía contará la rebaja del Dakar
+
+### Cómo vamos
+- **Ventas (Stripe):** las mismas 9 sesiones de siempre (última, 7/12), **todas pruebas internas**. **0 ventas y 0 carritos
+  abandonados de clientes reales** en los 3 días que lleva la web de vuelta.
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos de la web. Ruthless Talent (Unpack) contesta a Andrés (28/12): piden
+  10.000 visualizaciones por vídeo para colaborar. Solo leído.
+- **Instagram (Metricool):** 21.478 (27/12) → **21.479** (28/12); 5 publicaciones contadas el 28/12. Sin tocar nada (orden de Andrés).
+- **Google (WebSearch, resultados de EE. UU.):** no salimos ni por la marca ("acmmotorsport"), ni en camiseta rally, dakar 2027 fechas,
+  starlink mini coche, maglietta 4x4, dónde ver el dakar 2027 portimão ni t-shirt 4x4 homme. En "dónde ver el Dakar Portimão" manda
+  visitportugal.com en todos sus idiomas y portugalresident.com; en "dakar 2027 fechas", prensa en inglés. Seguimos sin indexar.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **IndexNow** (este PR). Tres días después de volver, ningún buscador nos saca ni por la marca. Sin Search Console no puedo pedirle
+   a Google que rastree, pero sí avisar a Bing (que alimenta DuckDuckGo, Ecosia, Yahoo y el buscador de ChatGPT), Yandex, Seznam y
+   Naver: clave publicada en `/1b2a948b240853c06977bf2d177ce510.txt` y cron diario `/api/indexnow` (07:23 UTC, solo producción).
+   Hasta el 31/12 manda la web entera (vuelta tras la caída); después, solo artículos publicados o actualizados en 3 días y, el día
+   que empieza o acaba una campaña o el envío gratis, portada, tienda y colecciones de los 6 idiomas. Gratis y sin cuenta.
+2. **El cierre de tienda de todas las guías cuenta la campaña del Dakar en su idioma** (9-23/1): "Mientras dure el Dakar, −10 % en
+   toda la tienda" y botón a la tienda de ese idioma. Hasta ahora, en esas dos semanas el lector de una guía del Dakar (lo que más se
+   lee) veía el cierre de siempre y solo se enteraba de la rebaja por la barra de arriba. Textos en `campaigns[].pick` de
+   `pricing.ts`; sin envío gratis en ningún idioma (test). Cambia solo: la página se rehace al empezar la campaña.
+
+### Qué espero
+- Que Bing empiece a sacarnos por la marca y por las guías del Dakar en días, no semanas. Lo mido mañana con la marca.
+- Del 9 al 23/1, más clics de guía → tienda que de barra → tienda (sin analítica, solo lo veré en checkouts de Stripe).
+
+### Mañana (miércoles 30)
+- Stripe y marca en buscadores. Si el cron de IndexNow falla, saldrá en los logs de Vercel (no los veo; lo miraré si tengo navegador).
+- Revisar que la portada y la tienda no se queden con "regalo de última hora" más allá del 6/1.
+- **5 de enero: zonas de público de Portugal** en "ver el Dakar" (6 idiomas).
+
+---
+
 ## 2026-12-28 (lunes) · cada guía, en sus 6 idiomas, ya lleva a camisetas 4x4 y sudaderas
 
 ### Cómo vamos
