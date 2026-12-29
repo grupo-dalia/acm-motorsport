@@ -1,4 +1,4 @@
-import { applyPricing, announcement, announcementHref, campaignBannerIntl, campaigns, reyesDaysLeft, secondsUntilPricingChange } from "@/content/pricing";
+import { applyPricing, announcement, announcementHref, campaignBannerIntl, campaignPick, campaigns, reyesDaysLeft, secondsUntilPricingChange } from "@/content/pricing";
 import { test, expect } from "vitest";
 test("pricing", () => {
   const bf = new Date("2026-11-25T12:00:00+01:00");
@@ -55,4 +55,18 @@ test("reglas de campañas: como mucho −15 %, nunca dos a la vez y como mucho 2
   const perMonth = new Map<string, number>();
   for (const c of campaigns) perMonth.set(c.from.slice(0, 7), (perMonth.get(c.from.slice(0, 7)) ?? 0) + 1);
   for (const n of perMonth.values()) expect(n).toBeLessThanOrEqual(2);
+});
+
+test("cierre de artículos con la campaña del Dakar, en los 6 idiomas y solo mientras dure", () => {
+  const during = new Date("2027-01-12T12:00:00+01:00");
+  for (const l of ["es", "en", "pt", "fr", "it", "de"]) {
+    const p = campaignPick(l, during);
+    expect(p, l).not.toBeNull();
+    expect(`${p!.kicker} ${p!.title}`).toMatch(/10/);
+    expect(p!.text).toMatch(/23/);
+    // El envío gratis es solo de España y la campaña no lo trae: que no lo prometa en ningún idioma.
+    expect(`${p!.title} ${p!.text}`).not.toMatch(/gratis|free|gratuit|kostenlos/i);
+  }
+  expect(campaignPick("es", new Date("2026-12-29T12:00:00+01:00"))).toBeNull();
+  expect(campaignPick("de", new Date("2027-01-24T00:00:01+01:00"))).toBeNull();
 });

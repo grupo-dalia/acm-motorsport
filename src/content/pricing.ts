@@ -37,7 +37,11 @@ export type Campaign = {
   ogImage?: string;
   /** Barra superior en los otros idiomas (sin envío gratis: ese es solo de España). Sin traducción, no sale. */
   bannerIntl?: Partial<Record<"en" | "pt" | "fr" | "it" | "de", string>>;
+  /** Cierre de tienda de los artículos (ShopPick) mientras dure, en cada idioma. Sin texto para un idioma, sale el normal. */
+  pick?: Partial<Record<"es" | "en" | "pt" | "fr" | "it" | "de", CampaignPick>>;
 };
+
+export type CampaignPick = { kicker: string; title: string; text: string };
 
 export const campaigns: Campaign[] = [
   {
@@ -83,6 +87,15 @@ export const campaigns: Campaign[] = [
       it: "Il Dakar 2027 è in corso: −10% su tutto il negozio fino a sabato 23 gennaio, giorno dell’arrivo a Marrakech",
       de: "Die Dakar 2027 läuft: −10 % auf den ganzen Shop bis Samstag, 23. Januar, dem Zieltag in Marrakesch",
     },
+    // Las guías del Dakar son casi todo lo que leen los que llegan: su cierre de tienda tiene que contar la rebaja.
+    pick: {
+      es: { kicker: "Dakar 2027 · −10 %", title: "Mientras dure el Dakar, −10 % en toda la tienda", text: "Hasta el sábado 23 de enero, día de la llegada a Marrakech. Diseñadas por nosotros e impresas para cada pedido: cada una empuja el Pajero un poco más cerca del Dakar." },
+      en: { kicker: "Dakar 2027 · −10%", title: "While the Dakar is on, −10% on the whole shop", text: "Until Saturday 23 January, finish day in Marrakech. Designed by us and printed for every order: each one pushes our 1989 Pajero a little closer to the Dakar." },
+      pt: { kicker: "Dakar 2027 · −10 %", title: "Enquanto dura o Dakar, −10 % em toda a loja", text: "Até sábado, 23 de janeiro, dia da chegada a Marraquexe. Desenhadas por nós e impressas para cada encomenda: cada uma aproxima o nosso Pajero de 1989 do Dakar." },
+      fr: { kicker: "Dakar 2027 · −10 %", title: "Pendant le Dakar, −10 % sur toute la boutique", text: "Jusqu’au samedi 23 janvier, jour de l’arrivée à Marrakech. Dessinés par nous et imprimés pour chaque commande : chacun rapproche notre Pajero de 1989 du Dakar." },
+      it: { kicker: "Dakar 2027 · −10%", title: "Finché dura la Dakar, −10% su tutto il negozio", text: "Fino a sabato 23 gennaio, giorno dell’arrivo a Marrakech. Disegnate da noi e stampate per ogni ordine: ognuna avvicina il nostro Pajero del 1989 alla Dakar." },
+      de: { kicker: "Dakar 2027 · −10 %", title: "Solange die Dakar läuft: −10 % auf den ganzen Shop", text: "Bis Samstag, 23. Januar, dem Zieltag in Marrakesch. Von uns entworfen und für jede Bestellung gedruckt: Jedes Stück bringt unseren Pajero von 1989 näher an die Dakar." },
+    },
   },
 ];
 
@@ -91,6 +104,11 @@ export function campaignBannerIntl(locale: string, now = new Date()): string | n
   const c = activeCampaign(now);
   if (!c || locale === "es") return null;
   return c.bannerIntl?.[locale as keyof NonNullable<Campaign["bannerIntl"]>] ?? null;
+}
+
+/** Cierre de tienda de los artículos para la campaña activa, en ese idioma (null si no hay campaña o no está traducida). */
+export function campaignPick(locale: string, now = new Date()): CampaignPick | null {
+  return activeCampaign(now)?.pick?.[locale as keyof NonNullable<Campaign["pick"]>] ?? null;
 }
 
 /**
