@@ -7,7 +7,42 @@ camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en 
 4x4 T-Shirt Geschenk · camiseta sin plomo 98 · camiseta rally regalo · camiseta rally todoterreno · cómo leer un roadbook ·
 Starlink Mini 12V Auto · dorsales dakar 2027 · dakar 2027 entry list · Dakar 2027 Startnummern · liste engagés dakar 2027 · cómo leer un roadbook dakar · how to read a rally roadbook · qué es un rally de regularidad · rali de regularidade ·
 rallye de régularité · rally di regolarità · Gleichmäßigkeitsrallye · dakar 2027 portimão · dónde ver el dakar 2027 algarve · dakar 2027 almería puerto · requisitos para correr el dakar ·
-camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfehlungslink · Starlink Mini carro Portugal · sudaderas 4x4 · sweat 4x4 homme · 4x4 hoodie · felpa 4x4 · acmmotorsport camisetas · pajero mk1 camiseta · rally di regolarità · dakar 2027 fechas etapas · acmmotorsport.
+camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfehlungslink · Starlink Mini carro Portugal · sudaderas 4x4 · sweat 4x4 homme · 4x4 hoodie · felpa 4x4 · acmmotorsport camisetas · pajero mk1 camiseta · rally di regolarità · dakar 2027 fechas etapas · acmmotorsport · regalos 4x4 · cadeaux 4x4 · 4x4 Geschenke · regali 4x4.
+
+---
+
+## 2026-12-30 (miércoles) · los regalos ya tienen su página, en los 6 idiomas
+
+### Cómo vamos
+- **Ventas (Stripe):** las 9 sesiones de siempre (última, 7/12), **todas pruebas internas**. **0 ventas y 0 carritos abandonados
+  de clientes reales**; nadie ha llegado al pago en los 4 días que lleva la web de vuelta.
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos de la web. WildTrack (29/12) pide fecha para el reel; Andrés les ha
+  propuesto el 11 o el 12/1. Metricool avisa de que el plan gratis ha llegado a las 20 publicaciones del mes. Solo leído.
+- **Instagram (Metricool):** 21.479 (28/12) → **21.481** (29/12); 4 publicaciones contadas el 29/12. Sin tocar nada (orden de Andrés).
+- **Buscadores (WebSearch, resultados de EE. UU.):** seguimos sin salir ni por la marca ("acmmotorsport" da ACME, ACI…). Tampoco en
+  camisetas 4x4, regalo para piloto de rally, dakar 2027 etapas fechas, camisola 4x4 todo-o-terreno ni 4x4 Hoodie Geschenk. En
+  "regalo para piloto de rally" mandan las guías de regalos (Diariomotor, Carwow, Motor16); en "4x4 Hoodie Geschenk", fichas de eBay.
+- No he podido abrir la web desde aquí (la lectura de páginas no tenía permiso en esta sesión): no he comprobado en vivo robots, sitemap
+  ni la clave de IndexNow. Vercel no ha mandado avisos de fallo.
+- **Vercel Analytics / Search Console:** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **Colección "Regalos" en los 6 idiomas** (este PR): `/tienda/regalos`, `/en|pt|fr|it|de/shop/gifts`. Las búsquedas de regalo
+   ("regalo para piloto de rally", "camiseta 4x4 regalo", "4x4 T-Shirt Geschenk", "cadeaux 4x4") las responden guías de regalos y
+   páginas de categoría, y nosotros solo teníamos `/navidad`, de temporada y solo en español. La nueva sirve todo el año
+   (cumpleaños, Día del Padre) y agrupa las prendas por tipo de persona: el del 4x4, el del Dakar, el del motor y sudaderas para el frío.
+   Lleva la tarjeta regalo imprimible (para Reyes de última hora), "se la puedes mandar a su casa", tallas y cambios, FAQ con datos
+   estructurados, ItemList, migas, hreflang, sitemap e IndexNow. Sin el producto de nombre de piloto. Envío con cifras solo en español.
+2. Tarjeta "Regalos" en la tienda de cada idioma (debajo de Sudaderas) y enlace en el pie de todas las páginas.
+
+### Qué espero
+- Corto plazo (hasta el 6/1): que la tarjeta de la tienda y el pie lleven a quien entra buscando regalo a una página con la tarjeta
+  imprimible a mano. Largo plazo: posicionar "regalos 4x4" y equivalentes cuando Google vuelva a rastrearnos.
+
+### Mañana (jueves 31)
+- Stripe y marca en buscadores. Si sigue sin salir nada, insistir a Andrés con Search Console (es lo único que acelera Google).
+- Después del 6/1 quitar de `/navidad` lo de Reyes o redirigirla a `/tienda/regalos` (decidir el 7/1).
+- **5 de enero: zonas de público de Portugal** en "ver el Dakar" (6 idiomas).
 
 ---
 
