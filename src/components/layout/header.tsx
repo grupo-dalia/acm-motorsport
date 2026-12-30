@@ -87,13 +87,13 @@ export function Header({ announcement: initialBanner, announcementHref: initialB
       ) : null}
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-[76px] lg:px-12">
         <Logo compact href={href(locale, "home")} />
-        <nav aria-label="Principal" className="hidden lg:block">
-          <ul className="flex items-center gap-9">
+        <nav aria-label="Principal" className="hidden xl:block">
+          <ul className="flex items-center gap-5 2xl:gap-9">
             {nav.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <li key={item.href}>
-                  <Link href={item.href} aria-current={active ? "page" : undefined} className={cn("text-[0.95rem] font-medium transition-opacity", active ? "opacity-100" : "opacity-70 hover:opacity-100")}>
+                  <Link href={item.href} aria-current={active ? "page" : undefined} className={cn("whitespace-nowrap text-[0.95rem] font-medium transition-opacity", active ? "opacity-100" : "opacity-70 hover:opacity-100")}>
                     {item.label}
                     <span className={cn("mt-1 block h-px bg-current transition-transform duration-300", active ? "scale-x-100" : "scale-x-0")} />
                   </Link>
@@ -112,7 +112,7 @@ export function Header({ announcement: initialBanner, announcementHref: initialB
           </button>
           <button
             type="button"
-            className="flex h-10 items-center px-2 text-[0.95rem] font-medium lg:hidden"
+            className="flex h-10 items-center px-2 text-[0.95rem] font-medium xl:hidden"
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -125,7 +125,7 @@ export function Header({ announcement: initialBanner, announcementHref: initialB
     </header>
       <AnimatePresence>
         {menuOpen && (
-          <motion.div id="mobile-menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="fixed inset-x-0 bottom-0 top-16 z-[49] overflow-y-auto bg-midnight text-paper lg:hidden">
+          <motion.div id="mobile-menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="fixed inset-x-0 bottom-0 top-16 z-[49] overflow-y-auto bg-midnight text-paper xl:hidden">
             <nav aria-label="Menú móvil" className="flex min-h-full flex-col justify-between px-5 pb-10 pt-6 sm:px-8">
               <ul>
                 {nav.map((item, i) => (

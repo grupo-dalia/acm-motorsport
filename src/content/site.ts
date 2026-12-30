@@ -24,6 +24,7 @@ export type NavItem = { label: string; href: string; description?: string };
 
 export const mainNav: NavItem[] = [
   { label: "Tienda", href: "/tienda", description: "Camisetas, sudaderas y gorras del equipo" },
+  { label: "Patrocinio", href: "/patrocinio", description: "Súmate al camino al Dakar" },
   { label: "Motorsport", href: "/motorsport", description: "Equipo, piloto y Pajero MK1" },
   { label: "Objetivo Dakar", href: "/objetivo-dakar", description: "La serie documental" },
   { label: "Workshop", href: "/workshop", description: "Mecánica, fabricación y proyectos" },
