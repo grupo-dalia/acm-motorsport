@@ -18,6 +18,7 @@ import { shopT } from "@/i18n/shop";
 import { localizeProduct } from "@/i18n/product";
 import { tees4x4T } from "@/i18n/tees-4x4";
 import { hoodiesT } from "@/i18n/hoodies";
+import { giftsT } from "@/i18n/gifts";
 
 export function shopMetadata(locale: Locale = "es"): Metadata {
   const t = shopT(locale);
@@ -35,6 +36,7 @@ export async function ShopPage({ locale = "es" }: { locale?: Locale }) {
   const es = locale === "es";
   const tees = tees4x4T(locale);
   const hoodies = hoodiesT(locale);
+  const gifts = giftsT(locale);
 
   return (
     <>
@@ -51,6 +53,13 @@ export async function ShopPage({ locale = "es" }: { locale?: Locale }) {
           <span className="flex-1">
             <span className="block t-sub">{hoodies.shopCardTitle}</span>
             <span className="block t-small opacity-85">{hoodies.shopCardText}</span>
+          </span>
+          <span aria-hidden className="text-2xl">→</span>
+        </Link>
+        <Link href={lhref(locale, "gifts")} className="mt-3 flex max-w-xl items-center gap-4 rounded-[6px] bg-ink p-5 text-paper no-underline hover:bg-ink/90">
+          <span className="flex-1">
+            <span className="block t-sub">{gifts.shopCardTitle}</span>
+            <span className="block t-small opacity-85">{gifts.shopCardText}</span>
           </span>
           <span aria-hidden className="text-2xl">→</span>
         </Link>

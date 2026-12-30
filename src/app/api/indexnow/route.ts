@@ -26,7 +26,7 @@ export async function GET(req: Request) {
     now,
     all: map.map((m) => m.url),
     articles: articles.map((a) => ({ url: absoluteUrl(href(a.locale, "news", `/${a.slug}`)), date: a.date, updated: a.updated })),
-    pricePages: locales.flatMap((l) => [href(l, "home"), href(l, "shop"), href(l, "tees4x4"), href(l, "hoodies")]).map((p) => absoluteUrl(p)),
+    pricePages: locales.flatMap((l) => [href(l, "home"), href(l, "shop"), href(l, "tees4x4"), href(l, "hoodies"), href(l, "gifts")]).map((p) => absoluteUrl(p)),
   });
   if (!urlList.length) return NextResponse.json({ ok: true, sent: 0 });
 

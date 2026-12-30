@@ -33,6 +33,7 @@ export function Footer() {
             {nav.map((i) => <li key={i.href}><Link href={i.href} className="hover:underline">{i.label}</Link></li>)}
             <li><Link href={href(locale, "tees4x4")} className="hover:underline">{collections[locale].tees}</Link></li>
             <li><Link href={href(locale, "hoodies")} className="hover:underline">{collections[locale].hoodies}</Link></li>
+            <li><Link href={href(locale, "gifts")} className="hover:underline">{collections[locale].gifts}</Link></li>
             <li><Link href="/contacto" className="hover:underline">{st.contact}</Link></li>
           </ul>
         </nav>
