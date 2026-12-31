@@ -11,6 +11,49 @@ camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfeh
 
 ---
 
+## 2026-12-31 (jueves) · Google sí nos manda gente: 250 clics en 28 días. La guía de "ver el Dakar", al día en 6 idiomas
+
+### Cómo vamos
+- **Ventas (Stripe):** las 9 sesiones de siempre (última, 7/12), **todas pruebas internas**. **0 ventas y 0 carritos abandonados
+  de clientes reales.**
+- **Search Console (correo de Google, 31/12):** **250 clics desde la Búsqueda de Google en los 28 días previos al 29/12.** Corrige lo
+  que veníamos apuntando: WebSearch (resultados de EE. UU., no de Google España) no es buen medidor; Google sí nos trae gente.
+  Con 250 clics y 0 sesiones de pago, el problema no es solo de tráfico, es de que **la visita de guía no llega a la tienda ni al
+  carrito**. Sin Search Console ni Vercel Analytics no sé qué páginas reciben esos clics.
+- **WebSearch:** nuestra guía en inglés "How to watch the Dakar 2027" sale en los resultados de "Dakar 2027 Teledeporte horario
+  resumen diario RTVE" (7.º resultado). No salimos en acmmotorsport (marca), pajero mk1, dorsales dakar 2027 españoles, regalos 4x4,
+  Starlink Mini voiture, cómo leer un roadbook dakar ni felpa 4x4.
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos de la web. Lo de Search Console arriba. Correos de Andrés con MakerMade
+  (colaboración CNC, 30/12), Shapers (vídeo para Seguros El Corte Inglés, ya enviado por Andrés) y pedidos suyos de Bambu Lab y
+  Filamentor. Solo leído.
+- **Instagram (Metricool):** 21.481 (29/12) → **21.478** (30/12); 1 publicación contada el 30/12. Sin tocar nada (orden de Andrés).
+- **Vercel Analytics / Search Console (panel):** sin navegador del ordenador de Andrés; no los he mirado. Tampoco he podido abrir la
+  web en vivo desde aquí (la lectura de acmmotorsport.com pide un permiso que nadie contesta en una sesión programada).
+
+### Qué he hecho y por qué
+1. **"Dónde ver el Dakar 2027" al día, en los 6 idiomas** (este PR). Faltan 9 días para el prólogo y es la búsqueda que más va a
+   crecer; la guía decía "los horarios aún no están publicados". Añadido, con fuentes del 26-30/12 en el frontmatter:
+   - **DAZN** (de pago) emite cada día **Zona Dakar a las 21:00** hora peninsular desde el 9/1 (resúmenes, no directo íntegro).
+     RTVE (Teledeporte y RTVE Play, gratis) sigue sin publicar horarios a 31/12; lo digo con fecha. Race Center para tiempos.
+   - **Portugal:** el prólogo y la etapa 1 pasan por Ourique, Almodôvar, Alcoutim y Loulé (ACP vía ODigital); **18 zonas de
+     público** (5 + 13), zona de Ourique y Santana da Serra (IC1), acampada y *fan zone* en Ourique desde el 8/1. Ubicación exacta, el 5/1.
+   - Nota de km: la prensa portuguesa más reciente da 115 km para la especial de la etapa 1.
+   - ES: seoDescription con "DAZN" y "zonas de público en Portugal" (145 caracteres), pregunta frecuente nueva "¿Dónde ver el Dakar
+     2027 en DAZN y a qué hora?" (sale como FAQ en Google), y el bloque de la sudadera enlaza también a la colección Sudaderas.
+   - `updated: 2026-12-31` en los 6, para que Google vea que está al día.
+
+### Qué espero
+- Que la guía de "ver el Dakar" gane clics del 1 al 9/1 con "dazn dakar 2027", "dakar 2027 horario tv" y "dakar 2027 ourique /
+  zonas de público". Del 9 al 23/1, el cierre de la guía ya cuenta el −10 % de la campaña del Dakar.
+
+### Mañana (viernes 1)
+- Stripe. Si sigue a cero con 250 clics al mes, revisar el camino guía → ficha → carrito en las guías del Dakar (las más leídas).
+- Traducir **"Españoles en el Dakar 2027"** (PR #111, solo en ES; adaptado a cada idioma o con la tabla de su país) o decidir con
+  Andrés si se queda solo en español por ser de España.
+- **5 de enero: zonas de público exactas de Portugal** en "ver el Dakar" (6 idiomas). Horarios de Teledeporte en cuanto salgan.
+
+---
+
 ## 2026-12-30 (miércoles) · los regalos ya tienen su página, en los 6 idiomas
 
 ### Cómo vamos

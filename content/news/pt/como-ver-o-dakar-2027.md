@@ -4,7 +4,7 @@ summary: "O Dakar 2027 corre de 9 a 23 de janeiro em Portugal e Marrocos. Onde v
 seoTitle: "Como ver o Dakar 2027: TV, horários e etapas"
 seoDescription: "Onde ver o Dakar 2027 (9 a 23 de janeiro): autógrafos em Portimão, partida na Marina de Vilamoura, TV e online, as 12 etapas dia a dia e Alonso."
 date: 2026-11-16
-updated: 2026-12-21
+updated: 2026-12-31
 image: "/media/pajero-atardecer.jpg"
 imageAlt: "O Mitsubishi Pajero MK1 da ACM Motorsport numa pista de montanha ao pôr do sol"
 category: rally-raid
@@ -22,6 +22,12 @@ faq:
   - q: "Fernando Alonso corre o Dakar 2027?"
     a: "Sim. A Aston Martin confirmou-o a 17 de novembro de 2026: conduz o Dreadnought da Prodrive com Marc Coma como copiloto, ao lado de Sébastien Loeb e Lucas Moraes."
 sources:
+  - title: "ODigital · Rali Dakar passa por Ourique e Almodôvar no regresso a Portugal (30/12/2026)"
+    url: "https://odigital.sapo.pt/rali-dakar-ourique-almodovar-2027/"
+  - title: "Somos Motor · Dakar 2027 en DAZN: horario y cómo verlo en España (26/12/2026)"
+    url: "https://somosmotor.es/blog/dakar-2027-dazn-zona-dakar-donde-ver-alonso-sainz"
+  - title: "Neogol · Dónde ver el Dakar 2027 gratis: fechas y horarios de TV (26/12/2026)"
+    url: "https://www.neogol.com/donde-ver-dakar-2027-gratis/"
   - title: "AutoSport · Organização do Dakar 2027 divulga guia para espectadores em Portugal e Marrocos (10/12/2026)"
     url: "https://www.autosport.pt/todooterreno/organizacao-do-dakar-2027-divulga-guia-para-espectadores-em-portugal-e-marrocos/"
   - title: "MotoSport · Dakar 2027: partida passa do Estádio Algarve para Portimão (6/12/2026)"
@@ -60,17 +66,17 @@ Corremos com um Mitsubishi Pajero de 1989 com o Dakar como objetivo, por isso se
 | 22 jan | 11 | Smara > Marrakech | 1.035 | 455 |
 | 23 jan | 12 | Marrakech > Marrakech (meta) | 240 | 22 |
 
-*Portimão substitui Loulé-Faro como base. Os quilómetros cronometrados do prólogo e da etapa 1 são os do percurso apresentado; já há meios que citam 24 e 110 km do regulamento. O total com ligações a partir de Portimão não está publicado.*
+*Portimão substitui Loulé-Faro como base. Os quilómetros cronometrados do prólogo e da etapa 1 são os do percurso apresentado; a imprensa portuguesa mais recente fala de uma especial de 115 km na etapa 1. O total com ligações a partir de Portimão não está publicado.*
 
 O percurso total são 7.824 km, 4.341 cronometrados. As etapas 8 e 9 são a maratona: as equipas dormem num refúgio sem assistência. A etapa 11 é a mais longa, mais de mil quilómetros de Smara a Marraquexe. Está tudo explicado em [o percurso do Dakar 2027, etapa a etapa](/pt/news/dakar-2027-percurso-etapas-datas).
 
 ## Onde ver na televisão e online
 
 - **Em todo o mundo:** a Red Bull TV transmite a cobertura na sua app e site, e os canais oficiais do Dakar publicam resumos diários.
-- **Espanha:** RTVE emite em Teledeporte e RTVE Play, de graça.
+- **Espanha:** RTVE emite em Teledeporte e RTVE Play, de graça. A DAZN (por subscrição) tem um programa diário, Zona Dakar, às 21h00 de Espanha (20h00 em Portugal) desde 9 de janeiro, com resumos e entrevistas, não as etapas completas em direto.
 - **França:** canais desportivos como L'Équipe, Eurosport e France TV.
 
-Os horários de 2027 ainda não foram publicados. Acrescentamo-los aqui quando saírem.
+A 31 de dezembro, os canais ainda não publicaram os horários de 2027. Acrescentamo-los aqui quando saírem. Para os tempos ao segundo, o Race Center oficial do Dakar.
 
 Duas semanas de resumos em janeiro pedem manta ou sweat. Esta é a nossa, e cada uma empurra o Pajero um pouco mais para o Dakar. Há mais [na loja](/pt/shop):
 
@@ -88,7 +94,9 @@ O que a organização já anunciou para o público, segundo o AutoSport:
 
 - **6, 7 e 8 de janeiro, sessões de autógrafos** no autódromo de Portimão, junto às verificações. O local exato e as horas de cada piloto ainda vão ser anunciados.
 - **9 de janeiro, pódio e desfile de partida** na **Marina de Vilamoura** (Loulé). As primeiras equipas passam a partir das 9h00 e os principais concorrentes entre as 12h30 e as 15h00.
-- **Zonas de espectadores em Portugal:** divulgadas a **5 de janeiro**.
+- **Por onde passa em Portugal:** segundo o Automóvel Club de Portugal, o prólogo e a etapa 1 (9 e 10 de janeiro) atravessam os concelhos de **Ourique e Almodôvar** (Baixo Alentejo), além de **Alcoutim e Loulé**. Haverá 18 zonas de espetáculo: 5 no prólogo e 13 na etapa 1.
+- **Em Ourique**, uma zona a cerca de 500 m da vila para o prólogo e outra em Santana da Serra, junto ao IC1, para a etapa 1. Ourique e Almodôvar preparam zonas de campismo e Ourique abre uma *fan zone* a partir de 8 de janeiro.
+- **Localização exata e acessos das zonas de espetáculo:** divulgados a **5 de janeiro**. Algumas permitem ficar desde a véspera.
 - **Os acampamentos não se visitam:** nenhum estará aberto ao público, por razões de segurança.
 
 Não foi anunciada venda de bilhetes. Se alguém te oferecer um "acesso ao Dakar" pago, espera pela confirmação da organização. E se procuras hotel, vê Portimão ou Vilamoura, não o estádio.

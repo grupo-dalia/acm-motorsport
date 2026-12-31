@@ -4,7 +4,7 @@ summary: "The 2027 Dakar runs from 9 to 23 January in Portugal and Morocco. Wher
 seoTitle: "How to watch the Dakar 2027: TV, schedule and stages"
 seoDescription: "Dakar 2027, 9-23 January in Portugal and Morocco: where to watch it on TV and online, all 12 stages day by day, Alonso and how to see it live."
 date: 2026-11-16
-updated: 2026-12-21
+updated: 2026-12-31
 image: "/media/pajero-atardecer.jpg"
 imageAlt: "ACM Motorsport's Mitsubishi Pajero MK1 parked on a mountain track at sunset"
 category: rally-raid
@@ -22,6 +22,12 @@ faq:
   - q: "Is Fernando Alonso racing the Dakar 2027?"
     a: "Yes. Aston Martin confirmed it on 17 November 2026: he drives the Prodrive-built Dreadnought with Marc Coma as co-driver, alongside Sébastien Loeb and Lucas Moraes."
 sources:
+  - title: "ODigital · Rali Dakar passa por Ourique e Almodôvar no regresso a Portugal (30/12/2026)"
+    url: "https://odigital.sapo.pt/rali-dakar-ourique-almodovar-2027/"
+  - title: "Somos Motor · Dakar 2027 en DAZN: horario y cómo verlo en España (26/12/2026)"
+    url: "https://somosmotor.es/blog/dakar-2027-dazn-zona-dakar-donde-ver-alonso-sainz"
+  - title: "Neogol · Dónde ver el Dakar 2027 gratis: fechas y horarios de TV (26/12/2026)"
+    url: "https://www.neogol.com/donde-ver-dakar-2027-gratis/"
   - title: "AutoSport · Organização do Dakar 2027 divulga guia para espectadores em Portugal e Marrocos (10/12/2026)"
     url: "https://www.autosport.pt/todooterreno/organizacao-do-dakar-2027-divulga-guia-para-espectadores-em-portugal-e-marrocos/"
   - title: "MotoSport · Dakar 2027: partida passa do Estádio Algarve para Portimão (6/12/2026)"
@@ -64,18 +70,18 @@ We race a 1989 Mitsubishi Pajero with the Dakar as our goal, so we've been follo
 | Fri 22 Jan | Stage 11 | Smara > Marrakech | 1,035 | 455 |
 | Sat 23 Jan | Stage 12 | Marrakech > Marrakech (finish) | 240 | 22 |
 
-*Portimão replaces Loulé-Faro as the base. Timed distances for the prologue and stage 1 are those of the route as presented; some outlets already quote 24 and 110 km from the regulations. The total with liaisons from Portimão hasn't been published.*
+*Portimão replaces Loulé-Faro as the base. Timed distances for the prologue and stage 1 are those of the route as presented; the latest Portuguese press quotes a 115 km special for stage 1. The total with liaisons from Portimão hasn't been published.*
 
 The full route is 7,824 km, 4,341 of them timed. Stages 8 and 9 are the marathon: crews sleep at a refuge without their support teams and make do with what they carry. Stage 11 is the monster, over a thousand kilometres from Smara to Marrakech. The full breakdown is in [the 2027 Dakar route, stage by stage](/en/news/dakar-2027-route-stages-dates).
 
 ## Where to watch it on TV and online
 
 - **Worldwide:** Red Bull TV streams Dakar coverage on its app and website, and the official Dakar channels post daily highlights.
-- **Spain:** RTVE airs it free on Teledeporte and RTVE Play, usually with a long daily highlights show in the evening.
+- **Spain:** RTVE airs it free on Teledeporte and RTVE Play, usually with a long daily highlights show in the evening. DAZN (subscription) shows a daily programme, Zona Dakar, at 21:00 Spanish time from 9 January: highlights, interviews and results, not the full stages live.
 - **Australia:** SBS shows it free.
 - **France:** sports channels such as L'Équipe, Eurosport and France TV.
 
-Broadcast times for 2027 haven't been published yet. We'll add them here when they are.
+As of 31 December, RTVE and the other channels still haven't published their 2027 times. We'll add them here when they do. For live timing, use the official Dakar Race Center.
 
 Two weeks of January highlights call for a blanket or a hoodie. This one is ours, and every one sold pushes the Pajero a bit closer to the Dakar. There's more in [the shop](/en/shop):
 
@@ -93,7 +99,9 @@ Here's what the organisers have announced for the public, according to AutoSport
 
 - **6, 7 and 8 January, autograph sessions** at the Portimão circuit, next to scrutineering. The exact spot and each driver's time are still to come.
 - **9 January, start podium and parade** at the **Vilamoura Marina** (Loulé). The first teams go from 9:00 and the main competitors between 12:30 and 15:00, Portuguese time (same as the UK).
-- **Spectator zones in Portugal:** published on **5 January**.
+- **Where it goes in Portugal:** according to the Automóvel Club de Portugal, the prologue and stage 1 (9 and 10 January) cross the municipalities of **Ourique and Almodôvar** (Baixo Alentejo), plus **Alcoutim and Loulé**. There will be 18 spectator zones: 5 on the prologue and 13 on stage 1.
+- **In Ourique**, one zone about 500 m from the village for the prologue and another at Santana da Serra, by the IC1, for stage 1. Ourique and Almodôvar are setting up camping areas, and Ourique opens a fan zone from 8 January.
+- **Exact locations and access to the spectator zones:** published on **5 January**. Some let you stay from the day before.
 - **The bivouacs are closed:** none of them will be open to spectators, for safety reasons.
 
 No ticket sales have been announced. If someone offers you paid "Dakar access", wait until the organisers confirm it. And if you're booking a hotel, look at Portimão or Vilamoura, not the stadium.
