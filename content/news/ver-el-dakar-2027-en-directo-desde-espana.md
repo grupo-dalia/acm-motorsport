@@ -2,14 +2,20 @@
 title: "Ver el Dakar 2027 en directo desde España: en el Algarve, en Marruecos o por la tele"
 summary: "El Dakar 2027 sale a tiro de coche desde España. Dónde y cuándo verlo en Portugal, qué pasa con el paso por Andalucía, cómo seguirlo en Marruecos y en qué canal."
 seoTitle: "Dónde ver el Dakar 2027: TV, horarios y etapas día a día"
-seoDescription: "Dónde ver el Dakar 2027 (9-23 enero): Teledeporte y RTVE Play, autógrafos en Portimão, salida en Vilamoura, etapas día a día y Alonso con Aston Martin."
+seoDescription: "Dónde ver el Dakar 2027 (9-23 enero): Teledeporte, RTVE Play y DAZN, zonas de público en Portugal, salida en Vilamoura y etapas día a día."
 date: 2026-11-16
-updated: 2026-12-21
+updated: 2026-12-31
 image: "/media/pajero-atardecer.jpg"
 imageAlt: "El Mitsubishi Pajero MK1 de ACM Motorsport aparcado en una pista de montaña al atardecer"
 category: rally-raid
 tags: [dakar, dakar 2027, ver el dakar, portugal, marruecos, televisión]
 sources:
+  - title: "ODigital · Rali Dakar passa por Ourique e Almodôvar no regresso a Portugal (30/12/2026)"
+    url: "https://odigital.sapo.pt/rali-dakar-ourique-almodovar-2027/"
+  - title: "Somos Motor · Dakar 2027 en DAZN: horario y cómo verlo en España (26/12/2026)"
+    url: "https://somosmotor.es/blog/dakar-2027-dazn-zona-dakar-donde-ver-alonso-sainz"
+  - title: "Neogol · Dónde ver el Dakar 2027 gratis: fechas y horarios de TV (26/12/2026)"
+    url: "https://www.neogol.com/donde-ver-dakar-2027-gratis/"
   - title: "AutoSport · Organização do Dakar 2027 divulga guia para espectadores em Portugal e Marrocos (10/12/2026)"
     url: "https://www.autosport.pt/todooterreno/organizacao-do-dakar-2027-divulga-guia-para-espectadores-em-portugal-e-marrocos/"
   - title: "MotoSport · Dakar 2027: partida passa do Estádio Algarve para Portimão (6/12/2026)"
@@ -36,7 +42,9 @@ faq:
   - q: "¿Cuándo empieza y acaba el Dakar 2027?"
     a: "El prólogo es el sábado 9 de enero de 2027 en Portimão (Algarve, Portugal) y la última etapa se corre el sábado 23 de enero en Marrakech. El día de descanso es el domingo 17 en Agadir."
   - q: "¿Dónde se puede ver el Dakar 2027 gratis en España?"
-    a: "RTVE ha anunciado que lo emitirá en Teledeporte y RTVE Play, que son gratis. En ediciones anteriores había un resumen cada noche de cada etapa."
+    a: "RTVE ha anunciado que lo emitirá en Teledeporte y RTVE Play, que son gratis. A 31 de diciembre aún no ha publicado los horarios. En ediciones anteriores había un resumen cada noche de cada etapa."
+  - q: "¿Dónde ver el Dakar 2027 en DAZN y a qué hora?"
+    a: "DAZN, que es de pago, emite cada día el programa Zona Dakar a las 21:00 hora peninsular (20:00 en Canarias) desde el 9 de enero: lo mejor de la etapa, entrevistas y clasificaciones. No retransmite las etapas enteras en directo."
   - q: "¿El Dakar 2027 pasa por España?"
     a: "Solo como enlace por carretera entre el Algarve y el barco hacia Nador, el 10 y 11 de enero. No hay tramos cronometrados en España y el recorrido exacto por Andalucía no es oficial."
   - q: "¿Corre Fernando Alonso el Dakar 2027?"
@@ -71,7 +79,7 @@ Si solo te quedas con una tabla, que sea esta:
 | Vie 22 ene | Etapa 11 | Smara > Marrakech | 1.035 | 455 |
 | Sáb 23 ene | Etapa 12 | Marrakech > Marrakech (meta) | 240 | 22 |
 
-*Portimão sustituye a Loulé-Faro como base. Los kilómetros cronometrados del prólogo y la etapa 1 son los del recorrido presentado; hay medios que ya citan 24 y 110 km del reglamento. El total con enlaces desde Portimão no está publicado.*
+*Portimão sustituye a Loulé-Faro como base. Los kilómetros cronometrados del prólogo y la etapa 1 son los del recorrido presentado; la prensa portuguesa más reciente cita una especial de 115 km para la etapa 1. El total con enlaces desde Portimão no está publicado.*
 
 Las etapas 8 y 9 son la maratón: los coches duermen en un refugio sin su equipo de asistencia y se apañan con lo que llevan encima. Y la 11 es la más larga, más de mil kilómetros de Smara a Marrakech.
 
@@ -85,7 +93,9 @@ Esto es lo que la organización ha contado para el público, según AutoSport:
 
 - **6, 7 y 8 de enero, firmas de autógrafos** en el autódromo de Portimão, junto a las verificaciones. El sitio exacto y las horas de cada piloto están por anunciar.
 - **9 de enero, podio y desfile de salida** en la **Marina de Vilamoura** (Loulé). Los primeros equipos pasan desde las 9:00 y los principales, entre las 12:30 y las 15:00, hora portuguesa (una más en la España peninsular).
-- **Zonas de público de Portugal:** se publican el **5 de enero**.
+- **Por dónde pasa en Portugal:** según el Automóvel Club de Portugal, el prólogo y la etapa 1 (9 y 10 de enero) cruzan los concelhos de **Ourique y Almodôvar** (Baixo Alentejo), además de **Alcoutim y Loulé**. Habrá 18 zonas de público: 5 en el prólogo y 13 en la etapa 1.
+- **En Ourique**, una zona a unos 500 m del pueblo para el prólogo y otra en Santana da Serra, junto a la IC1, para la etapa 1. Ourique y Almodôvar preparan zonas de acampada y Ourique abre una *fan zone* desde el 8 de enero.
+- **Ubicación exacta y accesos de las zonas de público:** se publican el **5 de enero**. Algunas dejan quedarse desde el día anterior.
 - **El campamento no se visita:** ninguno estará abierto a espectadores, por seguridad.
 
 No hay venta de entradas anunciada. Si alguien te ofrece un "acceso al Dakar" de pago, espera a que lo confirme la organización. Y si buscas hotel, mira Portimão o Vilamoura, no el estadio.
@@ -116,9 +126,11 @@ Las zonas de público de Marruecos las anuncia la organización **48 horas antes
 
 ## Opción 4: desde el sofá
 
-**RTVE** ha anunciado que lo emitirá por **Teledeporte** y **RTVE Play**, gratis. En ediciones anteriores había un resumen largo de cada etapa todas las noches, normalmente entre las 20:30 y las 22:00, y luego se podía ver bajo demanda en RTVE Play. Los horarios de 2027 todavía no están publicados; cuando salgan, los ponemos aquí.
+**RTVE** ha anunciado que lo emitirá por **Teledeporte** y **RTVE Play**, gratis. En ediciones anteriores había un resumen largo de cada etapa todas las noches, normalmente entre las 20:30 y las 22:00, y luego se podía ver bajo demanda en RTVE Play. A 31 de diciembre, RTVE todavía no ha publicado los horarios de 2027; cuando salgan, los ponemos aquí.
 
-Quince noches de resúmenes en enero piden manta o sudadera. La nuestra es esta, y cada una empuja el Pajero un poco más hacia el Dakar. Hay más en [la tienda](/tienda):
+**DAZN**, de pago, tiene el Dakar 2027 y 2028 y emite cada día **Zona Dakar** a las **21:00** hora peninsular (20:00 en Canarias) desde el 9 de enero: lo mejor de cada etapa, entrevistas, cámaras a bordo y clasificaciones. No es el directo íntegro de las etapas. Para seguir los tiempos al segundo, el Race Center oficial del Dakar.
+
+Quince noches de resúmenes en enero piden manta o sudadera. La nuestra es esta, y cada una empuja el Pajero un poco más hacia el Dakar. Hay más [sudaderas](/tienda/sudaderas) y el resto en [la tienda](/tienda):
 
 {{product:sudadera-racing-culture-acm}}
 
