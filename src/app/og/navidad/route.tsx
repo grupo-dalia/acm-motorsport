@@ -1,93 +1,44 @@
 import { ImageResponse } from "next/og";
 import { catalog } from "@/integrations/commerce";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { OgAspa, OgFilete, ogFonts } from "@/lib/og-brand";
 
 /**
  * Vista previa de la campaña de Navidad (1200×630) para WhatsApp, Instagram y el correo.
- * Estilo de marca ACM: azul marino, rojo, Barlow Condensed cursiva. Las camisetas salen de Printful.
+ * Identidad 2027: medianoche, aspa y filete, Work Sans y DM Mono. Las camisetas salen de Printful.
  */
 export const revalidate = 3600;
 
 const SHIRTS = ["camiseta-mas-gas-menos-drama", "camiseta-mas-barro-menos-asfalto"];
 
-const file = (p: string) => readFile(join(process.cwd(), "public/og", p));
-
 export async function GET() {
-  const [black, body, ...products] = await Promise.all([
-    file("fonts/barlow-condensed-latin-900-italic.woff"),
-    file("fonts/barlow-latin-600-normal.woff"),
-    ...SHIRTS.map((s) => catalog.getProductBySlug(s).catch(() => null)),
-  ]);
+  const [fonts, ...products] = await Promise.all([ogFonts(), ...SHIRTS.map((s) => catalog.getProductBySlug(s).catch(() => null))]);
   const shirts = products.map((p) => (p?.images ? Object.values(p.images)[0]?.[0] : undefined)).filter(Boolean) as string[];
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: 1200,
-          height: 630,
-          display: "flex",
-          position: "relative",
-          background: "radial-gradient(circle at 78% 30%, #1d3fa6, #132e86 30%, #0a1a52 62%, #050c25)",
-          fontFamily: "Barlow",
-          color: "#ffffff",
-        }}
-      >
-        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 14, background: "#e3141e" }} />
-        <div style={{ display: "flex", flexDirection: "column", padding: "64px 0 0 72px", width: 640 }}>
-          <div style={{ display: "flex", alignSelf: "flex-start", background: "#e3141e", padding: "8px 22px", transform: "skewX(-14deg)", fontFamily: "BarlowC", fontSize: 30, letterSpacing: 3 }}>
-            NAVIDAD Y REYES
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", marginTop: 28, fontFamily: "BarlowC", fontSize: 104, lineHeight: 0.9 }}>
+      <div style={{ width: 1200, height: 630, display: "flex", position: "relative", background: "#102745", fontFamily: "Work", color: "#ffffff" }}>
+        <div style={{ position: "absolute", left: 64, top: 56, display: "flex", alignItems: "center", gap: 28 }}>
+          <OgAspa width={102} />
+          <span style={{ fontFamily: "Mono", fontSize: 28, color: "#D6BE93" }}>NAVIDAD Y REYES</span>
+        </div>
+        <div style={{ position: "absolute", left: 64, top: 190, display: "flex", flexDirection: "column", width: 600 }}>
+          <div style={{ display: "flex", flexDirection: "column", fontFamily: "WorkB", fontSize: 88, lineHeight: 1.02 }}>
             <span>REGALA</span>
-            <span style={{ color: "#e3141e" }}>GASOLINA</span>
+            <span>GASOLINA</span>
           </div>
-          <div style={{ display: "flex", gap: 10, marginTop: 26 }}>
-            <div style={{ width: 70, height: 12, background: "#e3141e", transform: "skewX(-30deg)" }} />
-            <div style={{ width: 140, height: 12, background: "#f7c600", transform: "skewX(-30deg)" }} />
-            <div style={{ width: 70, height: 12, background: "#e3141e", transform: "skewX(-30deg)" }} />
-          </div>
-          <div style={{ display: "flex", marginTop: 30, fontSize: 34, color: "#c9d3ee" }}>Envío gratis hasta Reyes</div>
-          <div style={{ display: "flex", marginTop: 6, fontSize: 32 }}>Para Reyes, pide antes del 16 de dic.</div>
+          <span style={{ marginTop: 26, fontSize: 32, color: "#cfd6e0" }}>Envío gratis hasta Reyes</span>
+          <span style={{ marginTop: 10, fontSize: 30 }}>Para Reyes, pide antes del 16 de dic.</span>
         </div>
         {shirts.map((src, i) => (
-          <div
-            key={src}
-            style={{
-              position: "absolute",
-              left: i === 0 ? 700 : 880,
-              top: i === 0 ? 70 : 200,
-              width: 320,
-              height: 340,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              background: "#ffffff",
-              borderRadius: 22,
-              border: "5px solid #e3141e",
-              transform: i === 0 ? "rotate(-4deg)" : "rotate(4deg)",
-              boxShadow: "0 24px 50px rgba(0,0,0,0.5)",
-            }}
-          >
+          <div key={src} style={{ position: "absolute", left: 660 + i * 250, top: 120, width: 236, height: 320, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff" }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse solo admite <img> */}
-            <img src={src} width={300} height={300} alt="" style={{ objectFit: "contain" }} />
+            <img src={src} width={224} height={300} alt="" style={{ objectFit: "contain" }} />
           </div>
         ))}
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 64, display: "flex", alignItems: "center", background: "rgba(3,8,26,0.92)", borderTop: "3px solid #e3141e" }}>
-          <div style={{ display: "flex", height: "100%", alignItems: "center", background: "#e3141e", padding: "0 30px 0 40px", fontFamily: "BarlowC", fontSize: 30, letterSpacing: 2 }}>ACMMOTORSPORT.COM</div>
-          <div style={{ display: "flex", marginLeft: 28, fontFamily: "BarlowC", fontSize: 28, letterSpacing: 2, color: "#f7c600" }}>CAMISETAS Y SUDADERAS DEL EQUIPO</div>
-        </div>
+        <span style={{ position: "absolute", left: 64, bottom: 96, fontFamily: "Mono", fontSize: 22, color: "#D6BE93" }}>acmmotorsport.com</span>
+        <OgFilete bottom={28} />
       </div>
     ),
-    {
-      width: 1200,
-      height: 630,
-      fonts: [
-        { name: "BarlowC", data: black, weight: 900, style: "italic" },
-        { name: "Barlow", data: body, weight: 600, style: "normal" },
-      ],
-      headers: { "Cache-Control": "public, max-age=3600, s-maxage=3600" },
-    },
+    { width: 1200, height: 630, fonts, headers: { "Cache-Control": "public, max-age=3600, s-maxage=3600" } },
   );
 }

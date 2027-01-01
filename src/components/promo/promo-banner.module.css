@@ -1,8 +1,8 @@
 /* Tarjetas de la tienda, al estilo de las tiendas de ropa de motor: foto, etiqueta, título y botón. */
 .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
 .head { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
-.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #e3141e; }
-.h { font-family: var(--font-barlow-c); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(30px, 4vw, 44px); line-height: 0.95; margin-top: 4px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; color: var(--color-racing-bright); }
+.h { font-weight: 700; letter-spacing: -0.035em; font-size: clamp(28px, 3.6vw, 42px); line-height: 1; margin-top: 8px; }
 .all { font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 
 .row {
@@ -29,25 +29,20 @@
   isolation: isolate;
   scroll-snap-align: start;
   height: 360px;
-  border-radius: 18px;
+  border-radius: 4px;
   color: #fff;
   text-decoration: none;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: 22px;
-  background: radial-gradient(circle at 75% 25%, #1d3fa6 0%, #132e86 34%, #0a1a52 70%, #050c25 100%);
+  background: var(--color-land);
 }
 @media (min-width: 768px) { .card { height: 340px; } }
-.card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, rgb(5 12 37 / 0.85) 100%); }
+.card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, rgb(20 22 24 / 0.88) 100%); }
 .photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
 .card:hover .photo { transform: scale(1.04); }
 
-.stripes { position: absolute; inset: 0; z-index: -2; opacity: 0.9;
-  background:
-    linear-gradient(115deg, transparent 55%, rgb(110 150 255 / 0.12) 55% 64%, transparent 64%),
-    linear-gradient(115deg, transparent 68%, rgb(227 20 30 / 0.14) 68% 71%, transparent 71%);
-}
 .shirts { position: absolute; z-index: -1; right: -6%; top: 4%; height: 72%; aspect-ratio: 1; }
 .shirts img { position: absolute; inset: 0; height: 100%; width: auto; filter: drop-shadow(0 16px 18px rgb(0 0 0 / 0.45)); transition: transform 0.5s ease; }
 .card:hover .shirts img { transform: translateY(-6px) rotate(-2deg); }
@@ -58,51 +53,49 @@
 .pill {
   align-self: flex-start;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 5px 10px;
-  border-radius: 999px;
-  background: #f7c600;
-  color: #050c25;
+  border-radius: 2px;
+  background: var(--color-sand);
+  color: var(--color-ink);
 }
-.pill.red { background: #e3141e; color: #fff; }
+.pill.red { background: var(--color-racing); color: #fff; }
 .title {
-  font-family: var(--font-barlow-c);
-  font-weight: 900;
-  font-style: italic;
-  text-transform: uppercase;
-  font-size: 40px;
-  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  font-size: 30px;
+  line-height: 1;
   margin-top: 10px;
 }
 .text { font-size: 13px; opacity: 0.85; margin-top: 6px; }
-.price { display: flex; gap: 8px; align-items: baseline; margin-top: 6px; font-size: 15px; font-weight: 700; }
-.price s { font-weight: 500; opacity: 0.6; font-size: 13px; }
-.price b { color: #f7c600; }
+.price { font-family: var(--font-mono); display: flex; gap: 8px; align-items: baseline; margin-top: 6px; font-size: 15px; }
+.price s { opacity: 0.6; font-size: 13px; }
+.price b { font-weight: 400; color: var(--color-sand); }
 .btn {
   align-self: flex-start;
   margin-top: 14px;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 9px 16px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: #fff;
-  color: #050c25;
+  color: var(--color-ink);
   transition: background 0.2s, color 0.2s;
 }
-.card:hover .btn { background: #e3141e; color: #fff; }
+.card:hover .btn { background: var(--color-racing); color: #fff; }
 
-/* Tarjeta destacada: fondo blanco y la foto del producto entera, para que salte a la vista entre las azules. */
-.light { background: #fff; color: #050c25; box-shadow: inset 0 0 0 2px #e3141e; }
+/* Tarjeta destacada: fondo blanco y la foto del producto entera, para que salte a la vista entre las oscuras. */
+.light { background: #fff; color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-brand); }
 .light::after { background: linear-gradient(180deg, transparent 52%, rgb(255 255 255 / 0.96) 72%); }
 .shot { position: absolute; inset: 0 0 26% 0; z-index: -2; }
 .shotImg { object-fit: contain; object-position: center top; transition: transform 0.5s ease; }
 .light:hover .shotImg { transform: scale(1.04); }
-.light .price b { color: #e3141e; }
-.light .btn { background: #050c25; color: #fff; }
+.light .price b { font-weight: 400; color: var(--color-racing); }
+.light .btn { background: var(--color-ink); color: #fff; }
 
 @media (prefers-reduced-motion: reduce) {
   .shotImg { transition: none; }

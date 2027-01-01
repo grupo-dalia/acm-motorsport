@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  */
 
 const INK = "#1b1b1b";
-const RED = "#e3141e";
+const RED = "#ed352c";
 const SHOP = "https://www.euro4x4parts.com/es/buscar?q=";
 
 type Item = Omit<BeltPulley, "x" | "y" | "r" | "kind"> & Partial<Pick<BeltPulley, "x" | "y" | "r" | "kind">>;
@@ -173,10 +173,10 @@ export function BeltDiagram({ view }: { view: BeltView }) {
         </div>
 
         <div className="flex flex-col gap-3">
-          <div className={cn("rounded-[6px] border p-4 transition-colors", current ? "border-[#f7c600] bg-[#f7c600]/10" : "border-line")}>
+          <div className={cn("rounded-[6px] border p-4 transition-colors", current ? "border-sand bg-sand/10" : "border-line")}>
             {current ? (
               <>
-                <p className="t-small font-semibold uppercase tracking-[0.14em] text-[#f7c600]">{t.piece} {current.n}</p>
+                <p className="t-small font-semibold uppercase tracking-[0.14em] text-sand">{t.piece} {current.n}</p>
                 <p className="t-sub mt-1">{current.name}</p>
                 <dl className="mt-3 grid gap-1 text-sm">
                   <div className="flex justify-between gap-3"><dt className="opacity-60">{t.reference}</dt><dd className="tnum">{current.oe ?? t.tbc}</dd></div>
@@ -197,7 +197,7 @@ export function BeltDiagram({ view }: { view: BeltView }) {
             {items.map((p) => (
               <li key={p.n}>
                 <button type="button" onClick={() => toggle(p.n)} className={cn("flex w-full items-center gap-3 border-b border-line px-3 py-2 text-left text-sm last:border-b-0", p.n === sel ? "bg-paper/10" : "hover:bg-paper/5")}>
-                  <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold", p.n === sel ? "bg-[#f7c600] text-midnight-deep" : "bg-racing text-paper")}>{p.n}</span>
+                  <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold", p.n === sel ? "bg-sand text-midnight-deep" : "bg-racing text-paper")}>{p.n}</span>
                   <span className="flex-1">{p.name}</span>
                 </button>
               </li>

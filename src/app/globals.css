@@ -1,33 +1,36 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────────────
-   ACM Motorsport · sistema visual v2
-   - Azul medianoche como campo de marca (no negro).
-   - Papel claro para los bloques editoriales: ritmo oscuro / claro.
-   - Rojo racing solo funcional: acción principal, ruta, estados en vivo.
-   - Hubot Sans (ancha, técnica) para titulares; Mona Sans para texto.
+   ACM · identidad 2027 (manual de marca, edición 01)
+   - Medianoche: campo de Motorsport. Carbón: fondos oscuros y texto.
+   - Hueso y arena: papel, bloques editoriales y avisos.
+   - Rojo solo en el aspa, el filete, el dato clave y las acciones.
+   - Work Sans para todo; DM Mono para medidas y referencias.
    ───────────────────────────────────────────────────────────────────── */
 @theme {
-  --color-ink: #080a0f;
-  --color-surface: #111722;
-  --color-midnight: #101e36;
-  --color-midnight-deep: #0c1729;
-  --color-land: #1a2c4d;
-  --color-paper: #f5f7fa;
-  --color-mist: #e7ebf1;
-  --color-racing: #d91f30; /* AA con texto blanco (4,67:1) */
-  --color-racing-bright: #ff4555; /* texto rojo sobre fondos oscuros */
-  --color-racing-dark: #b81a29;
-  --color-steel: #9299a7;
-  --color-slate: #565e6e;      /* texto secundario sobre papel (AA) */
-  --color-line: rgb(245 247 250 / 0.12);
-  --color-line-dark: rgb(8 10 15 / 0.12);
+  --color-brand: #ed352c;          /* rojo exacto de marca: aspa, filete, gráficos */
+  --color-sand: #d6be93;
+  --color-ink: #141618;
+  --color-surface: #1d2023;
+  --color-midnight: #102745;
+  --color-midnight-deep: #0b1c33;
+  --color-land: #1b3a63;
+  --color-paper: #f6f4ef;
+  --color-mist: #e8e5dc;
+  --color-racing: #d1281f;         /* el rojo de marca, oscurecido lo justo para que el texto pequeño se lea (AA) */
+  --color-racing-bright: #ff5a4d;  /* texto rojo sobre fondos oscuros (AA) */
+  --color-racing-dark: #a91e17;
+  --color-steel: #a0a5ad;
+  --color-slate: #565a60;          /* texto secundario sobre papel (AA) */
+  --color-line: rgb(246 244 239 / 0.14);
+  --color-line-dark: rgb(20 22 24 / 0.14);
 
-  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-hubot), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --radius-btn: 4px;
+  --radius-btn: 2px;
 }
 
 /* Móvil tumbado: poca altura */
@@ -59,32 +62,28 @@
   /* Escala tipográfica (≈ cuarta justa, 1.333) */
   .t-hero {
     font-family: var(--font-display);
-    font-stretch: 112%;
-    font-weight: 560;
+    font-weight: 700;
     font-size: clamp(2.6rem, 7.2vw, 7.4rem);
     line-height: 0.96;
     letter-spacing: -0.04em;
   }
   .t-display {
     font-family: var(--font-display);
-    font-stretch: 110%;
-    font-weight: 560;
+    font-weight: 700;
     font-size: clamp(2.2rem, 4.8vw, 4.75rem);
     line-height: 1;
     letter-spacing: -0.035em;
   }
   .t-title {
     font-family: var(--font-display);
-    font-stretch: 108%;
-    font-weight: 560;
+    font-weight: 700;
     font-size: clamp(1.6rem, 2.6vw, 2.4rem);
     line-height: 1.08;
     letter-spacing: -0.025em;
   }
   .t-sub {
     font-family: var(--font-display);
-    font-stretch: 104%;
-    font-weight: 560;
+    font-weight: 700;
     font-size: 1.3rem;
     line-height: 1.2;
     letter-spacing: -0.015em;
@@ -95,12 +94,13 @@
   }
   .t-small { font-size: 0.875rem; line-height: 1.5; }
   .tnum { font-variant-numeric: tabular-nums; }
+  /* Medidas, referencias y pares de apriete */
+  .t-data { font-family: var(--font-mono); font-weight: 400; letter-spacing: 0; }
 
   .prose-acm { max-width: 68ch; line-height: 1.7; }
   .prose-acm h2 {
     font-family: var(--font-display);
-    font-weight: 560;
-    font-stretch: 106%;
+    font-weight: 700;
     letter-spacing: -0.02em;
     font-size: 1.4rem;
     margin: 2.5rem 0 0.75rem;
@@ -189,7 +189,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ───────── Artículos ───────── */
 @layer components {
-  .article h2 { font-family: var(--font-display); font-weight: 560; font-stretch: 106%; letter-spacing: -0.02em; font-size: 1.65rem; line-height: 1.15; margin: 2.75rem 0 0.9rem; color: var(--color-ink); }
+  .article h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; font-size: 1.65rem; line-height: 1.15; margin: 2.75rem 0 0.9rem; color: var(--color-ink); }
   .article h3 { font-weight: 600; font-size: 1.2rem; margin: 2rem 0 0.6rem; color: var(--color-ink); }
   .article h2, .article h3 { scroll-margin-top: 6.5rem; }
   .article p + p { margin-top: 1.1rem; }

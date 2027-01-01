@@ -16,7 +16,7 @@ export function CopyCode({ code }: { code: string }) {
           setTimeout(() => setOk(false), 1800);
         } catch {}
       }}
-      className="inline-flex h-12 items-center gap-2 rounded-[var(--radius-btn)] border-2 border-dashed border-ink px-5 font-[family-name:var(--font-display)] text-lg font-black italic tracking-[0.12em] text-ink hover:bg-ink/5"
+      className="inline-flex h-12 items-center gap-2 rounded-[var(--radius-btn)] border-2 border-dashed border-ink px-5 font-mono text-lg text-ink hover:bg-ink/5"
       aria-label={`Copiar el código ${code}`}
     >
       {code}

@@ -10,8 +10,13 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // La imagen de vista previa del Black Friday lee su fondo y su sello de public/og/.
-  outputFileTracingIncludes: { "/og/black-friday": ["./public/og/**"], "/og/navidad": ["./public/og/**"] },
+  // Las imágenes para compartir leen en el servidor sus fondos (public/og) y las fuentes de marca (src/fonts/brand).
+  outputFileTracingIncludes: {
+    "/og/black-friday": ["./public/og/**"],
+    "/og/navidad": ["./src/fonts/brand/*.ttf"],
+    "/og/dakar": ["./public/og/*.jpg", "./src/fonts/brand/*.ttf"],
+    "/objetivo-dakar/opengraph-image": ["./src/fonts/brand/*.ttf"],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

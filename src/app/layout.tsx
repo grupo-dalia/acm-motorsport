@@ -1,7 +1,7 @@
 import { announcement, announcementHref } from "@/content/pricing";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { hubot, mona } from "./fonts";
+import { dmMono, workSans } from "./fonts";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Providers } from "@/components/layout/providers";
@@ -32,14 +32,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#101E36",
+  themeColor: "#102745",
   colorScheme: "dark",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const products = cartCatalog(await catalog.listProducts());
   return (
-    <html lang="es" className={`${hubot.variable} ${mona.variable}`} suppressHydrationWarning>
+    <html lang="es" className={`${workSans.variable} ${dmMono.variable}`} suppressHydrationWarning>
       <head>
         {/* Antes de pintar: si ya hay decisión de cookies, el banner (que viene en el HTML) no se muestra. */}
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("acm.consent.v1"))document.documentElement.dataset.consent="1"}catch(e){}try{var m=location.pathname.split("/")[1];if(["en","pt","fr","it","de"].indexOf(m)>=0)document.documentElement.lang=m}catch(e){}` }} />

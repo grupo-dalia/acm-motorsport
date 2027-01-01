@@ -107,8 +107,8 @@ export function GlobeStory({ fallback, hero }: { fallback: ReactNode; hero: Reac
   if (mode === "static") {
     return (
       <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-midnight lg:justify-end">
-        <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,#101e36_0%,rgb(16_30_54/0.85)_28%,transparent_55%)] lg:block" aria-hidden />
-        <div className="relative z-10 pt-28 lg:pb-20 lg:pt-0">{hero}</div>
+        <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,#102745_0%,rgb(16_39_69/0.85)_28%,transparent_55%)] lg:block" aria-hidden />
+        <div className="relative z-10 pt-36 lg:pb-20 lg:pt-0">{hero}</div>
         <div className="relative mt-6 aspect-[4/3] w-full sm:aspect-[16/10] lg:absolute lg:inset-0 lg:-z-0 lg:mt-0 lg:aspect-auto">{fallback}</div>
       </section>
     );
@@ -125,7 +125,7 @@ export function GlobeStory({ fallback, hero }: { fallback: ReactNode; hero: Reac
             <GlobeScene progress={scrollYProgress} onReady={() => setReady(true)} />
           </div>
         )}
-        <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,#101e36_0%,rgb(16_30_54/0.7)_30%,transparent_55%)] lg:block" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,#102745_0%,rgb(16_39_69/0.7)_30%,transparent_55%)] lg:block" aria-hidden />
 
         <motion.div style={{ opacity: heroOpacity, y: heroY }} className="absolute inset-x-0 top-24 lg:bottom-20 lg:top-auto">
           {hero}
