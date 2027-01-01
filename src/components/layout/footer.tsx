@@ -5,7 +5,8 @@ import { useLocale } from "@/i18n/use-locale";
 import { Logo } from "./logo";
 import { legalNav, mainNav, site } from "@/content/site";
 import { siteT } from "@/i18n/site";
-import { href, manualsHref, sponsorshipHref, type Locale } from "@/i18n/config";
+import { href, manualsHref, sponsorshipHref } from "@/i18n/config";
+import { Filete } from "@/components/ui/filete";
 import { Container } from "@/components/ui/container";
 import { CookiePrefsButton } from "@/components/consent/cookie-consent";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
@@ -22,6 +23,7 @@ export function Footer() {
   const nav = es ? mainNav : [{ label: st.nav.shop, href: href(locale, "shop") }, { label: st.nav.news, href: href(locale, "news") }, { label: st.nav.sponsorship, href: sponsorshipHref(locale) }, { label: st.nav.manuals, href: manualsHref(locale) }];
   return (
     <footer className="bg-ink text-paper">
+      <Filete />
       <Container className="grid gap-16 py-20 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-6">
           <h2 className="t-title max-w-[18ch]">{st.clubTitle}</h2>

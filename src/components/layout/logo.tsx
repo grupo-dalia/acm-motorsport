@@ -1,12 +1,21 @@
 import Link from "next/link";
+import { ASPA, ASPA_VIEWBOX } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
-/** Logotipo tipográfico provisional. Sustituir por el vectorial oficial cuando exista. */
-export function Logo({ className, href = "/", compact = false }: { className?: string; href?: string; /** En móvil deja solo "ACM" a la vista, para que quepan idioma, cesta y menú. */ compact?: boolean }) {
+/** El aspa sola (cruz de San Andrés con el hueco de la tuerca). Hereda el color del texto. */
+export function Aspa({ className }: { className?: string }) {
   return (
-    <Link href={href} className={cn("inline-flex items-baseline gap-2.5", className)}>
-      <span className="font-[family-name:var(--font-display)] text-[1.45rem] font-[680] leading-none tracking-[-0.03em] [font-stretch:125%]">ACM</span>{" "}
-      <span className={cn("text-[0.95rem] font-medium leading-none opacity-70", compact && "max-sm:sr-only")}>Motorsport</span>
+    <svg viewBox={ASPA_VIEWBOX} aria-hidden="true" focusable="false" className={className}>
+      <path d={ASPA} fill="currentColor" fillRule="evenodd" />
+    </svg>
+  );
+}
+
+/** Logo de la web: el aspa en rojo, el mismo emblema que el icono y los avatares de redes. */
+export function Logo({ className, href = "/" }: { className?: string; href?: string }) {
+  return (
+    <Link href={href} aria-label="ACM Motorsport" className={cn("-m-2 inline-flex p-2 text-brand", className)}>
+      <Aspa className="h-[35px] w-auto lg:h-10" />
     </Link>
   );
 }

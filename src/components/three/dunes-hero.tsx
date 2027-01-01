@@ -25,7 +25,7 @@ export function DunesHero({ children, className }: { children: ReactNode; classN
   }, []);
 
   return (
-    <div ref={ref} className={cn("relative isolate overflow-hidden bg-[linear-gradient(180deg,#081221_0%,#0d1a33_45%,#16294b_70%,#101e36_100%)]", className)}>
+    <div ref={ref} className={cn("relative isolate overflow-hidden bg-[linear-gradient(180deg,#081221_0%,#0d1a33_45%,#16294b_70%,#102745_100%)]", className)}>
       <div className="pointer-events-none absolute left-[74%] top-[22%] -z-10 size-16 rounded-full bg-[radial-gradient(circle,#f3f6fd_0%,#dbe4f7_55%,rgba(219,228,247,0)_72%)] sm:size-20" aria-hidden />
       <div className="pointer-events-none absolute left-[74%] top-[22%] -z-10 size-16 scale-[6] rounded-full sm:size-20 bg-[radial-gradient(circle,rgba(120,150,220,0.25)_0%,rgba(120,150,220,0)_60%)] sm:size-36" aria-hidden />
       {enabled && (

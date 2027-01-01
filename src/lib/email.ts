@@ -76,13 +76,13 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 /** HTML sencillo y robusto (tablas e estilos en línea) con la identidad de ACM. */
 export function layout({ title, intro, body = "", cta, foot }: { title: string; intro: string; body?: string; cta?: { href: string; label: string }; foot?: string }) {
-  return `<!doctype html><html lang="es"><body style="margin:0;background:#f5f7fa;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#080a0f">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f7fa;padding:32px 12px"><tr><td align="center">
+  return `<!doctype html><html lang="es"><body style="margin:0;background:#f6f4ef;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#141618">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f4ef;padding:32px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:8px;overflow:hidden">
-<tr><td style="background:#101e36;padding:22px 28px;color:#f5f7fa;font-weight:800;font-size:20px;letter-spacing:-0.5px">ACM <span style="font-weight:500;font-size:14px;opacity:.7">Motorsport</span></td></tr>
-<tr><td style="padding:32px 28px 8px"><h1 style="margin:0 0 12px;font-size:24px;line-height:1.2">${esc(title)}</h1><p style="margin:0;font-size:16px;line-height:1.6;color:#565e6e">${esc(intro)}</p></td></tr>
+<tr><td style="background:#102745;padding:22px 28px;color:#ffffff;font-weight:700;font-size:18px"><img src="${absoluteUrl("/brand/aspa-rojo-204.png")}" width="68" height="48" alt="ACM Motorsport" style="display:block;border:0"></td></tr>
+<tr><td style="padding:32px 28px 8px"><h1 style="margin:0 0 12px;font-size:24px;line-height:1.2">${esc(title)}</h1><p style="margin:0;font-size:16px;line-height:1.6;color:#565a60">${esc(intro)}</p></td></tr>
 ${body ? `<tr><td style="padding:16px 28px 0;font-size:15px;line-height:1.6">${body}</td></tr>` : ""}
-${cta ? `<tr><td style="padding:24px 28px 8px"><a href="${cta.href}" style="display:inline-block;background:#d91f30;color:#ffffff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:4px">${esc(cta.label)}</a></td></tr>` : ""}
+${cta ? `<tr><td style="padding:24px 28px 8px"><a href="${cta.href}" style="display:inline-block;background:#d1281f;color:#ffffff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:4px">${esc(cta.label)}</a></td></tr>` : ""}
 <tr><td style="padding:28px;font-size:12px;line-height:1.5;color:#9299a7">${foot ? `${foot}<br>` : ""}ACM Motorsport · <a href="${absoluteUrl("/")}" style="color:#9299a7">acmmotorsport.com</a></td></tr>
 </table></td></tr></table></body></html>`;
 }

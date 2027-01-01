@@ -34,7 +34,7 @@ export function ReyesStrip({ className }: { className?: string }) {
   if (!s) return null;
   return (
     <Link href={s.href} className={cn("group flex flex-col gap-3 rounded-[8px] bg-midnight p-5 text-paper sm:flex-row sm:items-center sm:gap-6 sm:p-6", className)}>
-      <span className="shrink-0 self-start bg-racing px-4 py-1 text-xs font-bold uppercase tracking-[0.14em] [clip-path:polygon(8px_0,100%_0,calc(100%-8px)_100%,0_100%)] sm:self-center">{s.kicker}</span>
+      <span className="shrink-0 self-start bg-racing px-4 py-1 text-xs font-bold uppercase tracking-[0.14em] sm:self-center">{s.kicker}</span>
       <span className="flex-1 text-base leading-snug opacity-90">{s.text}</span>
       <span className="shrink-0 font-semibold underline decoration-paper/40 underline-offset-4 group-hover:decoration-paper">{s.cta} →</span>
     </Link>

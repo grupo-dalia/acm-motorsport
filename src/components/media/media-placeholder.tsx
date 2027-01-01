@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Aspa } from "@/components/layout/logo";
 import { cn } from "@/lib/utils";
 
 /**
@@ -33,9 +34,9 @@ export function MediaPlaceholder({
     );
   }
   const bg = {
-    night: "bg-[radial-gradient(120%_90%_at_30%_20%,#1c3157_0%,#101e36_45%,#0a1424_100%)] text-paper",
-    dust: "bg-[radial-gradient(120%_90%_at_70%_15%,#3a3a44_0%,#1b1f2a_50%,#0d1018_100%)] text-paper",
-    light: "bg-[linear-gradient(160deg,#eef1f5_0%,#dfe4ec_100%)] text-ink",
+    night: "bg-[radial-gradient(120%_90%_at_30%_20%,#1b3a63_0%,#102745_45%,#0b1c33_100%)] text-paper",
+    dust: "bg-[radial-gradient(120%_90%_at_70%_15%,#34383c_0%,#1d2023_50%,#141618_100%)] text-paper",
+    light: "bg-[linear-gradient(160deg,#f1efe8_0%,#e0dccf_100%)] text-ink",
   }[tone];
   return (
     <div className={cn("grain reveal-clip relative isolate overflow-hidden", bg, className)} aria-hidden data-pending={`${kind}: ${label}`}>
@@ -44,7 +45,7 @@ export function MediaPlaceholder({
           {CONTOURS.map((d, i) => <path key={i} d={d} />)}
         </g>
       </svg>
-      <span className="absolute bottom-4 left-4 font-[family-name:var(--font-display)] text-[1.05rem] font-[680] tracking-[-0.03em] opacity-35 [font-stretch:125%]">ACM</span>
+      <Aspa className="absolute bottom-4 left-4 h-6 w-auto opacity-35" />
     </div>
   );
 }

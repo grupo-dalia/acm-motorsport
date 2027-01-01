@@ -78,18 +78,17 @@ export function AdventCalendar({ doors }: { doors: Door[] }) {
                 type="button"
                 onClick={() => open(d)}
                 aria-label={locked ? `Día ${d.day}: aún cerrado` : `Abrir el día ${d.day}`}
-                className={`group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[6px] border text-left transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7c600] ${
-                  isOpen ? "border-paper/20 bg-paper/10" : isToday ? "border-[#f7c600] bg-racing shadow-[0_0_0_3px_rgba(247,198,0,0.25)]" : "border-paper/15 bg-[#132e86]"
+                className={`group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[6px] border text-left transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d6be93] ${
+                  isOpen ? "border-paper/20 bg-paper/10" : isToday ? "border-sand bg-racing shadow-[0_0_0_3px_rgba(214,190,147,0.25)]" : "border-paper/15 bg-land"
                 } ${locked ? "opacity-70" : ""}`}
               >
                 <span
-                  className={`font-[family-name:var(--font-barlow-c,inherit)] text-3xl font-black italic leading-none sm:text-4xl ${isOpen ? "text-paper/40" : "text-paper"}`}
-                  style={{ fontStyle: "italic" }}
+                  className={`text-3xl font-bold leading-none tracking-tight sm:text-4xl ${isOpen ? "text-paper/40" : "text-paper"}`}
                 >
                   {d.day}
                 </span>
                 {isOpen && <span className="absolute bottom-1.5 left-0 right-0 text-center text-[10px] uppercase tracking-[0.14em] text-paper/60">abierta</span>}
-                {isToday && !isOpen && <span className="absolute bottom-1.5 left-0 right-0 text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-[#f7c600]">hoy</span>}
+                {isToday && !isOpen && <span className="absolute bottom-1.5 left-0 right-0 text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-sand">hoy</span>}
                 {nope === d.day && (
                   <span className="absolute inset-0 flex items-center justify-center bg-ink/90 p-1 text-center text-[11px] leading-tight text-paper">Paciencia, que no es Reyes</span>
                 )}

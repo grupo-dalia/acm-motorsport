@@ -39,7 +39,7 @@ function FigureSlot({ figure, label, basePath }: { figure: Figure; label: string
   );
 }
 
-const num = "font-[family-name:var(--font-display)] tnum";
+const num = "font-mono tnum";
 
 /** Modo taller: un paso cada vez, con su figura, su apriete y lo que hay que tener en cuenta. */
 function StepRunner({ procedure, figures, basePath }: { procedure: Procedure; figures: Figure[]; basePath: string }) {
@@ -71,7 +71,7 @@ function StepRunner({ procedure, figures, basePath }: { procedure: Procedure; fi
             aria-selected={k === i}
             aria-label={`${t.step} ${k + 1}: ${s.title}`}
             onClick={() => go(k)}
-            className={cn("h-2 flex-1 rounded-full transition-colors", k < i ? "bg-racing" : k === i ? "bg-[#f7c600]" : "bg-paper/15 hover:bg-paper/30")}
+            className={cn("h-2 flex-1 rounded-full transition-colors", k < i ? "bg-racing" : k === i ? "bg-sand" : "bg-paper/15 hover:bg-paper/30")}
           />
         ))}
       </div>
@@ -80,9 +80,9 @@ function StepRunner({ procedure, figures, basePath }: { procedure: Procedure; fi
           <motion.div
             key={i}
             custom={dir}
-            initial={{ opacity: 0, x: dir * 48, skewX: dir * -4 }}
-            animate={{ opacity: 1, x: 0, skewX: 0 }}
-            exit={{ opacity: 0, x: dir * -48, skewX: dir * 4 }}
+            initial={{ opacity: 0, x: dir * 48 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: dir * -48 }}
             transition={{ type: "spring", stiffness: 420, damping: 34 }}
             className={cn("grid gap-6", fig && "lg:grid-cols-2")}
           >
@@ -90,7 +90,7 @@ function StepRunner({ procedure, figures, basePath }: { procedure: Procedure; fi
               <p className="t-small uppercase tracking-[0.14em] opacity-60">
                 {t.step} {i + 1} {t.of} {total}
               </p>
-              <p className={cn(num, "mt-1 text-6xl font-semibold leading-none text-racing-bright")}>{String(i + 1).padStart(2, "0")}</p>
+              <p className={cn(num, "mt-1 text-6xl leading-none text-racing-bright")}>{String(i + 1).padStart(2, "0")}</p>
               <h4 className="t-title mt-3">{step.title}</h4>
               <p className="t-lead mt-3 opacity-85">{step.text}</p>
               {step.torque && (
@@ -99,8 +99,8 @@ function StepRunner({ procedure, figures, basePath }: { procedure: Procedure; fi
                 </p>
               )}
               {step.caution && (
-                <p className="mt-4 border-l-4 border-[#f7c600] bg-[#f7c600]/10 p-3">
-                  <span className="font-semibold text-[#f7c600]">{t.caution}: </span>
+                <p className="mt-4 border-l-4 border-sand bg-sand/10 p-3">
+                  <span className="font-semibold text-sand">{t.caution}: </span>
                   {step.caution}
                 </p>
               )}
@@ -118,7 +118,7 @@ function StepRunner({ procedure, figures, basePath }: { procedure: Procedure; fi
             {t.next} <ChevronRight aria-hidden className="size-5" />
           </button>
         ) : (
-          <button type="button" onClick={() => go(0)} className="inline-flex h-11 items-center rounded-[var(--radius-btn)] bg-[#f7c600] px-5 font-semibold text-midnight-deep">
+          <button type="button" onClick={() => go(0)} className="inline-flex h-11 items-center rounded-[var(--radius-btn)] bg-sand px-5 font-semibold text-midnight-deep">
             {t.done}
           </button>
         )}
@@ -135,7 +135,7 @@ function StepList({ procedure, figures }: { procedure: Procedure; figures: Figur
         const figIndex = s.figure ? figures.findIndex((f) => f.file === s.figure) : -1;
         return (
           <li key={s.title} className="grid grid-cols-[3.25rem_1fr] gap-4 rounded-[6px] border border-line bg-midnight p-4">
-            <span className={cn(num, "text-3xl font-semibold leading-none text-racing-bright")}>{String(i + 1).padStart(2, "0")}</span>
+            <span className={cn(num, "text-3xl leading-none text-racing-bright")}>{String(i + 1).padStart(2, "0")}</span>
             <div>
               <p className="font-semibold">{s.title}</p>
               <p className="mt-1 opacity-80">{s.text}</p>
@@ -143,7 +143,7 @@ function StepList({ procedure, figures }: { procedure: Procedure; figures: Figur
                 {s.torque && <span className="rounded-full bg-racing px-3 py-0.5 text-sm font-semibold text-paper">{s.torque}</span>}
                 {figIndex >= 0 && <span className="rounded-full border border-line px-3 py-0.5 text-sm opacity-70">{t.seeFig} {figIndex + 1}</span>}
               </div>
-              {s.caution && <p className="t-small mt-2 text-[#f7c600]">{t.caution}: {s.caution}</p>}
+              {s.caution && <p className="t-small mt-2 text-sand">{t.caution}: {s.caution}</p>}
             </div>
           </li>
         );
@@ -211,8 +211,8 @@ function PartBody({ part, basePath, initialMode, heading = "h2" }: { part: Part;
       <p className="t-lead mt-4 max-w-[60ch] opacity-80">{part.summary}</p>
 
       {part.warning && (
-        <div className="mt-8 max-w-[70ch] border-l-4 border-[#f7c600] bg-[#f7c600]/10 p-5">
-          <p className="t-small font-semibold uppercase tracking-[0.14em] text-[#f7c600]">{t.caution}</p>
+        <div className="mt-8 max-w-[70ch] border-l-4 border-sand bg-sand/10 p-5">
+          <p className="t-small font-semibold uppercase tracking-[0.14em] text-sand">{t.caution}</p>
           <p className="mt-1 opacity-90">{part.warning}</p>
         </div>
       )}
@@ -227,7 +227,7 @@ function PartBody({ part, basePath, initialMode, heading = "h2" }: { part: Part;
                   <span className="block">{s.label}</span>
                   {s.note && <span className="t-small block opacity-55">{s.note}</span>}
                 </dt>
-                <dd className={cn(num, "shrink-0 text-right text-xl font-semibold")}>
+                <dd className={cn(num, "shrink-0 text-right text-xl")}>
                   {s.value}
                   {s.unit && <span className="ml-1 text-base text-racing-bright">{s.unit}</span>}
                 </dd>

@@ -79,7 +79,7 @@ export async function ArticlePage({ params, locale = "es" }: { params: Params; l
           }}
         />
       )}
-      <Container className="pb-24 pt-28 lg:pb-36 lg:pt-36">
+      <Container className="pb-24 pt-36 lg:pb-36 lg:pt-36">
         <Breadcrumbs home={t.home} items={[crumbRoot, { label: a.title, href: `${t.base}/${a.slug}` }]} />
         <header className="mt-10 max-w-4xl">
           <p className="text-slate">

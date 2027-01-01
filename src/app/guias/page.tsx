@@ -54,7 +54,7 @@ export default async function GuidesPage() {
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/70 to-midnight/30" />
           </>
         )}
-        <Container className="relative pb-16 pt-28 lg:pb-24 lg:pt-40">
+        <Container className="relative pb-16 pt-36 lg:pb-24 lg:pt-40">
           <Breadcrumbs items={crumbs} />
           <h1 className="t-hero mt-10 max-w-[14ch]">Aprende a correr.</h1>
           <p className="t-lead mt-6 max-w-[46ch] opacity-80">Guías paso a paso de rally, navegación, mecánica 4x4 e internet en ruta. Lo que aprendemos camino del Dakar, para que tú no tengas que aprenderlo a golpes.</p>

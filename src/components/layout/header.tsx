@@ -86,7 +86,7 @@ export function Header({ announcement: initialBanner, announcementHref: initialB
         </Link>
       ) : null}
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-[76px] lg:px-12">
-        <Logo compact href={href(locale, "home")} />
+        <Logo href={href(locale, "home")} />
         <nav aria-label="Principal" className="hidden xl:block">
           <ul className="flex items-center gap-5 2xl:gap-9">
             {nav.map((item) => {

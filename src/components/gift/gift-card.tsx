@@ -1,22 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import localFont from "next/font/local";
 import Link from "next/link";
 import { href, type Locale } from "@/i18n/config";
 import { giftCardT } from "@/i18n/gift-card";
+import { Aspa } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import s from "./gift-card.module.css";
-
-const barlow = localFont({
-  src: [
-    { path: "../../fonts/barlow-condensed-latin-800-italic.woff2", weight: "800", style: "italic" },
-    { path: "../../fonts/barlow-condensed-latin-900-italic.woff2", weight: "900", style: "italic" },
-  ],
-  variable: "--font-barlow-c",
-  display: "swap",
-});
 
 /** Formulario + vista previa de la tarjeta regalo. Al imprimir solo sale la tarjeta (ver .gift-print en globals.css). */
 export function GiftCardMaker({ locale }: { locale: Locale }) {
@@ -43,13 +33,12 @@ export function GiftCardMaker({ locale }: { locale: Locale }) {
       </div>
 
       <div className="gift-print">
-        <div className={cn(s.card, barlow.variable)} aria-label={t.title}>
+        <div className={s.card} aria-label={t.title}>
           <div className={s.top}>
-            <p className={s.logo}>AC<b>M</b><span>MOTORSPORT</span></p>
+            <Aspa className={s.logo} />
             <p className={s.kicker}>{t.kicker}</p>
           </div>
           <p className={s.headline}>{t.line1}<span>{t.line2}</span></p>
-          <div className={s.bars} aria-hidden><i /><i /><i /></div>
           <p className={s.body}>{t.onTheWay(gift.trim() || t.defaultGift)}</p>
           {msg.trim() && <p className={s.msg}>“{msg.trim()}”</p>}
           <div className={s.people}>

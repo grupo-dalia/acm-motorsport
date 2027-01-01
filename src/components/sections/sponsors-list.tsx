@@ -7,7 +7,7 @@ import { SponsorLogo } from "./sponsor-logo";
 const tierLabel = { principal: "Patrocinador principal", oficial: "Patrocinador oficial", colaborador: "Colaborador", referido: "Lo llevamos en el techo" } as const;
 
 function Mark({ s, big = false }: { s: Sponsor; big?: boolean }) {
-  const text = cn("font-[family-name:var(--font-display)] font-[720] leading-none tracking-[-0.03em] [font-stretch:110%]", big ? "text-[clamp(2.4rem,6vw,4.5rem)]" : "text-[1.6rem]");
+  const text = cn("font-[family-name:var(--font-display)] font-bold leading-none tracking-[-0.03em]", big ? "text-[clamp(2.4rem,6vw,4.5rem)]" : "text-[1.6rem]");
   if (s.logo && /^https?:/.test(s.logo))
     return (
       <span className={cn("block", big ? "h-16 sm:h-20" : "h-12")}>
@@ -20,7 +20,7 @@ function Mark({ s, big = false }: { s: Sponsor; big?: boolean }) {
         <Image src={s.logo} alt={s.name} fill sizes={big ? "352px" : "176px"} className="object-contain object-left" />
       </span>
     );
-  return <span className={cn("font-[family-name:var(--font-display)] font-[720] leading-none tracking-[-0.03em] [font-stretch:110%]", big ? "text-[clamp(2.4rem,6vw,4.5rem)]" : "text-[1.6rem]")}>{s.name}</span>;
+  return <span className={cn("font-[family-name:var(--font-display)] font-bold leading-none tracking-[-0.03em]", big ? "text-[clamp(2.4rem,6vw,4.5rem)]" : "text-[1.6rem]")}>{s.name}</span>;
 }
 
 /** Patrocinador principal destacado y el resto como muro de marcas. */

@@ -60,7 +60,7 @@ export async function SponsorshipPage({ lang }: { lang: Lang }) {
         <Image src="/media/patrocinio-hero.jpg" alt={lang === "en" ? "The 1989 Mitsubishi Pajero racing on a gravel stage" : "El Mitsubishi Pajero de 1989 en un tramo de tierra"} fill priority unoptimized sizes="100vw" className="-z-10 object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/10" />
         <Container className="pb-16 pt-40 lg:pb-24">
-          <p className="inline-block -skew-x-12 bg-racing px-4 py-1.5 text-sm font-bold uppercase tracking-[0.16em]"><span className="inline-block skew-x-12">{tx.kicker}</span></p>
+          <p className="inline-block bg-racing px-4 py-1.5 text-sm font-bold uppercase tracking-[0.16em]"><span>{tx.kicker}</span></p>
           <h1 className="t-display mt-6 max-w-[16ch] text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.95]">
             {tx.title} <span className="text-racing-bright">{tx.titleAccent}</span>
           </h1>

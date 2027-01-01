@@ -54,7 +54,7 @@ export async function GamePage({ locale }: { locale: Locale }) {
       <section className="relative isolate flex min-h-[92svh] items-end overflow-hidden bg-midnight">
         <Image src="/juego/portada.jpg" alt="" fill priority sizes="100vw" className="-z-10 object-cover object-[60%_50%]" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-midnight via-midnight/60 to-midnight/20 lg:bg-gradient-to-r lg:to-transparent" />
-        <Container className="pb-14 pt-28 lg:pb-20">
+        <Container className="pb-14 pt-36 lg:pb-20">
           <Breadcrumbs items={crumbs} home={home} />
           <h1 className="t-hero mt-8 max-w-[10ch]">{t.title}</h1>
           <p className="t-lead mt-5 max-w-[40ch] text-paper/85">{t.lead}</p>

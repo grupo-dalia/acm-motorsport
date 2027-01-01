@@ -8,7 +8,7 @@ import { WordReveal } from "@/components/ui/word-reveal";
 export function PageHero({ title, lead, crumbs, children, tone = "midnight", media, home }: { title: ReactNode; lead?: ReactNode; crumbs: { label: string; href: string }[]; children?: ReactNode; tone?: "midnight" | "paper"; media?: ReactNode; home?: { label: string; href: string } }) {
   return (
     <section className={cn(tone === "paper" ? "on-paper" : "bg-midnight")}>
-      <Container className="pb-14 pt-28 lg:pb-20 lg:pt-40">
+      <Container className="pb-14 pt-36 lg:pb-20 lg:pt-40">
         <Breadcrumbs items={crumbs} home={home} />
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
           <h1 className="t-hero max-w-[14ch] lg:col-span-8">{typeof title === "string" ? <WordReveal text={title} /> : title}</h1>

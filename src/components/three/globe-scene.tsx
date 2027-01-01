@@ -22,7 +22,7 @@ import { LEGS, ROUTE, clamp01, latLon, viewAt } from "./geo";
 
 const C_LAND = new Color("#7d9ad3");
 const C_ROUTE_LAND = new Color("#f5f7fa");
-const C_RED = new Color("#e52435");
+const C_RED = new Color("#ed352c");
 
 /* ───────── Puntos de tierra ───────── */
 function LandDots() {

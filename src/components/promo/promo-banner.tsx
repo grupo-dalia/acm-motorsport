@@ -1,21 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import localFont from "next/font/local";
 import { activeCampaign, christmas, giftCardPath, isLastMinute, reyesDaysLeft } from "@/content/pricing";
 import { promoShirts } from "@/content/promo";
 import { catalog } from "@/integrations/commerce";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import s from "./promo-banner.module.css";
-
-const barlow = localFont({
-  src: [
-    { path: "../../fonts/barlow-condensed-latin-800-italic.woff2", weight: "800", style: "italic" },
-    { path: "../../fonts/barlow-condensed-latin-900-italic.woff2", weight: "900", style: "italic" },
-  ],
-  variable: "--font-barlow-c",
-  display: "swap",
-});
 
 /** Primera tarjeta: cambia sola según la fecha (campaña → Navidad → Reyes → última hora → colección). */
 function lead(now = new Date()): { pill: string; title: string; text: string; btn: string; href?: string } {
@@ -36,7 +26,7 @@ export async function PromoBanner({ className, heading = true }: { className?: s
   const products = await catalog.listProducts();
   const l = lead();
   return (
-    <div className={cn(s.wrap, barlow.variable, className)}>
+    <div className={cn(s.wrap, className)}>
       {heading && (
         <div className={s.head}>
           <div>
@@ -77,7 +67,6 @@ export async function PromoBanner({ className, heading = true }: { className?: s
           }
           return (
             <Link key={shirt.slug} href={`/tienda/${shirt.slug}`} className={s.card}>
-              <span className={s.stripes} aria-hidden />
               <span className={cn(s.shirts, shirt.images.length > 1 && s.cycle)} aria-hidden>
                 {shirt.images.map((src, i) => (
                   // eslint-disable-next-line @next/next/no-img-element -- recortes webp ligeros

@@ -99,7 +99,7 @@ export function ContributeForm({ lang, packages, open }: { lang: Lang; packages:
         <div className="mt-4 grid gap-3">
           {packages.map((p) => (
             <label key={p.id} className={`flex cursor-pointer items-start gap-4 rounded-[8px] border p-5 transition-colors ${selected === p.id ? "border-racing bg-racing/5" : "border-line-dark hover:border-ink/40"}`}>
-              <input type="radio" name="pkg" value={p.id} checked={selected === p.id} onChange={() => setSelected(p.id)} className="mt-1.5 accent-[var(--color-racing,#e3141e)]" />
+              <input type="radio" name="pkg" value={p.id} checked={selected === p.id} onChange={() => setSelected(p.id)} className="mt-1.5 accent-[var(--color-racing,#ed352c)]" />
               <span className="flex-1">
                 <span className="flex items-baseline justify-between gap-4">
                   <span className="t-sub">{p.name}</span>
@@ -144,7 +144,7 @@ export function ContributeForm({ lang, packages, open }: { lang: Lang; packages:
           <label className={label}>{tx.country}<input name="country" defaultValue="ES" maxLength={2} autoComplete="country" className={`${field} uppercase`} /></label>
         </div>
         {party === "person" && (
-          <label className="flex items-center gap-3 text-sm"><input type="checkbox" style={{ accentColor: "#e3141e" }} className="h-5 w-5 shrink-0"  checked={invoice} onChange={(e) => setInvoice(e.target.checked)} />{tx.invoice}</label>
+          <label className="flex items-center gap-3 text-sm"><input type="checkbox" style={{ accentColor: "#ed352c" }} className="h-5 w-5 shrink-0"  checked={invoice} onChange={(e) => setInvoice(e.target.checked)} />{tx.invoice}</label>
         )}
 
         <fieldset>
@@ -158,11 +158,11 @@ export function ContributeForm({ lang, packages, open }: { lang: Lang; packages:
         {display !== "anonymous" && (
           <>
             <label className={label}>{tx.publicName}<input name="publicName" maxLength={60} className={field} /><span className="mt-1 block text-xs font-normal text-slate">{tx.publicNameHint}</span></label>
-            <label className="flex items-start gap-3 text-sm"><input type="checkbox" style={{ accentColor: "#e3141e" }}  name="publish" required className="mt-0.5 h-5 w-5 shrink-0" />{tx.publish}</label>
+            <label className="flex items-start gap-3 text-sm"><input type="checkbox" style={{ accentColor: "#ed352c" }}  name="publish" required className="mt-0.5 h-5 w-5 shrink-0" />{tx.publish}</label>
           </>
         )}
-        <label className="flex items-start gap-3 text-sm"><input type="checkbox" style={{ accentColor: "#e3141e" }}  name="terms" required className="mt-0.5 h-5 w-5 shrink-0" /><span>{tx.terms} <Link href={spPaths[lang].terms} target="_blank" className="link-u">{tx.termsLink}</Link>.</span></label>
-        <label className="flex items-start gap-3 text-sm"><input type="checkbox" style={{ accentColor: "#e3141e" }}  name="marketing" className="mt-0.5 h-5 w-5 shrink-0" />{tx.marketing}</label>
+        <label className="flex items-start gap-3 text-sm"><input type="checkbox" style={{ accentColor: "#ed352c" }}  name="terms" required className="mt-0.5 h-5 w-5 shrink-0" /><span>{tx.terms} <Link href={spPaths[lang].terms} target="_blank" className="link-u">{tx.termsLink}</Link>.</span></label>
+        <label className="flex items-start gap-3 text-sm"><input type="checkbox" style={{ accentColor: "#ed352c" }}  name="marketing" className="mt-0.5 h-5 w-5 shrink-0" />{tx.marketing}</label>
 
         {error && <p role="alert" className="rounded-[6px] bg-racing/10 p-3 text-sm text-racing-dark">{error}</p>}
         {!open && <p role="status" className="rounded-[6px] bg-ink p-3 text-sm text-paper">{lang === "en" ? "Payments open very soon. Meanwhile, businesses can send a request below." : "Abrimos los pagos muy pronto. Mientras, si eres empresa, puedes mandarnos tu solicitud más abajo."}</p>}

@@ -154,11 +154,6 @@ export default async function NavidadPage() {
 
       <section className="relative bg-midnight pb-20" aria-labelledby="adviento">
         <Container>
-          <div className="flex gap-2" aria-hidden>
-            <span className="h-2 w-12 -skew-x-[30deg] bg-racing" />
-            <span className="h-2 w-24 -skew-x-[30deg] bg-[#f7c600]" />
-            <span className="h-2 w-12 -skew-x-[30deg] bg-racing" />
-          </div>
           <h2 id="adviento" className="t-display mt-6">Calendario de Adviento ACM</h2>
           <p className="mt-3 max-w-[60ch] text-lg opacity-75">Una casilla por día hasta Nochebuena. Abre la de hoy: unas veces es una idea de regalo, otras una curiosidad del motor y otras un regalo de verdad.</p>
           <div className="mt-10 max-w-[760px]">
