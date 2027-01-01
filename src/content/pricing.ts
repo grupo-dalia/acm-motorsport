@@ -189,7 +189,11 @@ export function announcement(now = new Date()): string | null {
     if (d <= 5) return `Quedan ${d} días para pedir y que llegue para Reyes (hasta el 16 de diciembre) · envío gratis`;
     return christmas.reyesBanner;
   }
-  return activeShippingPromo(now) ? `${christmas.lastMinute} · envío gratis` : christmas.lastMinute;
+  // Del 1 al 6 de enero el envío gratis se acaba de verdad el día 6: se dice, porque es el último motivo para no esperar.
+  const promo = activeShippingPromo(now);
+  if (!promo) return christmas.lastMinute;
+  const endsSoon = new Date(promo.to).getTime() - now.getTime() <= 6 * DAY;
+  return endsSoon ? `${christmas.lastMinute} · envío gratis solo hasta el 6 de enero` : `${christmas.lastMinute} · envío gratis`;
 }
 
 /** Adónde lleva la barra superior: en el tramo de última hora, a la tarjeta regalo. */

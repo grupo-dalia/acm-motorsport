@@ -52,6 +52,8 @@ São **quatro pilotos portugueses** na categoria, e começam a correr em casa: o
 
 Os cinco carros oficiais da Ford têm números seguidos, **do 224 ao 228**: Al-Attiyah, Sainz, Ekström, Roma e Guthrie.
 
+Procuras as motos, os camiões e os clássicos? Aqui estão [todos os espanhóis do Dakar 2027, categoria a categoria](/pt/news/espanhois-dakar-2027-motos-camioes-dakar-classic), com número.
+
 ## Lista completa: os 64 carros Ultimate
 
 | N.º | Piloto | Copiloto | Carro |

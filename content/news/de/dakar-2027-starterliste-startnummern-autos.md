@@ -51,6 +51,8 @@ Außerhalb der Ultimate-Klasse startet der Österreicher **Matthias Walkner** mi
 
 Die fünf Werksautos von Ford haben fortlaufende Nummern, **von 224 bis 228**: Al-Attiyah, Sainz, Ekström, Roma und Guthrie.
 
+Du suchst Motorräder, Lkw und Klassiker? Hier sind [alle Spanier der Dakar 2027, Klasse für Klasse](/de/news/spanier-dakar-2027-motorraeder-lkw-dakar-classic), mit Startnummer.
+
 ## Die komplette Liste: 64 Ultimate-Autos
 
 | Nr. | Fahrer | Beifahrer | Auto |

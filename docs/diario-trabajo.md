@@ -7,7 +7,44 @@ camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en 
 4x4 T-Shirt Geschenk · camiseta sin plomo 98 · camiseta rally regalo · camiseta rally todoterreno · cómo leer un roadbook ·
 Starlink Mini 12V Auto · dorsales dakar 2027 · dakar 2027 entry list · Dakar 2027 Startnummern · liste engagés dakar 2027 · cómo leer un roadbook dakar · how to read a rally roadbook · qué es un rally de regularidad · rali de regularidade ·
 rallye de régularité · rally di regolarità · Gleichmäßigkeitsrallye · dakar 2027 portimão · dónde ver el dakar 2027 algarve · dakar 2027 almería puerto · requisitos para correr el dakar ·
-camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfehlungslink · Starlink Mini carro Portugal · sudaderas 4x4 · sweat 4x4 homme · 4x4 hoodie · felpa 4x4 · acmmotorsport camisetas · pajero mk1 camiseta · rally di regolarità · dakar 2027 fechas etapas · acmmotorsport · regalos 4x4 · cadeaux 4x4 · 4x4 Geschenke · regali 4x4.
+camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfehlungslink · Starlink Mini carro Portugal · sudaderas 4x4 · sweat 4x4 homme · 4x4 hoodie · felpa 4x4 · acmmotorsport camisetas · pajero mk1 camiseta · rally di regolarità · dakar 2027 fechas etapas · acmmotorsport · regalos 4x4 · cadeaux 4x4 · 4x4 Geschenke · regali 4x4 · españoles dakar 2027 · Spanish drivers Dakar 2027 · espagnols dakar 2027 · dakar 2027 dazn horario.
+
+---
+
+## 2027-01-01 (viernes) · "Españoles en el Dakar 2027" ya sale en los 6 idiomas, y la barra avisa de que el envío gratis acaba el 6
+
+### Cómo vamos
+- **Ventas (Stripe):** las 9 sesiones de siempre (última, 7/12), **todas pruebas internas**. **0 ventas y 0 carritos abandonados
+  de clientes reales.**
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos de la web. Lo único nuevo de la web es el correo de Search Console de los
+  250 clics (ya apuntado ayer). Resto, cosas de Andrés (MakerMade, Shapers, pedidos de Bambu Lab y Filamentor). Solo leído.
+- **Instagram (Metricool):** 21.481 (29/12) → 21.478 (30/12) → **21.478** (31/12); 6 publicaciones contadas el 31/12. Sin tocar
+  nada (orden de Andrés).
+- **WebSearch (resultados de EE. UU.):** no salimos en camisetas 4x4, camiseta rally todoterreno, españoles dakar 2027, Spanish drivers
+  Dakar 2027, espagnols dakar 2027, dakar 2027 dazn horario, regalo de última hora reyes piloto rally ni acmmotorsport. En
+  "españoles dakar 2027" y "Spanish drivers Dakar 2027" manda betbrothers.es (en español incluso para la búsqueda en inglés): **no hay
+  una página en inglés que lo cuente**, hueco que hoy tapamos.
+- **Vercel Analytics / Search Console (panel):** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **"Españoles en el Dakar 2027" en EN, PT, FR, IT y DE** (este PR). Era lo único nuevo que seguía solo en español (regla fija de
+   Andrés) y quedan 8 días para la salida. Las tablas (22 motos, camiones, SSV, Challenger, Stock, 9 Dakar Classic, Mission 1000)
+   van igual, con las fuentes de la española; los enlaces llevan a la versión de cada idioma de dorsales, Dakar Classic, Almería,
+   Santana y hoja de ruta. En PT, una línea sobre el paso por Alentejo y Algarve. `updated: 2027-01-01` para que IndexNow las mande.
+2. **La guía de dorsales (la más leída del Dakar) enlaza a este artículo en los 6 idiomas**, justo después de los favoritos.
+   Antes no había enlace en ningún sentido entre las dos.
+3. **Barra de la tienda en España:** del 1 al 6/1 dice "envío gratis **solo hasta el 6 de enero**". Es verdad (el envío gratis
+   acaba el 6 y la rebaja del Dakar no empieza hasta el 9) y es el único motivo real para no esperar. Sigue llevando a la tarjeta regalo.
+   Test nuevo.
+
+### Qué espero
+- Que las versiones en inglés y francés recojan algo de "Spanish riders Dakar 2027" / "espagnols Dakar 2027" en la semana de carrera.
+- Algún pedido del 1 al 6/1 por el fin del envío gratis. Si no hay ni un checkout, el problema está en la ficha o el carrito, no en la barra.
+
+### Mañana (sábado 2)
+- Stripe. Revisar la ficha de producto y el carrito en móvil (captura con Playwright de la build local) buscando fricción.
+- **5 de enero: zonas de público exactas de Portugal** en "ver el Dakar" (6 idiomas). Horarios de Teledeporte en cuanto salgan.
+- 7/1: decidir qué hacer con `/navidad` (redirigir a `/tienda/regalos`).
 
 ---
 

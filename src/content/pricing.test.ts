@@ -14,6 +14,9 @@ test("pricing", () => {
   expect(announcement(new Date("2026-12-20T12:00:00+01:00"))).toMatch(/tarjeta regalo.*envío gratis/);
   expect(announcementHref(new Date("2026-12-20T12:00:00+01:00"))).toBe("/tarjeta-regalo");
   expect(announcementHref(new Date("2026-12-10T12:00:00+01:00"))).toBe("/tienda");
+  expect(announcement(new Date("2026-12-20T12:00:00+01:00"))).not.toMatch(/6 de enero/);
+  expect(announcement(new Date("2027-01-01T10:00:00+01:00"))).toMatch(/tarjeta regalo.*envío gratis solo hasta el 6 de enero/);
+  expect(announcement(new Date("2027-01-06T22:00:00+01:00"))).toMatch(/envío gratis solo hasta el 6 de enero/);
   expect(announcement(new Date("2027-01-08"))).toBeNull();
   // Reyes −10 % (14-16/12): rebaja sin bajar de lo que había, cuenta atrás en la barra y fin exacto el 16 a medianoche.
   const reyes = new Date("2026-12-15T12:00:00+01:00");
