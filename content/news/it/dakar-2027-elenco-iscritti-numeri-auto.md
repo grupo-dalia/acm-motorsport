@@ -48,6 +48,8 @@ Noi attacchiamo numeri di carta sulla portiera di un Pajero del 1989, con il nas
 
 Le cinque auto ufficiali Ford hanno numeri in fila, **dal 224 al 228**: Al-Attiyah, Sainz, Ekström, Roma e Guthrie.
 
+Cerchi moto, camion e auto storiche? Ecco [tutti gli spagnoli della Dakar 2027, categoria per categoria](/it/news/spagnoli-dakar-2027-moto-camion-dakar-classic), con numero.
+
 ## Elenco completo: le 64 auto Ultimate
 
 | N. | Pilota | Navigatore | Auto |

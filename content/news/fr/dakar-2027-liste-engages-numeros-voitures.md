@@ -60,6 +60,8 @@ Et hors Ultimate, **Stéphane Peterhansel** porte le **502** en Stock, dans un D
 
 Les cinq voitures officielles de Ford se suivent, **du 224 au 228** : Al-Attiyah, Sainz, Ekström, Roma et Guthrie.
 
+Vous cherchez les motos, les camions et les classiques ? Voici [tous les Espagnols du Dakar 2027, catégorie par catégorie](/fr/news/espagnols-dakar-2027-motos-camions-dakar-classic), avec leur numéro.
+
 ## Liste complète : les 64 voitures Ultimate
 
 | N° | Pilote | Copilote | Voiture |

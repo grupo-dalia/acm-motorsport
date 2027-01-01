@@ -43,6 +43,8 @@ We stick paper numbers on the door of a 1989 Pajero with tape and not much time.
 
 Ford's five factory cars run in sequence, **224 to 228**: Al-Attiyah, Sainz, Ekström, Roma and Guthrie.
 
+Looking for the bikes, trucks and classics? Here are [all the Spaniards at the 2027 Dakar, class by class](/en/news/spaniards-dakar-2027-bikes-trucks-dakar-classic), with their numbers.
+
 ## Full list: the 64 Ultimate cars
 
 | No. | Driver | Co-driver | Car |

@@ -88,6 +88,8 @@ Tres detalles que llaman la atención:
 
 Iván Raña es el triatleta, y debuta en el Dakar. Y ojo al **500**: en Stock, el Defender de Rokas Baciuška lleva de copiloto a Oriol Vidal.
 
+Los españoles en motos, camiones, SSV y Dakar Classic, con dorsal, están en [todos los españoles del Dakar 2027, categoría a categoría](/noticias/espanoles-dakar-2027-motos-camiones-dakar-classic).
+
 ## Por qué Alonso lleva el 214
 
 En la categoría Ultimate, la de los coches más rápidos, todos los números empiezan por 2. Alonso podía elegir y se quedó con el que **acaba en 14**, el mismo que lleva en Fórmula 1.
