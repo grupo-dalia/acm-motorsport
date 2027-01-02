@@ -1,4 +1,4 @@
-import { applyPricing, announcement, announcementHref, campaignBannerIntl, campaignPick, campaigns, reyesDaysLeft, secondsUntilPricingChange } from "@/content/pricing";
+import { applyPricing, announcement, announcementHref, announcementShort, campaignBannerIntl, campaignBannerIntlShort, campaignPick, campaigns, reyesDaysLeft, secondsUntilPricingChange } from "@/content/pricing";
 import { test, expect } from "vitest";
 test("pricing", () => {
   const bf = new Date("2026-11-25T12:00:00+01:00");
@@ -72,4 +72,23 @@ test("cierre de artículos con la campaña del Dakar, en los 6 idiomas y solo mi
   }
   expect(campaignPick("es", new Date("2026-12-29T12:00:00+01:00"))).toBeNull();
   expect(campaignPick("de", new Date("2027-01-24T00:00:01+01:00"))).toBeNull();
+});
+
+test("la barra de móvil cabe en una línea (≤ 44 caracteres) en el tramo de Reyes y durante el Dakar, en los 6 idiomas", () => {
+  const days = ["2026-12-20T12:00:00+01:00", "2027-01-02T10:00:00+01:00", "2027-01-06T22:00:00+01:00", "2027-01-09T10:00:00+01:00", "2027-01-23T20:00:00+01:00"].map((d) => new Date(d));
+  for (const d of days) {
+    const short = announcementShort(d);
+    expect(short).toBeTruthy();
+    expect(short!.length).toBeLessThanOrEqual(44);
+  }
+  expect(announcementShort(new Date("2027-01-02T10:00:00+01:00"))).toMatch(/envío gratis hasta el 6/);
+  expect(announcementShort(new Date("2026-12-20T12:00:00+01:00"))).toMatch(/tarjeta regalo/);
+  expect(announcementShort(new Date("2027-01-12T10:00:00+01:00"))).toMatch(/Dakar.*−10 %.*23 de enero/);
+  for (const l of ["en", "pt", "fr", "it", "de"]) {
+    const short = campaignBannerIntlShort(l, new Date("2027-01-12T10:00:00+01:00"));
+    expect(short).toBeTruthy();
+    expect(short!.length).toBeLessThanOrEqual(44);
+  }
+  expect(campaignBannerIntlShort("en", new Date("2027-01-02T10:00:00+01:00"))).toBeNull();
+  expect(announcementShort(new Date("2027-01-08"))).toBeNull();
 });

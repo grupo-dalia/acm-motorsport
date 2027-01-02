@@ -7,7 +7,45 @@ camisola 4x4 · t-shirt 4x4 · maglietta 4x4 · 4x4 T-Shirt · starlink mini en 
 4x4 T-Shirt Geschenk · camiseta sin plomo 98 · camiseta rally regalo · camiseta rally todoterreno · cómo leer un roadbook ·
 Starlink Mini 12V Auto · dorsales dakar 2027 · dakar 2027 entry list · Dakar 2027 Startnummern · liste engagés dakar 2027 · cómo leer un roadbook dakar · how to read a rally roadbook · qué es un rally de regularidad · rali de regularidade ·
 rallye de régularité · rally di regolarità · Gleichmäßigkeitsrallye · dakar 2027 portimão · dónde ver el dakar 2027 algarve · dakar 2027 almería puerto · requisitos para correr el dakar ·
-camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfehlungslink · Starlink Mini carro Portugal · sudaderas 4x4 · sweat 4x4 homme · 4x4 hoodie · felpa 4x4 · acmmotorsport camisetas · pajero mk1 camiseta · rally di regolarità · dakar 2027 fechas etapas · acmmotorsport · regalos 4x4 · cadeaux 4x4 · 4x4 Geschenke · regali 4x4 · españoles dakar 2027 · Spanish drivers Dakar 2027 · espagnols dakar 2027 · dakar 2027 dazn horario.
+camiseta rally todoterreno · Starlink Mini voiture · Starlink Mini Auto Empfehlungslink · Starlink Mini carro Portugal · sudaderas 4x4 · sweat 4x4 homme · 4x4 hoodie · felpa 4x4 · acmmotorsport camisetas · pajero mk1 camiseta · rally di regolarità · dakar 2027 fechas etapas · acmmotorsport · regalos 4x4 · cadeaux 4x4 · 4x4 Geschenke · regali 4x4 · españoles dakar 2027 · Spanish drivers Dakar 2027 · espagnols dakar 2027 · dakar 2027 dazn horario · dakar 2027 zonas de público portugal.
+
+---
+
+## 2027-01-02 (sábado) · en el móvil, la barra roja tapaba el principio de la tienda. Arreglado antes del Dakar
+
+### Cómo vamos
+- **Ventas (Stripe):** las 9 sesiones de siempre (última, 7/12), **todas pruebas internas**. **0 ventas y 0 carritos abandonados
+  de clientes reales.**
+- **Gmail (48 h):** ni pedidos, ni Printful, ni contactos de la web. Solo la factura mensual de Google Ads (cosa de Andrés). Solo leído.
+- **Instagram (Metricool):** 21.481 (29/12) → 21.478 (30-31/12) → **21.481** (1/1); 4 publicaciones contadas el 1/1. Sin tocar nada
+  (orden de Andrés).
+- **WebSearch (resultados de EE. UU.):** no salimos en camiseta rally (manda la tienda de la FIFA con su "Rally T-shirt"), pajero mk1,
+  dakar 2027 fechas, maglietta 4x4, starlink mini coche ni dakar 2027 zonas de público portugal (manda portugalresident.com y
+  visitportugal.com).
+- **Vercel Analytics / Search Console (panel):** sin navegador del ordenador de Andrés; no los he mirado.
+
+### Qué he hecho y por qué
+1. **Barra superior de una línea en el móvil, en los 6 idiomas** (este PR). Recorriendo ficha → talla → cesta → carrito en un
+   iPhone simulado (build local), la barra roja de "¿Llega tarde para Reyes?…" ocupaba **3 líneas** (53-71 px) y la cabecera fija
+   medía 124 px, pero las fichas, el carrito, el checkout y las noticias solo dejan 96 px arriba: **la cabecera tapaba las migas y el
+   principio de la página** en cada visita desde el móvil. Pasaba también con las barras de diciembre y habría pasado con la del
+   Dakar (9-23/1) en los 6 idiomas, justo en la quincena que más gente va a entrar.
+   - Cada barra tiene ahora una versión corta para móvil (≤ 44 caracteres): hoy "Tarjeta regalo · envío gratis hasta el 6/1";
+     del 9/1, "Dakar: −10 % en todo hasta el 23 de enero" y sus versiones en EN, PT, FR, IT y DE. Desde tablet, la larga de siempre.
+   - Medido con Playwright a 320, 360 y 390 px: todas caben en una línea y la cabecera queda en 92 px (antes 124).
+   - Test nuevo que no deja pasar una barra corta de más de 44 caracteres en Reyes ni en el Dakar.
+2. Revisado el resto del camino de compra en móvil: talla obligatoria con aviso claro, fecha de entrega y envío gratis junto al
+   botón, carrito vacío con vuelta a la tienda. Nada más que arreglar ahí. (En local no se ven las camisetas que vienen de Printful,
+   como Sin Plomo 98 o Suprimo, porque no hay clave de Printful: no es un fallo de la web.)
+
+### Qué espero
+- Que quien entra desde el móvil (casi todo Instagram y buena parte de Google) vea el nombre, las migas y la foto sin que nada
+  los tape; y que la barra del Dakar se lea de un vistazo del 9 al 23/1.
+
+### Mañana (domingo 3)
+- Stripe. Últimos 4 días del envío gratis.
+- **5 de enero: zonas de público exactas de Portugal** en "ver el Dakar" (6 idiomas). Horarios de Teledeporte en cuanto salgan.
+- 7/1: decidir qué hacer con `/navidad` (redirigir a `/tienda/regalos`).
 
 ---
 

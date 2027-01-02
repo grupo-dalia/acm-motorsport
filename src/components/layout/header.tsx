@@ -14,18 +14,19 @@ import { localeFromPath, localeNames, locales } from "@/i18n/config";
 import { Flag, LanguagePicker, goToLocale } from "./language-picker";
 import { useCart } from "@/components/shop/cart-provider";
 import { cn } from "@/lib/utils";
-import { announcement as bannerFor, announcementHref as bannerHrefFor, campaignBannerIntl } from "@/content/pricing";
+import { announcement as bannerFor, announcementHref as bannerHrefFor, announcementShort as bannerShortFor, campaignBannerIntl, campaignBannerIntlShort } from "@/content/pricing";
 
 const noSubscribe = () => () => {};
 
 /** Páginas cuya cabecera arranca sobre fondo claro */
 const LIGHT_TOP = ["/tienda", "/carrito", "/checkout", "/legal", "/contacto", "/noticias", "/admin", "/en/shop", "/en/cart", "/en/checkout", "/en/news", "/tarjeta-regalo"];
 
-export function Header({ announcement: initialBanner, announcementHref: initialBannerHref = "/tienda" }: { announcement?: string | null; announcementHref?: string }) {
+export function Header({ announcement: initialBanner, announcementShort: initialBannerShort, announcementHref: initialBannerHref = "/tienda" }: { announcement?: string | null; announcementShort?: string | null; announcementHref?: string }) {
   const pathname = usePathname();
   // La barra depende de la fecha (cuenta atrás de Reyes, última hora…). Las páginas estáticas la traen
   // congelada del día del build, así que se recalcula con la fecha real del visitante al montar.
   const announcement = useSyncExternalStore(noSubscribe, () => bannerFor(), () => initialBanner ?? null);
+  const announcementShort = useSyncExternalStore(noSubscribe, () => bannerShortFor(), () => initialBannerShort ?? initialBanner ?? null);
   const announcementHref = useSyncExternalStore(noSubscribe, () => bannerHrefFor(), () => initialBannerHref);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -34,6 +35,7 @@ export function Header({ announcement: initialBanner, announcementHref: initialB
   const st = siteT(locale);
   // En los otros idiomas solo sale la barra de una campaña traducida (Reyes y el envío gratis son de España).
   const intlBanner = useSyncExternalStore(noSubscribe, () => campaignBannerIntl(locale), () => null);
+  const intlBannerShort = useSyncExternalStore(noSubscribe, () => campaignBannerIntlShort(locale), () => null);
   const nav = locale === "es" ? mainNav : [
     { label: st.nav.shop, href: href(locale, "shop"), description: st.navDesc.shop },
     { label: st.nav.news, href: href(locale, "news"), description: st.navDesc.news },
@@ -77,12 +79,12 @@ export function Header({ announcement: initialBanner, announcementHref: initialB
     >
       {announcement && !scrolled && !menuOpen && locale === "es" ? (
         <Link href={announcementHref} className="block bg-racing px-4 py-1.5 text-center text-xs font-semibold text-paper hover:bg-racing-dark sm:text-sm">
-          {announcement} <span aria-hidden>→</span>
+          <BannerText long={announcement} short={announcementShort} /> <span aria-hidden>→</span>
         </Link>
       ) : null}
       {intlBanner && !scrolled && !menuOpen ? (
         <Link href={href(locale, "shop")} className="block bg-racing px-4 py-1.5 text-center text-xs font-semibold text-paper hover:bg-racing-dark sm:text-sm">
-          {intlBanner} <span aria-hidden>→</span>
+          <BannerText long={intlBanner} short={intlBannerShort} /> <span aria-hidden>→</span>
         </Link>
       ) : null}
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-[76px] lg:px-12">
@@ -154,6 +156,17 @@ export function Header({ announcement: initialBanner, announcementHref: initialB
           </motion.div>
         )}
       </AnimatePresence>
+    </>
+  );
+}
+
+/** En móvil, la versión de una línea; desde sm, la larga. La cabecera es fija y las páginas solo dejan sitio para una línea. */
+function BannerText({ long, short }: { long: string; short: string | null }) {
+  if (!short || short === long) return <>{long}</>;
+  return (
+    <>
+      <span className="sm:hidden">{short}</span>
+      <span className="hidden sm:inline">{long}</span>
     </>
   );
 }
