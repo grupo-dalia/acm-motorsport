@@ -24,6 +24,8 @@ export type Campaign = {
   label: string;
   /** Frase de la barra superior. */
   banner: string;
+  /** Versión de una línea para móvil (≤ 44 caracteres): la larga ocupa 2-3 líneas y la cabecera tapa el principio de la página. */
+  bannerShort?: string;
   percent: number;
   /** Fechas en hora de Madrid, inclusive. */
   from: string;
@@ -37,6 +39,8 @@ export type Campaign = {
   ogImage?: string;
   /** Barra superior en los otros idiomas (sin envío gratis: ese es solo de España). Sin traducción, no sale. */
   bannerIntl?: Partial<Record<"en" | "pt" | "fr" | "it" | "de", string>>;
+  /** Lo mismo en una línea para móvil (≤ 44 caracteres). */
+  bannerIntlShort?: Partial<Record<"en" | "pt" | "fr" | "it" | "de", string>>;
   /** Cierre de tienda de los artículos (ShopPick) mientras dure, en cada idioma. Sin texto para un idioma, sale el normal. */
   pick?: Partial<Record<"es" | "en" | "pt" | "fr" | "it" | "de", CampaignPick>>;
 };
@@ -73,6 +77,7 @@ export const campaigns: Campaign[] = [
     id: "dakar-2027",
     label: "−10 %",
     banner: "Dakar 2027 en marcha: −10 % en toda la tienda hasta el sábado 23 de enero, día de la llegada a Marrakech",
+    bannerShort: "Dakar: −10 % en todo hasta el 23 de enero",
     percent: 10,
     from: "2027-01-09T00:00:00+01:00",
     to: "2027-01-23T23:59:59+01:00",
@@ -86,6 +91,13 @@ export const campaigns: Campaign[] = [
       fr: "Le Dakar 2027 est lancé : −10 % sur toute la boutique jusqu’au samedi 23 janvier, jour de l’arrivée à Marrakech",
       it: "Il Dakar 2027 è in corso: −10% su tutto il negozio fino a sabato 23 gennaio, giorno dell’arrivo a Marrakech",
       de: "Die Dakar 2027 läuft: −10 % auf den ganzen Shop bis Samstag, 23. Januar, dem Zieltag in Marrakesch",
+    },
+    bannerIntlShort: {
+      en: "Dakar: −10% on everything until 23 Jan",
+      pt: "Dakar: −10 % em toda a loja até 23 de jan.",
+      fr: "Dakar : −10 % sur tout jusqu’au 23 janvier",
+      it: "Dakar: −10% su tutto fino al 23 gennaio",
+      de: "Dakar: −10 % auf alles bis 23. Januar",
     },
     // Las guías del Dakar son casi todo lo que leen los que llegan: su cierre de tienda tiene que contar la rebaja.
     pick: {
@@ -104,6 +116,13 @@ export function campaignBannerIntl(locale: string, now = new Date()): string | n
   const c = activeCampaign(now);
   if (!c || locale === "es") return null;
   return c.bannerIntl?.[locale as keyof NonNullable<Campaign["bannerIntl"]>] ?? null;
+}
+
+/** La barra de campaña de los otros idiomas en una línea, para móvil (si no hay corta, la larga). */
+export function campaignBannerIntlShort(locale: string, now = new Date()): string | null {
+  const long = campaignBannerIntl(locale, now);
+  if (!long) return null;
+  return activeCampaign(now)?.bannerIntlShort?.[locale as keyof NonNullable<Campaign["bannerIntlShort"]>] ?? long;
 }
 
 /** Cierre de tienda de los artículos para la campaña activa, en ese idioma (null si no hay campaña o no está traducida). */
@@ -126,6 +145,9 @@ export const christmas = {
   late: "Los pedidos de hoy pueden llegar después de Reyes",
   /** Del 17 de diciembre al 6 de enero: regalo de última hora con tarjeta imprimible (la prenda llega después). */
   lastMinute: "¿Llega tarde para Reyes? Regálalo igual: imprime la tarjeta regalo y la camiseta llega después",
+  /** Lo mismo en una línea para móvil. */
+  lastMinuteShort: "Reyes tarde: imprime la tarjeta regalo",
+  lastMinuteShortEnds: "Tarjeta regalo · envío gratis hasta el 6/1",
 };
 
 const DAY = 86_400_000;
@@ -194,6 +216,23 @@ export function announcement(now = new Date()): string | null {
   if (!promo) return christmas.lastMinute;
   const endsSoon = new Date(promo.to).getTime() - now.getTime() <= 6 * DAY;
   return endsSoon ? `${christmas.lastMinute} · envío gratis solo hasta el 6 de enero` : `${christmas.lastMinute} · envío gratis`;
+}
+
+/**
+ * La barra superior en una línea, para móvil. La cabecera es fija y las páginas dejan sitio para una barra de una
+ * línea: con 2-3 líneas tapa las migas y el principio de fichas, carrito y noticias. Sin versión corta, la larga.
+ */
+export function announcementShort(now = new Date()): string | null {
+  const long = announcement(now);
+  if (!long) return null;
+  const c = activeCampaign(now);
+  if (c) return c.reyesCountdown && long !== c.banner ? long : c.bannerShort ?? long;
+  if (isLastMinute(now)) {
+    const promo = activeShippingPromo(now);
+    const endsSoon = promo && new Date(promo.to).getTime() - now.getTime() <= 6 * DAY;
+    return endsSoon ? christmas.lastMinuteShortEnds : christmas.lastMinuteShort;
+  }
+  return long;
 }
 
 /** Adónde lleva la barra superior: en el tramo de última hora, a la tarjeta regalo. */

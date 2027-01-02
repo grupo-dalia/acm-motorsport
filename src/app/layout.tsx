@@ -1,4 +1,4 @@
-import { announcement, announcementHref } from "@/content/pricing";
+import { announcement, announcementHref, announcementShort } from "@/content/pricing";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { dmMono, workSans } from "./fonts";
@@ -51,7 +51,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <JsonLd data={organizationLd()} />
         <JsonLd data={websiteLd()} />
         <Providers catalog={products}>
-          <Header announcement={announcement()} announcementHref={announcementHref()} />
+          <Header announcement={announcement()} announcementShort={announcementShort()} announcementHref={announcementHref()} />
           <main id="contenido">{children}</main>
           <Footer />
           <CartDrawer />
